@@ -1,0 +1,24 @@
+license="LGPL v3"
+issueTrackerURL="https://www.github.com/xfacthd/advancedtechnology"
+
+[[mods]]
+    modId="advtech"
+    version="${mod_version}"
+    displayName="AdvancedTechnology"
+    iconFile="icon.png"
+    authors="XFactHD"
+    description=''''''
+
+[[dependencies.advtech]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.advtech]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
