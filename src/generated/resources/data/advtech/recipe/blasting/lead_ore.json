@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:lead_ore",
+  "result": {
+    "id": "advtech:lead_ingot"
+  }
+}

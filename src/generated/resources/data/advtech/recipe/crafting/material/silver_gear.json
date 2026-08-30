@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "#c:nuggets/iron",
+    "M": "#c:ingots/silver"
+  },
+  "pattern": [
+    " M ",
+    "MIM",
+    " M "
+  ],
+  "result": {
+    "id": "advtech:silver_gear"
+  }
+}

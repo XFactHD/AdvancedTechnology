@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_powdered_bronze": {
+      "conditions": {
+        "items": [
+          {
+            "items": "advtech:powdered_bronze"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "advtech:smelting/powdered_bronze"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_powdered_bronze"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "advtech:smelting/powdered_bronze"
+    ]
+  }
+}

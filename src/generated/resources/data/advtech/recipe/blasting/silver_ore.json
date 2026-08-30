@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:silver_ore",
+  "result": {
+    "id": "advtech:silver_ingot"
+  }
+}

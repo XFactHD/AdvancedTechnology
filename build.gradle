@@ -97,6 +97,14 @@ repositories {
             includeGroup('mezz.jei')
         }
     }
+    exclusiveContent {
+        forRepository {
+            mavenLocal()
+        }
+        filter {
+            includeModule('io.github.xfacthd', 'SpriteSourceLib')
+        }
+    }
 }
 
 configurations {
@@ -104,6 +112,9 @@ configurations {
 }
 
 dependencies {
+    datagenImplementation("io.github.xfacthd:SpriteSourceLib:${spritesourcelib_version}")
+    runtimeOnly("io.github.xfacthd:SpriteSourceLib:${spritesourcelib_version}")
+
     compileOnly("mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}")
     compileOnly("mezz.jei:jei-${jei_mc_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${jei_mc_version}-neoforge:${jei_version}")

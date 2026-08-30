@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:deepslate_zirconium_ore",
+  "result": {
+    "id": "advtech:zirconium_ingot"
+  }
+}

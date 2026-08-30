@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_zirconium",
+  "result": {
+    "id": "advtech:zirconium_ingot"
+  }
+}

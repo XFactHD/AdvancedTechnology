@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "advtech:bronze_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "advtech:bronze_nugget"
+  }
+}

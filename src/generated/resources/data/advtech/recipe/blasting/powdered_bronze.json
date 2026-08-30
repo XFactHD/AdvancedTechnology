@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "advtech:powdered_bronze",
+  "result": {
+    "id": "advtech:bronze_ingot"
+  }
+}

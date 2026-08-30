@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_gold",
+  "result": {
+    "id": "minecraft:gold_ingot"
+  }
+}

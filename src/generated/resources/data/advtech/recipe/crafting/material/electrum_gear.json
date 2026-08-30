@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "#c:nuggets/iron",
+    "M": "#c:ingots/electrum"
+  },
+  "pattern": [
+    " M ",
+    "MIM",
+    " M "
+  ],
+  "result": {
+    "id": "advtech:electrum_gear"
+  }
+}

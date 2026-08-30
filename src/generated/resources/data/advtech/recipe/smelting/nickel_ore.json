@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 1.0,
+  "ingredient": "advtech:nickel_ore",
+  "result": {
+    "id": "advtech:nickel_ingot"
+  }
+}

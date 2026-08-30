@@ -1,0 +1,18 @@
+{
+  "values": [
+    "#c:plates/iron",
+    "#c:plates/gold",
+    "#c:plates/copper",
+    "#c:plates/tin",
+    "#c:plates/silver",
+    "#c:plates/lead",
+    "#c:plates/aluminum",
+    "#c:plates/nickel",
+    "#c:plates/platinum",
+    "#c:plates/zirconium",
+    "#c:plates/steel",
+    "#c:plates/electrum",
+    "#c:plates/bronze",
+    "#c:plates/constantan"
+  ]
+}

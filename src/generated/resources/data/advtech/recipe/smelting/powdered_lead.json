@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_lead",
+  "result": {
+    "id": "advtech:lead_ingot"
+  }
+}

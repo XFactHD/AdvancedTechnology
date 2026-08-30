@@ -2,6 +2,8 @@ package io.github.xfacthd.advtech.datagen.providers.loot;
 
 import com.google.common.collect.Iterables;
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.material.Material;
+import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -17,6 +19,14 @@ final class ATBlockLoot extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
+        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_ORE, this::addOreDrop);
+        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, this::addOreDrop);
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, this::dropSelf);
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, this::dropSelf);
+    }
+
+    private void addOreDrop(Material material, Block block) {
+        add(block, innerBlock -> createOreDrop(innerBlock, ATContent.ITEMS_RAW_ORE_CHUNK.get(material).value()));
     }
 
     @Override

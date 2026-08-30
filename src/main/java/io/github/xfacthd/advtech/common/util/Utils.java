@@ -1,0 +1,26 @@
+package io.github.xfacthd.advtech.common.util;
+
+import io.github.xfacthd.advtech.AdvancedTechnology;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+
+public final class Utils {
+    private static final Identifier ID_TEMPLATE = Utils.id(AdvancedTechnology.MOD_ID, "");
+
+    public static Identifier id(String path) {
+        return ID_TEMPLATE.withPath(path);
+    }
+
+    public static Identifier id(String namespace, String path) {
+        return Identifier.fromNamespaceAndPath(namespace, path);
+    }
+
+    public static <T> ResourceKey<T> getKeyOrThrow(Holder<T> holder) {
+        return holder.unwrapKey().orElseThrow(
+                () -> new IllegalArgumentException("Direct holders and unbound reference holders are not supported")
+        );
+    }
+
+    private Utils() { }
+}

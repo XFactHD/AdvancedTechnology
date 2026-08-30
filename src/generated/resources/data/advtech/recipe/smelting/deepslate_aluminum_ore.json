@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 1.0,
+  "ingredient": "advtech:deepslate_aluminum_ore",
+  "result": {
+    "id": "advtech:aluminum_ingot"
+  }
+}

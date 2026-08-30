@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:deepslate_nickel_ore",
+  "result": {
+    "id": "advtech:nickel_ingot"
+  }
+}

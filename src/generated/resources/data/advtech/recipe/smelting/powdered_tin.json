@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_tin",
+  "result": {
+    "id": "advtech:tin_ingot"
+  }
+}

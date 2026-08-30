@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 1.0,
+  "ingredient": "advtech:deepslate_tin_ore",
+  "result": {
+    "id": "advtech:tin_ingot"
+  }
+}

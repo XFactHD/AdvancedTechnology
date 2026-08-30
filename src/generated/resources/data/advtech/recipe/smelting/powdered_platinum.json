@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_platinum",
+  "result": {
+    "id": "advtech:platinum_ingot"
+  }
+}

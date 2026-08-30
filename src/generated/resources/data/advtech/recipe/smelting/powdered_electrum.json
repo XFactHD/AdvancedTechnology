@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "advtech:powdered_electrum",
+  "result": {
+    "id": "advtech:electrum_ingot"
+  }
+}

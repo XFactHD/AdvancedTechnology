@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "advtech:powdered_copper",
+  "result": {
+    "id": "minecraft:copper_ingot"
+  }
+}

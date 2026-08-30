@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "advtech:powdered_nickel",
+  "result": {
+    "id": "advtech:nickel_ingot"
+  }
+}

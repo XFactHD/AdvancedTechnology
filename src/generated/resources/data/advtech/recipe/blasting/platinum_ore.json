@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:platinum_ore",
+  "result": {
+    "id": "advtech:platinum_ingot"
+  }
+}

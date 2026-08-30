@@ -1,5 +1,7 @@
 package io.github.xfacthd.advtech.datagen.providers.models;
 
+import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
@@ -15,6 +17,12 @@ public final class ATItemModelProvider extends ATModelProvider {
 
     @Override
     protected void registerModels() {
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_POWDERED, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_INGOT, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, this::generateFlatItem);
     }
 
     @Override

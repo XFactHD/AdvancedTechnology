@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coke_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "advtech:coke_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "advtech:crafting/storage/unpack_coke"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coke_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "advtech:crafting/storage/unpack_coke"
+    ]
+  }
+}

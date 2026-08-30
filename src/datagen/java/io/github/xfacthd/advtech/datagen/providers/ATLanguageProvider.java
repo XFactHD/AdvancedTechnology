@@ -1,15 +1,25 @@
 package io.github.xfacthd.advtech.datagen.providers;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.material.Material;
+import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
+import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.UnknownNullability;
 
+import java.util.Arrays;
 import java.util.Objects;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.stream.Collectors;
 
 public final class ATLanguageProvider extends LanguageProvider {
     public ATLanguageProvider(PackOutput output) {
@@ -18,6 +28,39 @@ public final class ATLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
+        addBlockTranslations();
+        addItemTranslations();
+        addCreativeTabTranslations();
+    }
+
+    private void addBlockTranslations() {
+        addMaterialTranslation(ATContent.BLOCKS_ORE, this::add, (material, name) -> Material.getOreNameOverride(material, name) + " Ore");
+        addMaterialTranslation(ATContent.BLOCKS_DEEPSLATE_ORE, this::add, (material, name) -> "Deepslate " + Material.getOreNameOverride(material, name) + " Ore");
+        addMaterialTranslation(ATContent.BLOCKS_RAW_ORE, this::add, (material, name) -> "Block of Raw " + Material.getOreNameOverride(material, name));
+        addMaterialTranslation(ATContent.BLOCKS_STORAGE, this::add, (_, name) -> "Block of " + name);
+    }
+
+    private void addItemTranslations() {
+        addMaterialTranslation(ATContent.ITEMS_RAW_ORE_CHUNK, this::add, (material, name) -> "Raw " + Material.getOreNameOverride(material, name));
+        addMaterialTranslation(ATContent.ITEMS_POWDERED, this::add, (_, name) -> "Powdered " + name);
+        addMaterialTranslation(ATContent.ITEMS_INGOT, this::add, (material, name) -> Material.getIngotNameOverride(material, name + " Ingot"));
+        addMaterialTranslation(ATContent.ITEMS_NUGGET, this::add, (_, name) -> name + " Nugget");
+        addMaterialTranslation(ATContent.ITEMS_GEAR, this::add, (_, name) -> name + " Gear");
+        addMaterialTranslation(ATContent.ITEMS_PLATE, this::add, (_, name) -> name + " Plate");
+    }
+
+    private void addCreativeTabTranslations() {
+        add(ATContent.CREATIVE_TAB_MATERIALS.value().getDisplayName(), "AdvancedTechnology - Materials");
+    }
+
+    private static  <T extends ItemLike> void addMaterialTranslation(MaterialCollection<Holder<T>> collection, BiConsumer<T, String> registrar, BiFunction<Material, String, String> nameBuilder) {
+        MaterialCollection.forEachEntryFiltered(collection, (material, object) -> {
+            String materialName = Arrays.stream(material.getSerializedName().split("_"))
+                    .map(StringUtils::capitalize)
+                    .collect(Collectors.joining(" "));
+            String name = nameBuilder.apply(material, materialName);
+            registrar.accept(object, name);
+        });
     }
 
     private void add(Component key, String value) {

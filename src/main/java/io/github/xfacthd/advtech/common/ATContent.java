@@ -1,16 +1,21 @@
 package io.github.xfacthd.advtech.common;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
+import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
+import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import io.github.xfacthd.advtech.common.util.register.DeferredBlockEntityRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredDataComponentTypeRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredMenuTypeRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredParticleTypeRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredRecipeSerializerRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredRecipeTypeRegister;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -30,12 +35,22 @@ public final class ATContent {
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(AdvancedTechnology.MOD_ID);
 
     // region Blocks
+    public static final MaterialCollection<Holder<Block>> BLOCKS_ORE = MaterialCollection.createBlocks(MaterialShape.ORE_BLOCK, BLOCKS, ITEMS);
+    public static final MaterialCollection<Holder<Block>> BLOCKS_DEEPSLATE_ORE = MaterialCollection.createBlocks(MaterialShape.DEEPSLATE_ORE_BLOCK, BLOCKS, ITEMS);
+    public static final MaterialCollection<Holder<Block>> BLOCKS_RAW_ORE = MaterialCollection.createBlocks(MaterialShape.RAW_ORE_BLOCK, BLOCKS, ITEMS);
+    public static final MaterialCollection<Holder<Block>> BLOCKS_STORAGE = MaterialCollection.createBlocks(MaterialShape.STORAGE_BLOCK, BLOCKS, ITEMS);
     // endregion
 
     // region DataComponents
     // endregion
 
     // region Items
+    public static final MaterialCollection<Holder<Item>> ITEMS_RAW_ORE_CHUNK = MaterialCollection.createItems(MaterialShape.RAW_ORE_CHUNK, ITEMS);
+    public static final MaterialCollection<Holder<Item>> ITEMS_POWDERED = MaterialCollection.createItems(MaterialShape.POWDERED, ITEMS);
+    public static final MaterialCollection<Holder<Item>> ITEMS_INGOT = MaterialCollection.createItems(MaterialShape.INGOT, ITEMS);
+    public static final MaterialCollection<Holder<Item>> ITEMS_NUGGET = MaterialCollection.createItems(MaterialShape.NUGGET, ITEMS);
+    public static final MaterialCollection<Holder<Item>> ITEMS_GEAR = MaterialCollection.createItems(MaterialShape.GEAR, ITEMS);
+    public static final MaterialCollection<Holder<Item>> ITEMS_PLATE = MaterialCollection.createItems(MaterialShape.PLATE, ITEMS);
     // endregion
 
     // region BlockEntityTypes
@@ -51,6 +66,7 @@ public final class ATContent {
     // endregion
 
     // region CreativeTabs
+    public static final Holder<CreativeModeTab> CREATIVE_TAB_MATERIALS = CREATIVE_TABS.register("materials", ATCreativeModeTabs::buildMaterialsTab);
     // endregion
 
     // region ParticleTypes

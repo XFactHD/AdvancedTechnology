@@ -3,12 +3,14 @@ package io.github.xfacthd.advtech.datagen;
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.datagen.dummy.DummyObjects;
 import io.github.xfacthd.advtech.datagen.providers.ATLanguageProvider;
+import io.github.xfacthd.advtech.datagen.providers.ATSpriteProvider;
 import io.github.xfacthd.advtech.datagen.providers.ATSpriteSourceProvider;
 import io.github.xfacthd.advtech.datagen.providers.loot.ATLootTableProvider;
 import io.github.xfacthd.advtech.datagen.providers.models.ATBlockModelProvider;
 import io.github.xfacthd.advtech.datagen.providers.models.ATItemModelProvider;
 import io.github.xfacthd.advtech.datagen.providers.recipes.*;
 import io.github.xfacthd.advtech.datagen.providers.tags.*;
+import net.minecraft.server.packs.PackType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -29,6 +31,7 @@ public final class GeneratorHandler {
         event.createProvider(ATBlockModelProvider::new);
         event.createProvider(ATItemModelProvider::new);
         event.createProvider(ATLanguageProvider::new);
+        event.createProvider(output -> new ATSpriteProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)));
 
         event.createProvider(ATLootTableProvider::create);
         event.createProvider(ATCraftingRecipeProvider.Runner::new);

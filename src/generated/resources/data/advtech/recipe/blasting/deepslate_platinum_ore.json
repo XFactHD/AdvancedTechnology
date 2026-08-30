@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:blasting",
+  "experience": 1.0,
+  "ingredient": "advtech:deepslate_platinum_ore",
+  "result": {
+    "id": "advtech:platinum_ingot"
+  }
+}
