@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.datagen.providers.recipes;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import io.github.xfacthd.advtech.datagen.builders.recipe.ExtShapedRecipeBuilder;
@@ -13,6 +14,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -20,6 +22,7 @@ import net.neoforged.neoforge.common.Tags;
 
 import java.util.concurrent.CompletableFuture;
 
+@SuppressWarnings("SameParameterValue")
 public final class ATCraftingRecipeProvider extends RecipeProvider {
     private ATCraftingRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
         super(registries, output);
@@ -64,20 +67,23 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
                     .pattern(" M ")
                     .pattern("MIM")
                     .pattern(" M ")
-                    .define('M', MaterialShape.INGOT.buildMaterialTagKey(Registries.ITEM, material))
+                    .define('M', materialTag(MaterialShape.INGOT, material))
                     .define('I', Tags.Items.NUGGETS_IRON)
                     .unlockedBy(ingot)
                     .save(output, id("crafting/material/" + getSimpleRecipeName(item)));
         });
-        MaterialCollection.forEachEntryFiltered(ATContent.ITEMS_PLATE, (material, item) -> {
-            Holder<Item> ingot = ATContent.ITEMS_INGOT.get(material);
-            shaped(RecipeCategory.MISC, item)
-                    .pattern("MM")
-                    .pattern("MM")
-                    .define('M', MaterialShape.INGOT.buildMaterialTagKey(Registries.ITEM, material))
-                    .unlockedBy(ingot)
-                    .save(output, id("crafting/material/" + getSimpleRecipeName(item)));
-        });
+        MaterialCollection.forEachEntryFiltered(ATContent.ITEMS_PLATE, (material, item) ->
+                shaped(RecipeCategory.MISC, item)
+                        .pattern("MM")
+                        .pattern("MM")
+                        .define('M', materialTag(MaterialShape.INGOT, material))
+                        .unlockedBy(ATContent.ITEMS_INGOT.get(material))
+                        .save(output, id("crafting/material/" + getSimpleRecipeName(item)))
+        );
+
+        alloyPowder(Material.ELECTRUM, Material.SILVER, 1, Material.GOLD, 1);
+        alloyPowder(Material.BRONZE, Material.TIN, 1, Material.COPPER, 3);
+        alloyPowder(Material.CONSTANTAN, Material.NICKEL, 1, Material.COPPER, 1);
     }
 
     @Override
@@ -98,6 +104,19 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
     @Override
     protected ExtShapelessRecipeBuilder shapeless(RecipeCategory category, ItemLike item, int count) {
         return new ExtShapelessRecipeBuilder(this, items, category, item, count);
+    }
+
+    private void alloyPowder(Material result, Material inputOne, int countOne, Material inputTwo, int countTwo) {
+        Holder<Item> resultHolder = ATContent.ITEMS_POWDERED.get(result);
+        shapeless(RecipeCategory.MISC, resultHolder.value(), countOne + countTwo)
+                .requires(tag(materialTag(MaterialShape.POWDERED, inputOne)), countOne)
+                .requires(tag(materialTag(MaterialShape.POWDERED, inputTwo)), countTwo)
+                .unlockedBy(resultHolder)
+                .save(output, id("crafting/material/" + getSimpleRecipeName(resultHolder.value())));
+    }
+
+    private static TagKey<Item> materialTag(MaterialShape shape, Material material) {
+        return shape.buildMaterialTagKey(Registries.ITEM, material);
     }
 
     private static String id(String path) {
