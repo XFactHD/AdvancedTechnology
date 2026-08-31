@@ -2,8 +2,12 @@ package io.github.xfacthd.advtech.common;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
+import io.github.xfacthd.advtech.common.data.PropertyHolder;
+import io.github.xfacthd.advtech.common.data.machine.Machine;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfig;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
+import io.github.xfacthd.advtech.common.util.holder.DeferredDataComponentType;
 import io.github.xfacthd.advtech.common.util.register.DeferredBlockEntityRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredDataComponentTypeRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredMenuTypeRegister;
@@ -17,11 +21,15 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Collection;
+import java.util.function.UnaryOperator;
 
 public final class ATContent {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(AdvancedTechnology.MOD_ID);
@@ -42,6 +50,9 @@ public final class ATContent {
     // endregion
 
     // region DataComponents
+    public static final DeferredDataComponentType<SideConfig.Immutable> DC_TYPE_SIDE_CONFIG = DATA_COMPONENTS.registerSimpleComponentType(
+            "side_config", SideConfig.Immutable.CODEC, SideConfig.Immutable.STREAM_CODEC
+    );
     // endregion
 
     // region Items
@@ -71,6 +82,24 @@ public final class ATContent {
 
     // region ParticleTypes
     // endregion
+
+    private static Holder<Block> registerMachineBlock(Machine machine) {
+        return BLOCKS.registerBlock(machine.getSerializedName(), machine.getBlockFactory(), machineProperties(machine.hasLightEmissionWhileActive()));
+    }
+
+    private static UnaryOperator<BlockBehaviour.Properties> machineProperties(boolean emitsLightWhileActive) {
+        return props -> {
+            props = props
+                    .strength(5F, 6F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)
+                    .mapColor(MapColor.METAL);
+            if (emitsLightWhileActive) {
+                props = props.lightLevel(state -> state.getValue(PropertyHolder.ACTIVE) ? 13 : 0);
+            }
+            return props;
+        };
+    }
 
     public static Collection<DeferredHolder<Block,? extends Block>> getRegisteredBlocks() {
         return BLOCKS.getEntries();
