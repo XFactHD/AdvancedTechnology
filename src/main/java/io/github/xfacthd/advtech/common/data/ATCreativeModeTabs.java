@@ -3,6 +3,7 @@ package io.github.xfacthd.advtech.common.data;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
+import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -26,6 +27,21 @@ public final class ATCreativeModeTabs {
                     MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, output::accept);
                     MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, output::accept);
                     MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, output::accept);
+                })
+                .build();
+    }
+
+    public static CreativeModeTab buildMachinesTab() {
+        return CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.advtech.machines"))
+                //.icon(() -> new ItemStack(ATContent.BLOCK_MACHINE_CASING.value()))
+                .withTabsBefore(Utils.getKeyOrThrow(ATContent.CREATIVE_TAB_MATERIALS))
+                .displayItems((_, output) -> {
+                    //output.accept(ATContent.BLOCK_MACHINE_CASING.value());
+
+                    output.accept(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value());
+                    output.accept(ATContent.BLOCK_CREATIVE_FLUID_SOURCE.value());
+                    output.accept(ATContent.BLOCK_CREATIVE_ENERGY_SOURCE.value());
                 })
                 .build();
     }

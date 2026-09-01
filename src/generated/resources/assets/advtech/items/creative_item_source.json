@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "advtech:block/debug/creative_item_source"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "advtech:block/debug/creative_item_source",
+        "model": {
+          "type": "advtech:creative_item_source"
+        }
+      }
+    ]
+  }
+}

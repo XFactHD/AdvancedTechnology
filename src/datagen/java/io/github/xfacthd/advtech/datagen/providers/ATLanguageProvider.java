@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.datagen.providers;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.Tooltips;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
@@ -31,6 +32,7 @@ public final class ATLanguageProvider extends LanguageProvider {
         addBlockTranslations();
         addItemTranslations();
         addCreativeTabTranslations();
+        addTooltipTranslations();
     }
 
     private void addBlockTranslations() {
@@ -38,6 +40,10 @@ public final class ATLanguageProvider extends LanguageProvider {
         addMaterialTranslation(ATContent.BLOCKS_DEEPSLATE_ORE, this::add, (material, name) -> "Deepslate " + Material.getOreNameOverride(material, name) + " Ore");
         addMaterialTranslation(ATContent.BLOCKS_RAW_ORE, this::add, (material, name) -> "Block of Raw " + Material.getOreNameOverride(material, name));
         addMaterialTranslation(ATContent.BLOCKS_STORAGE, this::add, (_, name) -> "Block of " + name);
+
+        add(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value(), "Creative Item Source");
+        add(ATContent.BLOCK_CREATIVE_FLUID_SOURCE.value(), "Creative Fluid Source");
+        add(ATContent.BLOCK_CREATIVE_ENERGY_SOURCE.value(), "Creative Energy Source");
     }
 
     private void addItemTranslations() {
@@ -51,6 +57,12 @@ public final class ATLanguageProvider extends LanguageProvider {
 
     private void addCreativeTabTranslations() {
         add(ATContent.CREATIVE_TAB_MATERIALS.value().getDisplayName(), "AdvancedTechnology - Materials");
+        add(ATContent.CREATIVE_TAB_MACHINES.value().getDisplayName(), "AdvancedTechnology - Machines");
+    }
+
+    private void addTooltipTranslations() {
+        add(Tooltips.LABEL_ITEM_RESOURCE, "Item: %s");
+        add(Tooltips.LABEL_FLUID_RESOURCE, "Fluid: %s");
     }
 
     private static  <T extends ItemLike> void addMaterialTranslation(MaterialCollection<Holder<T>> collection, BiConsumer<T, String> registrar, BiFunction<Material, String, String> nameBuilder) {

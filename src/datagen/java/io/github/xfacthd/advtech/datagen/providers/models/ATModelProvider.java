@@ -4,12 +4,21 @@ import io.github.xfacthd.advtech.AdvancedTechnology;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.Function;
 
 abstract class ATModelProvider extends ModelProvider {
     private final String type;
@@ -42,6 +51,31 @@ abstract class ATModelProvider extends ModelProvider {
 
     protected final void generateFlatItem(Item item) {
         itemModels().generateFlatItem(item, ModelTemplates.FLAT_ITEM);
+    }
+
+    protected final void createTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider) {
+        createTrivialBlock(block, prefix, modelProvider, ItemModelUtils::plainModel);
+    }
+
+    protected final void createTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider, Function<Identifier, ItemModel.Unbaked> itemModel) {
+        TexturedModel model = modelProvider.get(block);
+        Identifier modelId = model.getTemplate().create(getLocation(block, prefix), model.getMapping(), blockModels().modelOutput);
+        blockModels().blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
+        itemModels().itemModelOutput.accept(block.asItem(), itemModel.apply(modelId));
+    }
+
+    protected static Identifier getLocation(Block block, String prefix) {
+        Identifier key = BuiltInRegistries.BLOCK.getKey(block);
+        return key.withPath(path -> "block/" + prefix + path);
+    }
+
+    protected static Identifier getLocation(Item item, String prefix) {
+        Identifier key = BuiltInRegistries.ITEM.getKey(item);
+        return key.withPath(path -> "item/" + prefix + path);
+    }
+
+    protected static TextureMapping createCubeMapping(Block block, String prefix) {
+        return TextureMapping.cube(new Material(getLocation(block, prefix)));
     }
 
     @Override

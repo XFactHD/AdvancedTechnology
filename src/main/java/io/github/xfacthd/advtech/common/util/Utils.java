@@ -2,12 +2,20 @@ package io.github.xfacthd.advtech.common.util;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -30,6 +38,44 @@ public final class Utils {
 
     public static <K extends Enum<K>, V> Map<K, V> asEnumMap(Collection<V> values, Function<V, K> keyExtractor) {
         return new EnumMap<>(values.stream().collect(Collectors.toMap(keyExtractor, Function.identity())));
+    }
+
+    public static <E extends BlockEntity, A extends BlockEntity> @Nullable BlockEntityTicker<A> createTicker(
+            BlockEntityType<E> exceptedType,
+            BlockEntityType<A> actualType,
+            Consumer<E> ticker
+    ) {
+        return BaseEntityBlock.createTickerHelper(actualType, exceptedType, (_, _, _, blockEntity) -> ticker.accept(blockEntity));
+    }
+
+    public static <T> void ifPresent(@Nullable T value, Consumer<T> action) {
+        if (value != null) {
+            action.accept(value);
+        }
+    }
+
+    public static MutableComponent translate(@Nullable String prefix, @Nullable String postfix, Object... arguments) {
+        return Component.translatable(translationKey(prefix, postfix), arguments);
+    }
+
+    public static MutableComponent translate(@Nullable String prefix, @Nullable String postfix) {
+        return Component.translatable(translationKey(prefix, postfix));
+    }
+
+    public static String translationKey(@Nullable String prefix, @Nullable String postfix) {
+        String key = "";
+        if (prefix != null) {
+            key = prefix + ".";
+        }
+        key += AdvancedTechnology.MOD_ID;
+        if (postfix != null) {
+            key += "." + postfix;
+        }
+        return key;
+    }
+
+    public static String translateConfig(String type, String key) {
+        return translationKey("config", type + "." + key);
     }
 
     private Utils() { }

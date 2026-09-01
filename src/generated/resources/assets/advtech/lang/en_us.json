@@ -5,6 +5,9 @@
   "block.advtech.charcoal_block": "Block of Charcoal",
   "block.advtech.coke_block": "Block of Coke",
   "block.advtech.constantan_block": "Block of Constantan",
+  "block.advtech.creative_energy_source": "Creative Energy Source",
+  "block.advtech.creative_fluid_source": "Creative Fluid Source",
+  "block.advtech.creative_item_source": "Creative Item Source",
   "block.advtech.deepslate_aluminum_ore": "Deepslate Bauxite Ore",
   "block.advtech.deepslate_lead_ore": "Deepslate Lead Ore",
   "block.advtech.deepslate_nickel_ore": "Deepslate Nickel Ore",
@@ -110,5 +113,8 @@
   "item.advtech.zirconium_ingot": "Zirconium Ingot",
   "item.advtech.zirconium_nugget": "Zirconium Nugget",
   "item.advtech.zirconium_plate": "Zirconium Plate",
-  "itemGroup.advtech.materials": "AdvancedTechnology - Materials"
+  "itemGroup.advtech.machines": "AdvancedTechnology - Machines",
+  "itemGroup.advtech.materials": "AdvancedTechnology - Materials",
+  "label.advtech.component.fluid_resource": "Fluid: %s",
+  "label.advtech.component.item_resource": "Item: %s"
 }

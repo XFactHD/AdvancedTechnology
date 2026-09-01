@@ -1,6 +1,10 @@
 package io.github.xfacthd.advtech.common;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.common.block.debug.CreativeEnergySourceBlock;
+import io.github.xfacthd.advtech.common.block.debug.CreativeResourceSourceBlock;
+import io.github.xfacthd.advtech.common.blockentity.debug.CreativeEnergySourceBlockEntity;
+import io.github.xfacthd.advtech.common.blockentity.debug.CreativeResourceSourceBlockEntity;
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
 import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
@@ -9,6 +13,7 @@ import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import io.github.xfacthd.advtech.common.util.factory.BlockItemFactory;
+import io.github.xfacthd.advtech.common.util.holder.DeferredBlockEntity;
 import io.github.xfacthd.advtech.common.util.holder.DeferredDataComponentType;
 import io.github.xfacthd.advtech.common.util.register.DeferredBlockEntityRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredDataComponentTypeRegister;
@@ -30,8 +35,11 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.util.Collection;
+import java.util.Set;
 import java.util.function.UnaryOperator;
 
 public final class ATContent {
@@ -50,11 +58,21 @@ public final class ATContent {
     public static final MaterialCollection<Holder<Block>> BLOCKS_DEEPSLATE_ORE = MaterialCollection.createBlocks(MaterialShape.DEEPSLATE_ORE_BLOCK, BLOCKS, ITEMS);
     public static final MaterialCollection<Holder<Block>> BLOCKS_RAW_ORE = MaterialCollection.createBlocks(MaterialShape.RAW_ORE_BLOCK, BLOCKS, ITEMS);
     public static final MaterialCollection<Holder<Block>> BLOCKS_STORAGE = MaterialCollection.createBlocks(MaterialShape.STORAGE_BLOCK, BLOCKS, ITEMS);
+
+    public static final Holder<Block> BLOCK_CREATIVE_ITEM_SOURCE = registerBlock("creative_item_source", CreativeResourceSourceBlock::item);
+    public static final Holder<Block> BLOCK_CREATIVE_FLUID_SOURCE = registerBlock("creative_fluid_source", CreativeResourceSourceBlock::fluid);
+    public static final Holder<Block> BLOCK_CREATIVE_ENERGY_SOURCE = registerBlock("creative_energy_source", CreativeEnergySourceBlock::new);
     // endregion
 
     // region DataComponents
     public static final DeferredDataComponentType<SideConfig.Immutable> DC_TYPE_SIDE_CONFIG = DATA_COMPONENTS.registerSimpleComponentType(
             "side_config", SideConfig.Immutable.CODEC, SideConfig.Immutable.STREAM_CODEC
+    );
+    public static final DeferredDataComponentType<ItemResource> DC_TYPE_ITEM_RESOURCE = DATA_COMPONENTS.registerSimpleComponentType(
+            "item_resource", ItemResource.CODEC, ItemResource.STREAM_CODEC
+    );
+    public static final DeferredDataComponentType<FluidResource> DC_TYPE_FLUID_RESOURCE = DATA_COMPONENTS.registerSimpleComponentType(
+            "fluid_resource", FluidResource.CODEC, FluidResource.STREAM_CODEC
     );
     // endregion
 
@@ -68,6 +86,15 @@ public final class ATContent {
     // endregion
 
     // region BlockEntityTypes
+    public static final DeferredBlockEntity<CreativeResourceSourceBlockEntity<ItemResource>> BE_TYPE_CREATIVE_ITEM_SOURCE = BE_TYPES.registerBlockEntity(
+            "creative_item_source", CreativeResourceSourceBlockEntity::item, () -> Set.of(BLOCK_CREATIVE_ITEM_SOURCE.value())
+    );
+    public static final DeferredBlockEntity<CreativeResourceSourceBlockEntity<FluidResource>> BE_TYPE_CREATIVE_FLUID_SOURCE = BE_TYPES.registerBlockEntity(
+            "creative_fluid_source", CreativeResourceSourceBlockEntity::fluid, () -> Set.of(BLOCK_CREATIVE_FLUID_SOURCE.value())
+    );
+    public static final DeferredBlockEntity<CreativeEnergySourceBlockEntity> BE_TYPE_CREATIVE_ENERGY_SOURCE = BE_TYPES.registerBlockEntity(
+            "creative_energy_source", CreativeEnergySourceBlockEntity::new, () -> Set.of(BLOCK_CREATIVE_ENERGY_SOURCE.value())
+    );
     // endregion
 
     // region MenuTypes
@@ -81,6 +108,7 @@ public final class ATContent {
 
     // region CreativeTabs
     public static final Holder<CreativeModeTab> CREATIVE_TAB_MATERIALS = CREATIVE_TABS.register("materials", ATCreativeModeTabs::buildMaterialsTab);
+    public static final Holder<CreativeModeTab> CREATIVE_TAB_MACHINES = CREATIVE_TABS.register("machines", ATCreativeModeTabs::buildMachinesTab);
     // endregion
 
     // region ParticleTypes
@@ -100,7 +128,7 @@ public final class ATContent {
 
     private static Holder<Block> registerBlock(String name, BlockFactory blockFactory, UnaryOperator<BlockBehaviour.Properties> propertiesModifier, BlockItemFactory itemFactory) {
         Holder<Block> block = BLOCKS.registerBlock(name, blockFactory, propertiesModifier);
-        ITEMS.registerItem(name, itemFactory.bind(block));
+        ITEMS.registerItem(name, itemFactory.bind(block), Item.Properties::useBlockDescriptionPrefix);
         return block;
     }
 

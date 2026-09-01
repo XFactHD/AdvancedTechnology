@@ -1,0 +1,6 @@
+{
+  "parent": "advtech:block/debug/cube_hollow",
+  "textures": {
+    "all": "advtech:block/debug/creative_fluid_source"
+  }
+}
