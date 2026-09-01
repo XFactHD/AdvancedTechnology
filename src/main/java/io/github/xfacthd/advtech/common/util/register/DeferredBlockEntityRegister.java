@@ -28,6 +28,12 @@ public final class DeferredBlockEntityRegister extends DeferredRegister<BlockEnt
     }
 
     public <T extends BlockEntity> DeferredBlockEntity<T> registerBlockEntity(
+            String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<Set<Block>> blocks
+    ) {
+        return registerBlockEntity(name, factory, blocks, false);
+    }
+
+    public <T extends BlockEntity> DeferredBlockEntity<T> registerBlockEntity(
             String name, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<Set<Block>> blocks, boolean opOnlyNbt
     ) {
         return (DeferredBlockEntity<T>) register(name, () -> new BlockEntityType<>(factory, blocks.get(), opOnlyNbt));
