@@ -7,6 +7,8 @@ import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfig;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
+import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
+import io.github.xfacthd.advtech.common.util.factory.BlockItemFactory;
 import io.github.xfacthd.advtech.common.util.holder.DeferredDataComponentType;
 import io.github.xfacthd.advtech.common.util.register.DeferredBlockEntityRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredDataComponentTypeRegister;
@@ -18,6 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -83,8 +86,31 @@ public final class ATContent {
     // region ParticleTypes
     // endregion
 
+    private static Holder<Block> registerBlock(String name, BlockFactory blockFactory) {
+        return registerBlock(name, blockFactory, UnaryOperator.identity());
+    }
+
+    private static Holder<Block> registerBlock(String name, BlockFactory blockFactory, UnaryOperator<BlockBehaviour.Properties> propertiesModifier) {
+        return registerBlock(name, blockFactory, propertiesModifier, BlockItem::new);
+    }
+
+    private static Holder<Block> registerBlock(String name, BlockFactory blockFactory, BlockItemFactory itemFactory) {
+        return registerBlock(name, blockFactory, UnaryOperator.identity(), itemFactory);
+    }
+
+    private static Holder<Block> registerBlock(String name, BlockFactory blockFactory, UnaryOperator<BlockBehaviour.Properties> propertiesModifier, BlockItemFactory itemFactory) {
+        Holder<Block> block = BLOCKS.registerBlock(name, blockFactory, propertiesModifier);
+        ITEMS.registerItem(name, itemFactory.bind(block));
+        return block;
+    }
+
     private static Holder<Block> registerMachineBlock(Machine machine) {
-        return BLOCKS.registerBlock(machine.getSerializedName(), machine.getBlockFactory(), machineProperties(machine.hasLightEmissionWhileActive()));
+        return registerMachineBlock(machine, BlockItem::new);
+    }
+
+    private static Holder<Block> registerMachineBlock(Machine machine, BlockItemFactory itemFactory) {
+        UnaryOperator<BlockBehaviour.Properties> properties = machineProperties(machine.hasLightEmissionWhileActive());
+        return registerBlock(machine.getSerializedName(), machine.getBlockFactory(), properties, itemFactory);
     }
 
     private static UnaryOperator<BlockBehaviour.Properties> machineProperties(boolean emitsLightWhileActive) {

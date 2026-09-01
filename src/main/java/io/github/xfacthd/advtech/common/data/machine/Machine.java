@@ -7,6 +7,7 @@ import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementConf
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpec;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpecs;
 import io.github.xfacthd.advtech.common.util.Utils;
+import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
@@ -20,7 +21,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
 
 public enum Machine implements StringRepresentable {
     // region Producers
@@ -42,7 +42,7 @@ public enum Machine implements StringRepresentable {
     private final boolean rotatable;
     private final boolean leveled;
     private final boolean multiblock;
-    private final Function<BlockBehaviour.Properties, Block> blockFactory;
+    private final BlockFactory blockFactory;
     private final BlockEntityType.BlockEntitySupplier<BlockEntity> blockEntityFactory;
     private final Map<MachineAttribute, MachineAttribute.BaseValue> attributes;
     private final Set<Enhancement> supportedEnhancements;
@@ -53,7 +53,7 @@ public enum Machine implements StringRepresentable {
             boolean rotatable,
             boolean leveled,
             boolean multiblock,
-            BlockFactory blockFactory,
+            MachineBlockFactory blockFactory,
             BlockEntityFactory<T> blockEntityFactory,
             List<MachineAttribute.BaseValue> attributes,
             Set<Enhancement> supportedEnhancements,
@@ -101,7 +101,7 @@ public enum Machine implements StringRepresentable {
         return attributes.containsKey(MachineAttribute.ENHANCEMENT_SLOTS);
     }
 
-    public Function<BlockBehaviour.Properties, Block> getBlockFactory() {
+    public BlockFactory getBlockFactory() {
         return blockFactory;
     }
 
@@ -123,10 +123,10 @@ public enum Machine implements StringRepresentable {
     }
 
     @FunctionalInterface
-    private interface BlockFactory {
+    private interface MachineBlockFactory {
         Block create(Machine machine, BlockBehaviour.Properties properties);
 
-        default Function<BlockBehaviour.Properties, Block> bind(Machine machine) {
+        default BlockFactory bind(Machine machine) {
             return props -> create(machine, props);
         }
     }
