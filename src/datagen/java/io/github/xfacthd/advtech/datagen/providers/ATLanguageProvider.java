@@ -53,11 +53,14 @@ public final class ATLanguageProvider extends LanguageProvider {
         addMaterialTranslation(ATContent.ITEMS_NUGGET, this::add, (_, name) -> name + " Nugget");
         addMaterialTranslation(ATContent.ITEMS_GEAR, this::add, (_, name) -> name + " Gear");
         addMaterialTranslation(ATContent.ITEMS_PLATE, this::add, (_, name) -> name + " Plate");
+
+        add(ATContent.ITEM_WRENCH.value(), "Wrench");
     }
 
     private void addCreativeTabTranslations() {
         add(ATContent.CREATIVE_TAB_MATERIALS.value().getDisplayName(), "AdvancedTechnology - Materials");
         add(ATContent.CREATIVE_TAB_MACHINES.value().getDisplayName(), "AdvancedTechnology - Machines");
+        add(ATContent.CREATIVE_TAB_TOOLS.value().getDisplayName(), "AdvancedTechnology - Tools");
     }
 
     private void addTooltipTranslations() {

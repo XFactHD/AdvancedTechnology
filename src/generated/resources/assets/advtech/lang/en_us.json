@@ -109,12 +109,14 @@
   "item.advtech.tin_ingot": "Tin Ingot",
   "item.advtech.tin_nugget": "Tin Nugget",
   "item.advtech.tin_plate": "Tin Plate",
+  "item.advtech.wrench": "Wrench",
   "item.advtech.zirconium_gear": "Zirconium Gear",
   "item.advtech.zirconium_ingot": "Zirconium Ingot",
   "item.advtech.zirconium_nugget": "Zirconium Nugget",
   "item.advtech.zirconium_plate": "Zirconium Plate",
   "itemGroup.advtech.machines": "AdvancedTechnology - Machines",
   "itemGroup.advtech.materials": "AdvancedTechnology - Materials",
+  "itemGroup.advtech.tools": "AdvancedTechnology - Tools",
   "label.advtech.component.fluid_resource": "Fluid: %s",
   "label.advtech.component.item_resource": "Item: %s"
 }

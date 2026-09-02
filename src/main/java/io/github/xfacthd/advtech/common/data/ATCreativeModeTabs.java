@@ -46,5 +46,15 @@ public final class ATCreativeModeTabs {
                 .build();
     }
 
+    public static CreativeModeTab buildToolsTab() {
+        return CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.advtech.tools"))
+                .icon(() -> new ItemStack(ATContent.ITEM_WRENCH.value()))
+                .displayItems((_, output) -> {
+                    output.accept(ATContent.ITEM_WRENCH.value());
+                })
+                .build();
+    }
+
     private ATCreativeModeTabs() { }
 }

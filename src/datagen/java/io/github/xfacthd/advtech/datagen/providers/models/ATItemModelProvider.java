@@ -23,6 +23,8 @@ public final class ATItemModelProvider extends ATModelProvider {
         MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, this::generateFlatItem);
         MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, this::generateFlatItem);
         MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, this::generateFlatItem);
+
+        generateFlatItem(ATContent.ITEM_WRENCH.value(), "tool/");
     }
 
     @Override

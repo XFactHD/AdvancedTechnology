@@ -84,6 +84,15 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
         alloyPowder(Material.ELECTRUM, Material.SILVER, 1, Material.GOLD, 1);
         alloyPowder(Material.BRONZE, Material.TIN, 1, Material.COPPER, 3);
         alloyPowder(Material.CONSTANTAN, Material.NICKEL, 1, Material.COPPER, 1);
+
+        shaped(RecipeCategory.TOOLS, ATContent.ITEM_WRENCH.value())
+                .pattern("I I")
+                .pattern(" T ")
+                .pattern(" I ")
+                .define('I', ATTags.Items.INGOTS.get(Material.IRON))
+                .define('T', ATTags.Items.INGOTS.get(Material.TIN))
+                .unlockedBy(ATTags.Items.INGOTS.get(Material.IRON))
+                .save(output, id("crafting/tool/wrench"));
     }
 
     @Override

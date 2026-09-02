@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "#c:ingots/iron",
+    "T": "#c:ingots/tin"
+  },
+  "pattern": [
+    "I I",
+    " T ",
+    " I "
+  ],
+  "result": {
+    "id": "advtech:wrench"
+  }
+}

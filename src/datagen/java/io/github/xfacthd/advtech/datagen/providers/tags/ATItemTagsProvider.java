@@ -1,6 +1,8 @@
 package io.github.xfacthd.advtech.datagen.providers.tags;
 
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.tool.Tool;
+import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -27,5 +29,9 @@ public final class ATItemTagsProvider extends ATTagsProvider<Item> {
         addMaterial(ATContent.ITEMS_NUGGET);
         addMaterial(ATContent.ITEMS_GEAR);
         addMaterial(ATContent.ITEMS_PLATE);
+
+        for (Tool tool : Tool.values()) {
+            Utils.ifPresent(tool.getItemTag(), tag -> tag(tag).add(ATContent.getToolItem(tool)));
+        }
     }
 }

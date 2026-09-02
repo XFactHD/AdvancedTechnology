@@ -53,6 +53,11 @@ abstract class ATModelProvider extends ModelProvider {
         itemModels().generateFlatItem(item, ModelTemplates.FLAT_ITEM);
     }
 
+    protected final void generateFlatItem(Item item, String prefix) {
+        Identifier model = ModelTemplates.FLAT_ITEM.create(getLocation(item, prefix), createFlatMapping(item, prefix), itemModels().modelOutput);
+        itemModels().itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+    }
+
     protected final void createTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider) {
         createTrivialBlock(block, prefix, modelProvider, ItemModelUtils::plainModel);
     }
@@ -76,6 +81,10 @@ abstract class ATModelProvider extends ModelProvider {
 
     protected static TextureMapping createCubeMapping(Block block, String prefix) {
         return TextureMapping.cube(new Material(getLocation(block, prefix)));
+    }
+
+    protected static TextureMapping createFlatMapping(Item item, String prefix) {
+        return TextureMapping.layer0(new Material(getLocation(item, prefix)));
     }
 
     @Override

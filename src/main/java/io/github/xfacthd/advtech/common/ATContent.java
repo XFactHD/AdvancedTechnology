@@ -11,6 +11,8 @@ import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfig;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
+import io.github.xfacthd.advtech.common.data.tool.Tool;
+import io.github.xfacthd.advtech.common.item.ToolItem;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import io.github.xfacthd.advtech.common.util.factory.BlockItemFactory;
 import io.github.xfacthd.advtech.common.util.holder.DeferredBlockEntity;
@@ -39,7 +41,10 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.util.Collection;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
 
 public final class ATContent {
@@ -52,6 +57,8 @@ public final class ATContent {
     private static final DeferredRecipeSerializerRegister RECIPE_SERIALIZERS = DeferredRecipeSerializerRegister.create(AdvancedTechnology.MOD_ID);
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = register(Registries.CREATIVE_MODE_TAB);
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(AdvancedTechnology.MOD_ID);
+
+    private static final Map<Tool, Holder<Item>> TOOL_ITEMS_BY_TYPE = new EnumMap<>(Tool.class);
 
     // region Blocks
     public static final MaterialCollection<Holder<Block>> BLOCKS_ORE = MaterialCollection.createBlocks(MaterialShape.ORE_BLOCK, BLOCKS, ITEMS);
@@ -83,6 +90,8 @@ public final class ATContent {
     public static final MaterialCollection<Holder<Item>> ITEMS_NUGGET = MaterialCollection.createItems(MaterialShape.NUGGET, ITEMS);
     public static final MaterialCollection<Holder<Item>> ITEMS_GEAR = MaterialCollection.createItems(MaterialShape.GEAR, ITEMS);
     public static final MaterialCollection<Holder<Item>> ITEMS_PLATE = MaterialCollection.createItems(MaterialShape.PLATE, ITEMS);
+
+    public static final Holder<Item> ITEM_WRENCH = registerToolItem(Tool.WRENCH, ToolItem::new);
     // endregion
 
     // region BlockEntityTypes
@@ -109,6 +118,7 @@ public final class ATContent {
     // region CreativeTabs
     public static final Holder<CreativeModeTab> CREATIVE_TAB_MATERIALS = CREATIVE_TABS.register("materials", ATCreativeModeTabs::buildMaterialsTab);
     public static final Holder<CreativeModeTab> CREATIVE_TAB_MACHINES = CREATIVE_TABS.register("machines", ATCreativeModeTabs::buildMachinesTab);
+    public static final Holder<CreativeModeTab> CREATIVE_TAB_TOOLS = CREATIVE_TABS.register("tools", ATCreativeModeTabs::buildToolsTab);
     // endregion
 
     // region ParticleTypes
@@ -155,8 +165,18 @@ public final class ATContent {
         };
     }
 
+    private static Holder<Item> registerToolItem(Tool tool, BiFunction<Tool, Item.Properties, ToolItem> itemFactory) {
+        Holder<Item> item = ITEMS.registerItem(tool.getSerializedName(), props -> itemFactory.apply(tool, props));
+        TOOL_ITEMS_BY_TYPE.put(tool, item);
+        return item;
+    }
+
     public static Collection<DeferredHolder<Block,? extends Block>> getRegisteredBlocks() {
         return BLOCKS.getEntries();
+    }
+
+    public static Item getToolItem(Tool tool) {
+        return TOOL_ITEMS_BY_TYPE.get(tool).value();
     }
 
     public static void init(IEventBus modBus) {
