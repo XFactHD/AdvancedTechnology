@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.common;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.common.block.WrenchableBlock;
 import io.github.xfacthd.advtech.common.block.debug.CreativeEnergySourceBlock;
 import io.github.xfacthd.advtech.common.block.debug.CreativeResourceSourceBlock;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeEnergySourceBlockEntity;
@@ -69,6 +70,8 @@ public final class ATContent {
     public static final Holder<Block> BLOCK_CREATIVE_ITEM_SOURCE = registerBlock("creative_item_source", CreativeResourceSourceBlock::item);
     public static final Holder<Block> BLOCK_CREATIVE_FLUID_SOURCE = registerBlock("creative_fluid_source", CreativeResourceSourceBlock::fluid);
     public static final Holder<Block> BLOCK_CREATIVE_ENERGY_SOURCE = registerBlock("creative_energy_source", CreativeEnergySourceBlock::new);
+
+    public static final Holder<Block> BLOCK_MACHINE_CASING = registerBlock("machine_casing", WrenchableBlock::new, machineProperties(false));
     // endregion
 
     // region DataComponents

@@ -34,10 +34,10 @@ public final class ATCreativeModeTabs {
     public static CreativeModeTab buildMachinesTab() {
         return CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.advtech.machines"))
-                //.icon(() -> new ItemStack(ATContent.BLOCK_MACHINE_CASING.value()))
+                .icon(() -> new ItemStack(ATContent.BLOCK_MACHINE_CASING.value()))
                 .withTabsBefore(Utils.getKeyOrThrow(ATContent.CREATIVE_TAB_MATERIALS))
                 .displayItems((_, output) -> {
-                    //output.accept(ATContent.BLOCK_MACHINE_CASING.value());
+                    output.accept(ATContent.BLOCK_MACHINE_CASING.value());
 
                     output.accept(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value());
                     output.accept(ATContent.BLOCK_CREATIVE_FLUID_SOURCE.value());

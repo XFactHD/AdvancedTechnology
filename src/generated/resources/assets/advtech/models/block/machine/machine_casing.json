@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "advtech:block/machine/casing_bottom",
+    "side": "advtech:block/machine/casing_side",
+    "top": "advtech:block/machine/casing_top"
+  }
+}

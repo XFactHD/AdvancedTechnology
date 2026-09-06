@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "hasGears/copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:gears/copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "advtech:crafting/machine/casing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "hasGears/copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "advtech:crafting/machine/casing"
+    ]
+  }
+}

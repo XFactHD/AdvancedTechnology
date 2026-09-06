@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "#c:gears/copper",
+    "I": "#c:ingots/iron",
+    "P": "#c:plates/tin"
+  },
+  "pattern": [
+    "IPI",
+    "PGP",
+    "IPI"
+  ],
+  "result": {
+    "id": "advtech:machine_casing"
+  }
+}

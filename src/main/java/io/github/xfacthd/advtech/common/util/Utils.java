@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.common.util;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -76,6 +77,10 @@ public final class Utils {
 
     public static String translateConfig(String type, String key) {
         return translationKey("config", type + "." + key);
+    }
+
+    public static boolean isY(Direction dir) {
+        return dir.getAxis() == Direction.Axis.Y;
     }
 
     private Utils() { }

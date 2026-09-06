@@ -23,6 +23,8 @@ final class ATBlockLoot extends BlockLootSubProvider {
         MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, this::addOreDrop);
         MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, this::dropSelf);
         MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, this::dropSelf);
+
+        dropSelf(ATContent.BLOCK_MACHINE_CASING.value());
     }
 
     private void addOreDrop(Material material, Block block) {

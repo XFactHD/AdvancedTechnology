@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.datagen.providers.recipes;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.ATTags;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
@@ -93,6 +94,16 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
                 .define('T', ATTags.Items.INGOTS.get(Material.TIN))
                 .unlockedBy(ATTags.Items.INGOTS.get(Material.IRON))
                 .save(output, id("crafting/tool/wrench"));
+
+        shaped(RecipeCategory.REDSTONE, ATContent.BLOCK_MACHINE_CASING.value())
+                .pattern("IPI")
+                .pattern("PGP")
+                .pattern("IPI")
+                .define('I', ATTags.Items.INGOTS.get(Material.IRON))
+                .define('P', ATTags.Items.PLATES.get(Material.TIN))
+                .define('G', ATTags.Items.GEARS.get(Material.COPPER))
+                .unlockedBy(ATTags.Items.GEARS.get(Material.COPPER))
+                .save(output, id("crafting/machine/casing"));
     }
 
     @Override

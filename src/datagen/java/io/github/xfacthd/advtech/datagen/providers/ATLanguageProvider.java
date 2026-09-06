@@ -44,6 +44,8 @@ public final class ATLanguageProvider extends LanguageProvider {
         add(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value(), "Creative Item Source");
         add(ATContent.BLOCK_CREATIVE_FLUID_SOURCE.value(), "Creative Fluid Source");
         add(ATContent.BLOCK_CREATIVE_ENERGY_SOURCE.value(), "Creative Energy Source");
+
+        add(ATContent.BLOCK_MACHINE_CASING.value(), "Machine Casing");
     }
 
     private void addItemTranslations() {
