@@ -4,7 +4,11 @@ import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeConfigs;
+import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import org.jspecify.annotations.Nullable;
 
@@ -13,6 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.IntFunction;
 
 public enum Enhancement implements StringRepresentable {
     SPEED           (1, 5, AttributeConfigs.Enhancements.SPEED),
@@ -26,6 +31,9 @@ public enum Enhancement implements StringRepresentable {
 
     private static final Enhancement[] VALUES = values();
     public static final Codec<Enhancement> CODEC = StringRepresentable.fromEnum(Enhancement::values);
+    private static final IntFunction<Enhancement> BY_ID = ByIdMap.continuous(Enhancement::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
+    public static final StreamCodec<ByteBuf, Enhancement> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Enhancement::ordinal);
+    public static final int MAX_SLOTS = 4;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
     private final int levels;
@@ -56,6 +64,14 @@ public enum Enhancement implements StringRepresentable {
 
     public boolean isCompatibleWith(Enhancement other) {
         return compatibleEnhancements.contains(other);
+    }
+
+    public String makeLevelName(int level) {
+        String name = "enhancement_" + getSerializedName();
+        if (levels > 1) {
+            name += "_" + level;
+        }
+        return name;
     }
 
     @Override

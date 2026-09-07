@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "advtech:item/tool/enhancement_energy_storage_2"
+  }
+}

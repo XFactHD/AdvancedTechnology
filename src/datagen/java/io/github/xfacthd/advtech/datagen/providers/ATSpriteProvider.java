@@ -94,6 +94,12 @@ public final class ATSpriteProvider implements DataProvider {
                         Utils.id("item/plate"), material.getTintColor()
                 )))
         );
+
+        ATContent.ITEMS_MACHINE_UPGRADE.forEach((level, item) ->
+                entry(Utils.id("item/tool/" + Utils.getKeyOrThrow(item).identifier().getPath()), List.of(
+                        new SpriteModifier.Tinted(Utils.id("item/machine_upgrade"), level.getTintColor())
+                ))
+        );
     }
 
     private void entry(Identifier outputPath, List<SpriteModifier> modifiers) {

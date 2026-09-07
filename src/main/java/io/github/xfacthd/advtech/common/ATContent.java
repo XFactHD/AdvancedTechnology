@@ -9,6 +9,9 @@ import io.github.xfacthd.advtech.common.blockentity.debug.CreativeResourceSource
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
 import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
+import io.github.xfacthd.advtech.common.data.machine.MachineLevel;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementInstance;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfig;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
@@ -41,8 +44,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiFunction;
@@ -60,6 +65,7 @@ public final class ATContent {
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(AdvancedTechnology.MOD_ID);
 
     private static final Map<Tool, Holder<Item>> TOOL_ITEMS_BY_TYPE = new EnumMap<>(Tool.class);
+    private static final Map<Enhancement, List<Holder<Item>>> ENHANCEMENT_ITEMS_BY_TYPE_AND_LEVEL = new EnumMap<>(Enhancement.class);
 
     // region Blocks
     public static final MaterialCollection<Holder<Block>> BLOCKS_ORE = MaterialCollection.createBlocks(MaterialShape.ORE_BLOCK, BLOCKS, ITEMS);
@@ -75,6 +81,12 @@ public final class ATContent {
     // endregion
 
     // region DataComponents
+    public static final DeferredDataComponentType<MachineLevel> DC_TYPE_UPGRADE_LEVEL = DATA_COMPONENTS.registerSimpleComponentType(
+            "upgrade_level", MachineLevel.CODEC, MachineLevel.STREAM_CODEC
+    );
+    public static final DeferredDataComponentType<EnhancementInstance> DC_TYPE_ENHANCEMENT = DATA_COMPONENTS.registerSimpleComponentType(
+            "enhancement", EnhancementInstance.CODEC, EnhancementInstance.STREAM_CODEC
+    );
     public static final DeferredDataComponentType<SideConfig.Immutable> DC_TYPE_SIDE_CONFIG = DATA_COMPONENTS.registerSimpleComponentType(
             "side_config", SideConfig.Immutable.CODEC, SideConfig.Immutable.STREAM_CODEC
     );
@@ -95,6 +107,9 @@ public final class ATContent {
     public static final MaterialCollection<Holder<Item>> ITEMS_PLATE = MaterialCollection.createItems(MaterialShape.PLATE, ITEMS);
 
     public static final Holder<Item> ITEM_WRENCH = registerToolItem(Tool.WRENCH, ToolItem::new);
+
+    public static final Map<MachineLevel, Holder<Item>> ITEMS_MACHINE_UPGRADE = registerMachineUpgradeItems();
+    public static final List<Holder<Item>> ITEMS_ENHANCEMENT = registerEnhancementItems();
     // endregion
 
     // region BlockEntityTypes
@@ -174,12 +189,48 @@ public final class ATContent {
         return item;
     }
 
+    private static Map<MachineLevel, Holder<Item>> registerMachineUpgradeItems() {
+        Map<MachineLevel, Holder<Item>> map = new EnumMap<>(MachineLevel.class);
+        for (MachineLevel level : MachineLevel.values()) {
+            if (level == MachineLevel.BASIC) {
+                continue;
+            }
+            map.put(level, ITEMS.registerSimpleItem("machine_upgrade_" + level.getSerializedName(), props -> props.component(DC_TYPE_UPGRADE_LEVEL, level)));
+        }
+        return map;
+    }
+
+    private static List<Holder<Item>> registerEnhancementItems() {
+        List<Holder<Item>> items = new ArrayList<>();
+        for (Enhancement enhancement : Enhancement.values()) {
+            List<Holder<Item>> byLevel = new ArrayList<>(enhancement.getLevels());
+            for (int level = 0; level < enhancement.getLevels(); level++) {
+                EnhancementInstance instance = new EnhancementInstance(enhancement, level);
+                byLevel.add(ITEMS.registerSimpleItem(enhancement.makeLevelName(level), props -> props.component(DC_TYPE_ENHANCEMENT, instance)));
+            }
+            ENHANCEMENT_ITEMS_BY_TYPE_AND_LEVEL.put(enhancement, byLevel);
+            items.addAll(byLevel);
+        }
+        return items;
+    }
+
     public static Collection<DeferredHolder<Block,? extends Block>> getRegisteredBlocks() {
         return BLOCKS.getEntries();
     }
 
     public static Item getToolItem(Tool tool) {
         return TOOL_ITEMS_BY_TYPE.get(tool).value();
+    }
+
+    public static Item getMachineUpgradeItem(MachineLevel level) {
+        if (level == MachineLevel.BASIC) {
+            throw new IllegalArgumentException("Cannot get upgrade for MachineLevel.BASIC");
+        }
+        return ITEMS_MACHINE_UPGRADE.get(level).value();
+    }
+
+    public static Item getEnhancementItem(Enhancement enhancement, int level) {
+        return ENHANCEMENT_ITEMS_BY_TYPE_AND_LEVEL.get(enhancement).get(level).value();
     }
 
     public static void init(IEventBus modBus) {

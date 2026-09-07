@@ -25,6 +25,13 @@ public final class ATItemModelProvider extends ATModelProvider {
         MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, this::generateFlatItem);
 
         generateFlatItem(ATContent.ITEM_WRENCH.value(), "tool/");
+
+        for (Holder<Item> item : ATContent.ITEMS_MACHINE_UPGRADE.values()) {
+            generateFlatItem(item.value(), "tool/");
+        }
+        for (Holder<Item> item : ATContent.ITEMS_ENHANCEMENT) {
+            generateFlatItem(item.value(), "tool/");
+        }
     }
 
     @Override

@@ -57,6 +57,10 @@ public final class ATLanguageProvider extends LanguageProvider {
         addMaterialTranslation(ATContent.ITEMS_PLATE, this::add, (_, name) -> name + " Plate");
 
         add(ATContent.ITEM_WRENCH.value(), "Wrench");
+
+        ATContent.ITEMS_MACHINE_UPGRADE.forEach((level, item) ->
+                add(item.value(), "Machine Upgrade (" + StringUtils.capitalize(level.getSerializedName()) + ")")
+        );
     }
 
     private void addCreativeTabTranslations() {

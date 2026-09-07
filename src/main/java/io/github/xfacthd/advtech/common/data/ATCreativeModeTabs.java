@@ -52,6 +52,9 @@ public final class ATCreativeModeTabs {
                 .icon(() -> new ItemStack(ATContent.ITEM_WRENCH.value()))
                 .displayItems((_, output) -> {
                     output.accept(ATContent.ITEM_WRENCH.value());
+
+                    ATContent.ITEMS_MACHINE_UPGRADE.values().forEach(item -> output.accept(item.value()));
+                    ATContent.ITEMS_ENHANCEMENT.forEach(item -> output.accept(item.value()));
                 })
                 .build();
     }
