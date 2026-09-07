@@ -4,8 +4,10 @@ import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.capability.CapabilitySetup;
 import io.github.xfacthd.advtech.common.data.ATTags;
 import io.github.xfacthd.advtech.common.data.Tooltips;
+import io.github.xfacthd.advtech.common.tickgroup.TickGroupManager;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(AdvancedTechnology.MOD_ID)
 @SuppressWarnings("UtilityClassWithPublicConstructor")
@@ -18,5 +20,9 @@ public final class AdvancedTechnology {
 
         modBus.addListener(CapabilitySetup::onRegisterCapabilities);
         modBus.addListener(Tooltips::onRegisterTooltipAppenders);
+
+        NeoForge.EVENT_BUS.addListener(TickGroupManager::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(TickGroupManager::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(TickGroupManager::onLevelUnload);
     }
 }
