@@ -20,13 +20,13 @@ import java.util.Set;
 import java.util.function.IntFunction;
 
 public enum Enhancement implements StringRepresentable {
-    SPEED           (1, 5, AttributeConfigs.Enhancements.SPEED),
-    ENERGY_STORAGE  (3, 1, AttributeConfigs.Enhancements.ENERGY_STORAGE),
-    RANGE           (4, 1, AttributeConfigs.Enhancements.RANGE),
-    SECONDARY_CHANCE(1, 5, AttributeConfigs.Enhancements.SECONDARY_CHANCE),
-    SECONDARY_VOID  (1, 1, AttributeConfigs.Enhancements.SECONDARY_VOID),
-    FLUID_CRAFTING  (1, 1, AttributeConfigs.Enhancements.FLUID_CRAFTING),
-    FUEL_EFFICIENY  (1, 5, AttributeConfigs.Enhancements.FUEL_EFFICIENCY),
+    SPEED           (5, AttributeConfigs.Enhancements.SPEED),
+    ENERGY_STORAGE  (3, AttributeConfigs.Enhancements.ENERGY_STORAGE),
+    RANGE           (4, AttributeConfigs.Enhancements.RANGE),
+    SECONDARY_CHANCE(5, AttributeConfigs.Enhancements.SECONDARY_CHANCE),
+    SECONDARY_VOID  (1, AttributeConfigs.Enhancements.SECONDARY_VOID),
+    FLUID_CRAFTING  (1, AttributeConfigs.Enhancements.FLUID_CRAFTING),
+    FUEL_EFFICIENY  (5, AttributeConfigs.Enhancements.FUEL_EFFICIENCY),
     ;
 
     private static final Enhancement[] VALUES = values();
@@ -36,51 +36,33 @@ public enum Enhancement implements StringRepresentable {
     public static final int MAX_SLOTS = 4;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
-    private final int levels;
     private final int maxCount;
     private final Map<MachineAttribute, MachineAttribute.Modifier[]> modifiers = new EnumMap<>(MachineAttribute.class);
     private final Set<Enhancement> compatibleEnhancements = new ReferenceOpenHashSet<>();
 
-    Enhancement(int levels, int maxCount, List<ModifierSpec> attribSpecs) {
-        this.levels = levels;
+    Enhancement(int maxCount, List<ModifierSpec> attribSpecs) {
         this.maxCount = maxCount;
         for (ModifierSpec spec : attribSpecs) {
-            spec.build(modifiers, levels, maxCount);
+            spec.build(modifiers, maxCount);
         }
-    }
-
-    public int getLevels() {
-        return levels;
     }
 
     public int getMaxCount() {
         return maxCount;
     }
 
-    public MachineAttribute.@Nullable Modifier getAttributeModifier(MachineAttribute attribute, int level, int count) {
+    public MachineAttribute.@Nullable Modifier getAttributeModifier(MachineAttribute attribute, int count) {
         MachineAttribute.Modifier[] mods = modifiers.get(attribute);
-        return mods != null ? mods[modifierIndex(level, count, maxCount)] : null;
+        return mods != null ? mods[count - 1] : null;
     }
 
     public boolean isCompatibleWith(Enhancement other) {
         return compatibleEnhancements.contains(other);
     }
 
-    public String makeLevelName(int level) {
-        String name = "enhancement_" + getSerializedName();
-        if (levels > 1) {
-            name += "_" + level;
-        }
-        return name;
-    }
-
     @Override
     public String getSerializedName() {
         return name;
-    }
-
-    private static int modifierIndex(int level, int count, int maxCount) {
-        return level * maxCount + (count - 1);
     }
 
     static {
@@ -107,20 +89,18 @@ public enum Enhancement implements StringRepresentable {
     }
 
     public record ModifierSpec(MachineAttribute attribute, MachineAttribute.Operation operation, ValueFunction valueFunction) {
-        public void build(Map<MachineAttribute, MachineAttribute.Modifier[]> modifiers, int levels, int maxCount) {
-            MachineAttribute.Modifier[] mods = new MachineAttribute.Modifier[levels * maxCount];
-            for (int level = 0; level < levels; level++) {
-                for (int count = 1; count <= maxCount; count++) {
-                    float value = valueFunction.apply(level, count);
-                    mods[modifierIndex(level, count, maxCount)] = new MachineAttribute.Modifier(attribute, operation, value);
-                }
+        public void build(Map<MachineAttribute, MachineAttribute.Modifier[]> modifiers, int maxCount) {
+            MachineAttribute.Modifier[] mods = new MachineAttribute.Modifier[maxCount];
+            for (int count = 1; count <= maxCount; count++) {
+                float value = valueFunction.apply(count);
+                mods[count - 1] = new MachineAttribute.Modifier(attribute, operation, value);
             }
             modifiers.put(attribute, mods);
         }
 
         @FunctionalInterface
         public interface ValueFunction {
-            float apply(int level, int count);
+            float apply(int count);
         }
     }
 }

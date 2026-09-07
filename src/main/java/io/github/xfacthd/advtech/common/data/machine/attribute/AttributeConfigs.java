@@ -56,17 +56,17 @@ public final class AttributeConfigs {
 
     public static final class Enhancements {
         public static final List<Enhancement.ModifierSpec> SPEED = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.SPEED, MachineAttribute.Operation.ADD_MULTIPIED_BASE, (_, count) -> 1 + count),
-                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, (_, count) -> count * .1F)
+                new Enhancement.ModifierSpec(MachineAttribute.SPEED, MachineAttribute.Operation.ADD_MULTIPIED_BASE, count -> count),
+                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, count -> count * .1F)
         );
         public static final List<Enhancement.ModifierSpec> ENERGY_STORAGE = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_STORAGE, MachineAttribute.Operation.ADD_MULTIPIED_BASE, (level, _) -> level + 1)
+                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_STORAGE, MachineAttribute.Operation.ADD_MULTIPIED_BASE, count -> count)
         );
         public static final List<Enhancement.ModifierSpec> RANGE = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.RANGE, MachineAttribute.Operation.ADD_MULTIPIED_BASE, (level, _) -> level + 1)
+                new Enhancement.ModifierSpec(MachineAttribute.RANGE, MachineAttribute.Operation.ADD_MULTIPIED_BASE, count -> count)
         );
         public static final List<Enhancement.ModifierSpec> SECONDARY_CHANCE = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.SECONDARY_OUTPUT_CHANCE, MachineAttribute.Operation.ADD_VALUE, (_, count) -> switch (count) {
+                new Enhancement.ModifierSpec(MachineAttribute.SECONDARY_OUTPUT_CHANCE, MachineAttribute.Operation.ADD_VALUE, count -> switch (count) {
                     case 1 -> .5F;
                     case 2 -> .75F;
                     case 3 -> 1.5F;
@@ -74,16 +74,16 @@ public final class AttributeConfigs {
                     case 5 -> 5F;
                     default -> throw new IllegalArgumentException("Invalid count: " + count);
                 }),
-                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, (_, count) -> count * .1F)
+                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, count -> count * .1F)
         );
         public static final List<Enhancement.ModifierSpec> SECONDARY_VOID = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.SECONDARY_OUTPUT_CHANCE, MachineAttribute.Operation.SET_VALUE, (_, _) -> 0F)
+                new Enhancement.ModifierSpec(MachineAttribute.SECONDARY_OUTPUT_CHANCE, MachineAttribute.Operation.SET_VALUE, _ -> 0F)
         );
         public static final List<Enhancement.ModifierSpec> FLUID_CRAFTING = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.FLUID_HANDLING, MachineAttribute.Operation.SET_VALUE, (_, _) -> 1F)
+                new Enhancement.ModifierSpec(MachineAttribute.FLUID_HANDLING, MachineAttribute.Operation.SET_VALUE, _ -> 1F)
         );
         public static final List<Enhancement.ModifierSpec> FUEL_EFFICIENCY = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, (_, count) -> count * .2F)
+                new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, count -> count * .2F)
         );
 
         private Enhancements() { }

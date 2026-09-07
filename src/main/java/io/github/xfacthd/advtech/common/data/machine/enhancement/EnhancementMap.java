@@ -19,7 +19,7 @@ public final class EnhancementMap implements ValueIOSerializable {
     public float applyModifiers(MachineAttribute attribute, float baseValue) {
         float accValue = baseValue;
         for (Map.Entry<Enhancement, Entry> entry : enhancements.entrySet()) {
-            MachineAttribute.Modifier modifier = entry.getKey().getAttributeModifier(attribute, entry.getValue().level, entry.getValue().count);
+            MachineAttribute.Modifier modifier = entry.getKey().getAttributeModifier(attribute, entry.getValue().count);
             if (modifier != null) {
                 accValue = modifier.apply(baseValue, accValue);
             }
@@ -37,9 +37,8 @@ public final class EnhancementMap implements ValueIOSerializable {
         input.read("enhancements", MAP_CODEC).ifPresent(enhancements::putAll);
     }
 
-    private record Entry(int level, int count) {
+    private record Entry(int count) {
         static final Codec<Entry> CODEC = RecordCodecBuilder.create(inst -> inst.group(
-                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("level").forGetter(Entry::level),
                 ExtraCodecs.POSITIVE_INT.fieldOf("count").forGetter(Entry::count)
         ).apply(inst, Entry::new));
     }

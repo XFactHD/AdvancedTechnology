@@ -54,7 +54,7 @@ public final class ATCreativeModeTabs {
                     output.accept(ATContent.ITEM_WRENCH.value());
 
                     ATContent.ITEMS_MACHINE_UPGRADE.values().forEach(item -> output.accept(item.value()));
-                    ATContent.ITEMS_ENHANCEMENT.forEach(item -> output.accept(item.value()));
+                    ATContent.ITEMS_ENHANCEMENT.values().forEach(item -> output.accept(item.value()));
                 })
                 .build();
     }

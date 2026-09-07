@@ -29,7 +29,7 @@ public final class ATItemModelProvider extends ATModelProvider {
         for (Holder<Item> item : ATContent.ITEMS_MACHINE_UPGRADE.values()) {
             generateFlatItem(item.value(), "tool/");
         }
-        for (Holder<Item> item : ATContent.ITEMS_ENHANCEMENT) {
+        for (Holder<Item> item : ATContent.ITEMS_ENHANCEMENT.values()) {
             generateFlatItem(item.value(), "tool/");
         }
     }
