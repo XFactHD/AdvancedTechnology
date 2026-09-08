@@ -4,4 +4,6 @@ import net.minecraft.core.component.DataComponentMap;
 
 public interface ConfigurableBlockEntity {
     void collectConfigData(DataComponentMap.Builder builder);
+
+    void collectFullData(DataComponentMap.Builder builder);
 }
