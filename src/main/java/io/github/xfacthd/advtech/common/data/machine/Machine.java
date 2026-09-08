@@ -113,6 +113,10 @@ public enum Machine implements StringRepresentable {
         return attributes;
     }
 
+    public float getAttributeBaseValue(MachineAttribute attribute) {
+        return attributes.get(attribute).value();
+    }
+
     public boolean supportsEnhancement(Enhancement type) {
         return supportedEnhancements.contains(type);
     }
