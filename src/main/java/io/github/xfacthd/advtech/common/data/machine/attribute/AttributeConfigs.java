@@ -79,9 +79,6 @@ public final class AttributeConfigs {
         public static final List<Enhancement.ModifierSpec> SECONDARY_VOID = List.of(
                 new Enhancement.ModifierSpec(MachineAttribute.SECONDARY_OUTPUT_CHANCE, MachineAttribute.Operation.SET_VALUE, _ -> 0F)
         );
-        public static final List<Enhancement.ModifierSpec> FLUID_CRAFTING = List.of(
-                new Enhancement.ModifierSpec(MachineAttribute.FLUID_HANDLING, MachineAttribute.Operation.SET_VALUE, _ -> 1F)
-        );
         public static final List<Enhancement.ModifierSpec> FUEL_EFFICIENCY = List.of(
                 new Enhancement.ModifierSpec(MachineAttribute.ENERGY_FACTOR, MachineAttribute.Operation.ADD_VALUE, count -> count * .2F)
         );

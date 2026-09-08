@@ -15,7 +15,6 @@ public enum MachineAttribute implements StringRepresentable {
     ITEM_AUTO_TRANSFER_SIZE,
     FLUID_AUTO_TRANSFER_SIZE,
     SECONDARY_OUTPUT_CHANCE,
-    FLUID_HANDLING,
     ;
 
     public static final Codec<MachineAttribute> CODEC = StringRepresentable.fromEnum(MachineAttribute::values);

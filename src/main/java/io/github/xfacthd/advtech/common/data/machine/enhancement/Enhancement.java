@@ -25,7 +25,7 @@ public enum Enhancement implements StringRepresentable {
     RANGE           (4, AttributeConfigs.Enhancements.RANGE),
     SECONDARY_CHANCE(5, AttributeConfigs.Enhancements.SECONDARY_CHANCE),
     SECONDARY_VOID  (1, AttributeConfigs.Enhancements.SECONDARY_VOID),
-    FLUID_CRAFTING  (1, AttributeConfigs.Enhancements.FLUID_CRAFTING),
+    FLUID_CRAFTING  (1, List.of()),
     FUEL_EFFICIENY  (5, AttributeConfigs.Enhancements.FUEL_EFFICIENCY),
     ;
 
