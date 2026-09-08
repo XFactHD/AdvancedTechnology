@@ -1,6 +1,6 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
-public final class SideConfigSpecs {
+public final class InterfaceSpecs {
     // region Producers
     // endregion
 
@@ -13,5 +13,5 @@ public final class SideConfigSpecs {
     // region Storage
     // endregion
 
-    private SideConfigSpecs() { }
+    private InterfaceSpecs() { }
 }

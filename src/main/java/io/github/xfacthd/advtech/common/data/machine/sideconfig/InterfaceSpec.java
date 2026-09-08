@@ -1,6 +1,8 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
+import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementMap;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
@@ -11,23 +13,37 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-public final class SideConfigSpec<T extends MachineInstance> {
-    private static final SideConfigSpec<?> NONE = builder().build();
+public final class InterfaceSpec<T extends MachineInstance> {
+    private static final InterfaceSpec<?> NONE = builder().build();
+    private static final InterfaceType[] TYPES = InterfaceType.values();
+    private static final SideAccess[] ACCESSES = SideAccess.values();
 
     private final Set<Side> validSides;
     private final SideAccessPredicate<T> accessPredicate;
     private final SideAccess[] accessCycle;
     private final int[] accessIndices;
+    private final SlotSpec[] slotSpecs;
+    private final boolean energy;
 
-    private SideConfigSpec(Set<Side> validSides, SideAccessPredicate<T> accessPredicate, SideAccess[] accessCycle, int[] accessIndices) {
+    private InterfaceSpec(Set<Side> validSides, SideAccessPredicate<T> accessPredicate, SideAccess[] accessCycle, int[] accessIndices, SlotSpec[] slotSpecs, boolean energy) {
         this.validSides = validSides;
         this.accessPredicate = accessPredicate;
         this.accessCycle = accessCycle;
         this.accessIndices = accessIndices;
+        this.slotSpecs = slotSpecs;
+        this.energy = energy;
     }
 
     public SideConfig<T> instantiate(T machine, Direction facing) {
         return new SideConfig<>(machine, this, facing);
+    }
+
+    public SlotSpec getSlotSpec(InterfaceType type) {
+        return slotSpecs[type.ordinal()];
+    }
+
+    public boolean hasEnergy() {
+        return energy;
     }
 
     public boolean isValid(T machine, Side side, SideAccess access) {
@@ -54,13 +70,26 @@ public final class SideConfigSpec<T extends MachineInstance> {
         return access;
     }
 
+    void computeSlotRanges(SlotRange[] target, EnhancementMap enhancements, MachineAttributeMap attributes) {
+        for (InterfaceType type : TYPES) {
+            SlotRangeFunction rangeFunction = slotSpecs[type.ordinal()].rangeFunction();
+            for (SideAccess access : ACCESSES) {
+                target[slotRangeIndex(type, access)] = rangeFunction.get(access, enhancements, attributes);
+            }
+        }
+    }
+
+    static int slotRangeIndex(InterfaceType type, SideAccess access) {
+        return type.ordinal() * SideAccess.COUNT + access.ordinal();
+    }
+
     static <T extends MachineInstance> Builder<T> builder() {
         return new Builder<>();
     }
 
     @SuppressWarnings("unchecked")
-    public static <T extends MachineInstance> SideConfigSpec<T> none() {
-        return (SideConfigSpec<T>) NONE;
+    public static <T extends MachineInstance> InterfaceSpec<T> none() {
+        return (InterfaceSpec<T>) NONE;
     }
 
     static final class Builder<T extends MachineInstance> {
@@ -76,8 +105,12 @@ public final class SideConfigSpec<T extends MachineInstance> {
         private boolean multiInput = false;
         private boolean output = false;
         private boolean multiOutput = false;
+        private final SlotSpec[] slotSpecs = new SlotSpec[InterfaceType.COUNT];
+        private boolean energy = false;
 
-        private Builder() { }
+        private Builder() {
+            Arrays.fill(slotSpecs, SlotSpec.NONE);
+        }
 
         public Builder<T> withAllSides() {
             return withSides(ALL);
@@ -157,7 +190,17 @@ public final class SideConfigSpec<T extends MachineInstance> {
             return this;
         }
 
-        public SideConfigSpec<T> build() {
+        public Builder<T> withSlots(InterfaceType type, int inputs, int outputs, SlotRangeFunction slotRangeFunction) {
+            slotSpecs[type.ordinal()] = new SlotSpec(inputs + outputs, inputs, outputs, slotRangeFunction);
+            return this;
+        }
+
+        public Builder<T> withEnergy() {
+            this.energy = true;
+            return this;
+        }
+
+        public InterfaceSpec<T> build() {
             List<SideAccess> accessCycle = new ArrayList<>(SideAccess.COUNT);
             if (none) {
                 accessCycle.add(SideAccess.NONE);
@@ -182,7 +225,7 @@ public final class SideConfigSpec<T extends MachineInstance> {
                 SideAccess access = accessCycle.get(i);
                 accessIndices[access.ordinal()] = i;
             }
-            return new SideConfigSpec<>(validSides, assemblePredicate(), accessCycle.toArray(SideAccess[]::new), accessIndices);
+            return new InterfaceSpec<>(validSides, assemblePredicate(), accessCycle.toArray(SideAccess[]::new), accessIndices, slotSpecs, energy);
         }
 
         private SideAccessPredicate<T> assemblePredicate() {
