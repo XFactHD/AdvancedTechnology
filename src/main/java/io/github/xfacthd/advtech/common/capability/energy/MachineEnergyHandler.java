@@ -2,6 +2,8 @@ package io.github.xfacthd.advtech.common.capability.energy;
 
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -46,5 +48,20 @@ public final class MachineEnergyHandler extends SimpleEnergyHandler {
         this.capacity = capacity;
         maxInsert = maxExtract = capacity / 10;
         energy = Math.min(energy, capacity);
+    }
+
+    @Override
+    public void serialize(ValueOutput output) {
+        ValueOutput childOutput = output.child("energy");
+        childOutput.putInt("capacity", capacity);
+        childOutput.putInt("stored", energy);
+    }
+
+    @Override
+    public void deserialize(ValueInput input) {
+        input.child("energy").ifPresent(childInput -> {
+            capacity = childInput.getIntOr("capacity", capacity);
+            energy = childInput.getIntOr("stored", 0);
+        });
     }
 }
