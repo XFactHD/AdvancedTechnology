@@ -2,12 +2,15 @@ package io.github.xfacthd.advtech.common.capability.energy;
 
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpec;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public final class MachineEnergyHandler extends SimpleEnergyHandler {
+    public static final String NBT_KEY = "energy";
+
     private final boolean canInsert;
     private final boolean canExtract;
     private final Runnable changeListener;
@@ -15,9 +18,9 @@ public final class MachineEnergyHandler extends SimpleEnergyHandler {
     public MachineEnergyHandler(Machine machine, Runnable changeListener) {
         int capacity = (int) machine.getAttributeBaseValue(MachineAttribute.ENERGY_STORAGE);
         super(capacity, capacity / 10);
-        // TODO: get I/O flags from interface spec once renamed and adjusted
-        this.canInsert = true;
-        this.canExtract = true;
+        InterfaceSpec<?> spec = machine.getInterfaceSpec();
+        this.canInsert = spec.hasEnergyInput();
+        this.canExtract = spec.hasEnergyOutput();
         this.changeListener = changeListener;
     }
 
@@ -52,14 +55,14 @@ public final class MachineEnergyHandler extends SimpleEnergyHandler {
 
     @Override
     public void serialize(ValueOutput output) {
-        ValueOutput childOutput = output.child("energy");
+        ValueOutput childOutput = output.child(NBT_KEY);
         childOutput.putInt("capacity", capacity);
         childOutput.putInt("stored", energy);
     }
 
     @Override
     public void deserialize(ValueInput input) {
-        input.child("energy").ifPresent(childInput -> {
+        input.child(NBT_KEY).ifPresent(childInput -> {
             capacity = childInput.getIntOr("capacity", capacity);
             energy = childInput.getIntOr("stored", 0);
         });

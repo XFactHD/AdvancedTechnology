@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Objects;
 
 public abstract class BasicResourceHandler<T extends Resource> implements ResourceHandler<T>, ValueIOSerializable {
+    public static final String NBT_KEY = "stacks";
+
     private final Codec<List<MutableStack<T>>> listCodec;
     private final MutableStack<T> emptyStack;
     private final List<MutableStack<T>> stacks;
@@ -143,12 +145,12 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
 
     @Override
     public void serialize(ValueOutput output) {
-        output.store("stacks", listCodec, stacks);
+        output.store(NBT_KEY, listCodec, stacks);
     }
 
     @Override
     public void deserialize(ValueInput input) {
-        input.read("stacks", listCodec).ifPresent(list -> {
+        input.read(NBT_KEY, listCodec).ifPresent(list -> {
             for (int i = 0; i < list.size() && i < stacks.size(); i++) {
                 stacks.set(i, list.get(i));
             }

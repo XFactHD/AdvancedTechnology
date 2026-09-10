@@ -6,6 +6,8 @@ import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementConfigs;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpec;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpecs;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpec;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpecs;
 import io.github.xfacthd.advtech.common.util.Utils;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import net.minecraft.core.BlockPos;
@@ -44,10 +46,12 @@ public enum Machine implements StringRepresentable {
     private final boolean multiblock;
     private final BlockFactory blockFactory;
     private final BlockEntityType.BlockEntitySupplier<BlockEntity> blockEntityFactory;
+    private final BlockEntityType.BlockEntitySupplier<MachineBlockEntity> blockEntityFactory;
     private final Map<MachineAttribute, MachineAttribute.BaseValue> attributes;
     private final Set<Enhancement> supportedEnhancements;
+    private final InterfaceSpec<? extends MachineBlockEntity> interfaceSpec;
 
-    <T extends BlockEntity & MachineInstance> Machine(
+    <T extends MachineBlockEntity> Machine(
             boolean activeState,
             boolean emitsLightWhileActive,
             boolean rotatable,
@@ -57,7 +61,7 @@ public enum Machine implements StringRepresentable {
             BlockEntityFactory<T> blockEntityFactory,
             List<MachineAttribute.BaseValue> attributes,
             Set<Enhancement> supportedEnhancements,
-            SideConfigSpec<T> sideConfigSpec
+            InterfaceSpec<T> interfaceSpec
     ) {
         this.activeState = activeState;
         this.emitsLightWhileActive = emitsLightWhileActive;
@@ -66,8 +70,10 @@ public enum Machine implements StringRepresentable {
         this.multiblock = multiblock;
         this.blockFactory = blockFactory.bind(this);
         this.blockEntityFactory = blockEntityFactory.bind(this, sideConfigSpec);
+        this.blockEntityFactory = blockEntityFactory.bind(this);
         this.attributes = Utils.asEnumMap(attributes, MachineAttribute.BaseValue::attribute);
         this.supportedEnhancements = EnumSet.copyOf(supportedEnhancements);
+        this.interfaceSpec = interfaceSpec;
 
         if (!activeState && emitsLightWhileActive) {
             throw new IllegalArgumentException("Cannot emit light while working without having an active state");
@@ -107,6 +113,10 @@ public enum Machine implements StringRepresentable {
 
     public BlockEntityType.BlockEntitySupplier<BlockEntity> getBlockEntityFactory() {
         return blockEntityFactory;
+    @SuppressWarnings("unchecked")
+    public <B extends MachineBlockEntity> BlockEntityType.BlockEntitySupplier<B> getBlockEntityFactory() {
+        return (BlockEntityType.BlockEntitySupplier<B>) blockEntityFactory;
+    }
     }
 
     public Map<MachineAttribute, MachineAttribute.BaseValue> getAttributes() {
@@ -119,6 +129,11 @@ public enum Machine implements StringRepresentable {
 
     public boolean supportsEnhancement(Enhancement type) {
         return supportedEnhancements.contains(type);
+    }
+
+    @SuppressWarnings("unchecked")
+    public <B extends MachineBlockEntity> InterfaceSpec<B> getInterfaceSpec() {
+        return (InterfaceSpec<B>) interfaceSpec;
     }
 
     @Override
@@ -136,11 +151,11 @@ public enum Machine implements StringRepresentable {
     }
 
     @FunctionalInterface
-    private interface BlockEntityFactory<T extends BlockEntity & MachineInstance> {
-        T create(Machine machine, SideConfigSpec<T> sideSpec, BlockPos pos, BlockState state);
+    private interface BlockEntityFactory<T extends MachineBlockEntity> {
+        T create(Machine machine, BlockPos pos, BlockState state);
 
-        default BlockEntityType.BlockEntitySupplier<BlockEntity> bind(Machine machine, SideConfigSpec<T> sideSpec) {
-            return (pos, state) -> create(machine, sideSpec, pos, state);
+        default BlockEntityType.BlockEntitySupplier<MachineBlockEntity> bind(Machine machine) {
+            return (pos, state) -> create(machine, pos, state);
         }
     }
 }

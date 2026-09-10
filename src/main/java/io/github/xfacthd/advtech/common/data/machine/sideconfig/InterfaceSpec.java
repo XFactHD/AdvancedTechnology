@@ -24,14 +24,26 @@ public final class InterfaceSpec<T extends MachineInstance> {
     private final int[] accessIndices;
     private final SlotSpec[] slotSpecs;
     private final boolean energy;
+    private final boolean energyInput;
+    private final boolean energyOutput;
 
-    private InterfaceSpec(Set<Side> validSides, SideAccessPredicate<T> accessPredicate, SideAccess[] accessCycle, int[] accessIndices, SlotSpec[] slotSpecs, boolean energy) {
+    private InterfaceSpec(
+            Set<Side> validSides,
+            SideAccessPredicate<T> accessPredicate,
+            SideAccess[] accessCycle,
+            int[] accessIndices,
+            SlotSpec[] slotSpecs,
+            boolean energyInput,
+            boolean energyOutput
+    ) {
         this.validSides = validSides;
         this.accessPredicate = accessPredicate;
         this.accessCycle = accessCycle;
         this.accessIndices = accessIndices;
         this.slotSpecs = slotSpecs;
-        this.energy = energy;
+        this.energy = energyInput || energyOutput;
+        this.energyInput = energyInput;
+        this.energyOutput = energyOutput;
     }
 
     public SideConfig<T> instantiate(T machine, Direction facing) {
@@ -44,6 +56,14 @@ public final class InterfaceSpec<T extends MachineInstance> {
 
     public boolean hasEnergy() {
         return energy;
+    }
+
+    public boolean hasEnergyInput() {
+        return energyInput;
+    }
+
+    public boolean hasEnergyOutput() {
+        return energyOutput;
     }
 
     public boolean isValid(T machine, Side side, SideAccess access) {
@@ -106,7 +126,8 @@ public final class InterfaceSpec<T extends MachineInstance> {
         private boolean output = false;
         private boolean multiOutput = false;
         private final SlotSpec[] slotSpecs = new SlotSpec[InterfaceType.COUNT];
-        private boolean energy = false;
+        private boolean energyInput = false;
+        private boolean energyOutput = false;
 
         private Builder() {
             Arrays.fill(slotSpecs, SlotSpec.NONE);
@@ -195,8 +216,13 @@ public final class InterfaceSpec<T extends MachineInstance> {
             return this;
         }
 
-        public Builder<T> withEnergy() {
-            this.energy = true;
+        public Builder<T> withEnergyInput() {
+            this.energyInput = input;
+            return this;
+        }
+
+        public Builder<T> withEnergyOutput() {
+            this.energyOutput = output;
             return this;
         }
 
@@ -225,7 +251,7 @@ public final class InterfaceSpec<T extends MachineInstance> {
                 SideAccess access = accessCycle.get(i);
                 accessIndices[access.ordinal()] = i;
             }
-            return new InterfaceSpec<>(validSides, assemblePredicate(), accessCycle.toArray(SideAccess[]::new), accessIndices, slotSpecs, energy);
+            return new InterfaceSpec<>(validSides, assemblePredicate(), accessCycle.toArray(SideAccess[]::new), accessIndices, slotSpecs, energyInput, energyOutput);
         }
 
         private SideAccessPredicate<T> assemblePredicate() {

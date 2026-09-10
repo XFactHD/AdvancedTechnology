@@ -9,6 +9,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import java.util.List;
 
 public class FluidResourceHandler extends BasicResourceHandler<FluidResource> {
+    public static final String NBT_KEY = "fluids";
     private static final Codec<MutableStack<FluidResource>> CODEC = MutableStack.codec(FluidResource.CODEC);
     private static final Codec<List<MutableStack<FluidResource>>> LIST_CODEC = CODEC.listOf();
     private static final MutableStack<FluidResource> EMPTY_STACK = MutableStack.empty(FluidResource.EMPTY);
@@ -31,18 +32,24 @@ public class FluidResourceHandler extends BasicResourceHandler<FluidResource> {
 
     public void setCapacity(int capacity) {
         this.capacity = capacity;
+        for (int i = 0; i < size(); i++) {
+            FluidResource resource = getResource(i);
+            if (!resource.isEmpty()) {
+                set(i, resource, Math.min(capacity, getAmountAsInt(i)));
+            }
+        }
     }
 
     @Override
     public void serialize(ValueOutput output) {
-        ValueOutput childOutput = output.child("fluids");
+        ValueOutput childOutput = output.child(NBT_KEY);
         super.serialize(childOutput);
         childOutput.putInt("capacity", capacity);
     }
 
     @Override
     public void deserialize(ValueInput input) {
-        input.child("fluids").ifPresent(childInput -> {
+        input.child(NBT_KEY).ifPresent(childInput -> {
             super.deserialize(input);
             capacity = childInput.getIntOr("capacity", capacity);
         });

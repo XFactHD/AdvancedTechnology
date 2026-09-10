@@ -1,6 +1,8 @@
 package io.github.xfacthd.advtech.common.capability.item;
 
 import io.github.xfacthd.advtech.common.data.machine.Machine;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceType;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.SlotSpec;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -17,8 +19,9 @@ public final class MachineItemResourceHandler extends ItemResourceHandler {
     }
 
     public MachineItemResourceHandler(Machine machine, InputPredicate inputFilter, IntConsumer changeListener) {
-        super(machine.getTotalSlots());
-        this.inputSlots = machine.getInputSlots();
+        SlotSpec slotSpec = machine.getInterfaceSpec().getSlotSpec(InterfaceType.ITEM);
+        super(slotSpec.total());
+        this.inputSlots = slotSpec.inputs();
         this.inputFilter = inputFilter;
         this.changeListener = changeListener;
     }
