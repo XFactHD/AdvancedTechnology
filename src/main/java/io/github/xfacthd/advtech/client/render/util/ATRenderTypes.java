@@ -3,7 +3,6 @@ package io.github.xfacthd.advtech.client.render.util;
 import io.github.xfacthd.advtech.client.util.ClientUtils;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.neoforged.fml.ModList;
@@ -36,7 +35,6 @@ public final class ATRenderTypes {
             "entity_translucent_cull_item_target_no_shade",
             RenderSetup.builder(ATRenderPipelines.ENTITY_TRANSLUCENT_CULL_NO_SHADE)
                     .withTexture("Sampler0", ClientUtils.BLOCK_ATLAS)
-                    .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()

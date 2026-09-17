@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/machine/casing"
+        "recipes": "advtech:crafting/machine/casing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

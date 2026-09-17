@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/powdered_lead"
+        "recipes": "advtech:blasting/powdered_lead"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

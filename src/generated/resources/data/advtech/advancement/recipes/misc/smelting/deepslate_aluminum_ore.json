@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:smelting/deepslate_aluminum_ore"
+        "recipes": "advtech:smelting/deepslate_aluminum_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

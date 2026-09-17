@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/powdered_electrum"
+        "recipes": "advtech:blasting/powdered_electrum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

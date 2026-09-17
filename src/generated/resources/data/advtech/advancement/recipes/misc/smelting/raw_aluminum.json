@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:smelting/raw_aluminum"
+        "recipes": "advtech:smelting/raw_aluminum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

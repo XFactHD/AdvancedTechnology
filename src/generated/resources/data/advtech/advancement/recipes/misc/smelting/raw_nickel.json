@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:smelting/raw_nickel"
+        "recipes": "advtech:smelting/raw_nickel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

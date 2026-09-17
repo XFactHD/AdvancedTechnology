@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/powdered_zirconium"
+        "recipes": "advtech:blasting/powdered_zirconium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

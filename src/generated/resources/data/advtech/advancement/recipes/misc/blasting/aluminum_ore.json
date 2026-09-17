@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/aluminum_ore"
+        "recipes": "advtech:blasting/aluminum_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_raw_nickel"
+        "recipes": "advtech:crafting/storage/pack_raw_nickel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

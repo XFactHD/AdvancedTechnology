@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/powdered_bronze"
+        "recipes": "advtech:crafting/material/powdered_bronze"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

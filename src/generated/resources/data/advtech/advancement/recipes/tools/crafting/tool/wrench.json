@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/tool/wrench"
+        "recipes": "advtech:crafting/tool/wrench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_electrum_ingots"
+        "recipes": "advtech:crafting/storage/pack_electrum_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

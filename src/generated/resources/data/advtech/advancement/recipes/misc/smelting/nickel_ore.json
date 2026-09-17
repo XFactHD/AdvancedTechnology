@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:smelting/nickel_ore"
+        "recipes": "advtech:smelting/nickel_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

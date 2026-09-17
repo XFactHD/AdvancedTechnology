@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_steel_nuggets"
+        "recipes": "advtech:crafting/storage/pack_steel_nuggets"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

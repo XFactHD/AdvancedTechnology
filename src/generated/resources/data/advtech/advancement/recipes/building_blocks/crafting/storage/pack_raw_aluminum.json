@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_raw_aluminum"
+        "recipes": "advtech:crafting/storage/pack_raw_aluminum"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

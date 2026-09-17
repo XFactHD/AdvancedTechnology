@@ -1,5 +1,6 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
   "ingredient": "advtech:powdered_iron",
   "result": {
     "id": "minecraft:iron_ingot"

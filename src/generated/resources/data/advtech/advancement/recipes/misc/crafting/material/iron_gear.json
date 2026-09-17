@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/iron_gear"
+        "recipes": "advtech:crafting/material/iron_gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/tin_ore"
+        "recipes": "advtech:blasting/tin_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

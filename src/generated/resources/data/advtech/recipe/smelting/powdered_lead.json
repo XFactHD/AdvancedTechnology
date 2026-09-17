@@ -1,5 +1,6 @@
 {
   "type": "minecraft:smelting",
+  "cookingtime": 200,
   "ingredient": "advtech:powdered_lead",
   "result": {
     "id": "advtech:lead_ingot"

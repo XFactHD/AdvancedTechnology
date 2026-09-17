@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/copper_gear"
+        "recipes": "advtech:crafting/material/copper_gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/zirconium_gear"
+        "recipes": "advtech:crafting/material/zirconium_gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

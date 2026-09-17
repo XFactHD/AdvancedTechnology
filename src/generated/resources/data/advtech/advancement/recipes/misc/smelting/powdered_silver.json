@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:smelting/powdered_silver"
+        "recipes": "advtech:smelting/powdered_silver"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

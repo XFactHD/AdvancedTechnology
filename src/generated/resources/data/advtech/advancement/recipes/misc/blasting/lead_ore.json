@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/lead_ore"
+        "recipes": "advtech:blasting/lead_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

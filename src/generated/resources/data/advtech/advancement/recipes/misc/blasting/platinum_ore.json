@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/platinum_ore"
+        "recipes": "advtech:blasting/platinum_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

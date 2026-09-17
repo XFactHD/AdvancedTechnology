@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/deepslate_silver_ore"
+        "recipes": "advtech:blasting/deepslate_silver_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

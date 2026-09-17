@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/powdered_constantan"
+        "recipes": "advtech:blasting/powdered_constantan"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

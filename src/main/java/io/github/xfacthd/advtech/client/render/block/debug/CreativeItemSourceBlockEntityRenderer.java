@@ -38,7 +38,7 @@ public final class CreativeItemSourceBlockEntityRenderer implements BlockEntityR
         AABB bounds = renderState.getModelBoundingBox();
         double y = -bounds.minY + .5 - ((bounds.maxY - bounds.minY) / 2D);
         poseStack.translate(.5F, (float) y, .5F);
-        poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+        poseStack.rotateDegrees(Axis.YP, angle);
         renderState.submit(poseStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }

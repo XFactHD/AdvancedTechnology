@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_coke"
+        "recipes": "advtech:crafting/storage/pack_coke"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

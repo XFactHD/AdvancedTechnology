@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:blasting/nickel_ore"
+        "recipes": "advtech:blasting/nickel_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

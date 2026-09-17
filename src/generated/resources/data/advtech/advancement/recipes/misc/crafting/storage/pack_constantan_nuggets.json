@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/pack_constantan_nuggets"
+        "recipes": "advtech:crafting/storage/pack_constantan_nuggets"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

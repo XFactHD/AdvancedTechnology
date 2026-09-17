@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/bronze_gear"
+        "recipes": "advtech:crafting/material/bronze_gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

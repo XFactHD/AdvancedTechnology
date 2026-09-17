@@ -1,5 +1,6 @@
 {
   "type": "minecraft:blasting",
+  "cookingtime": 100,
   "ingredient": "advtech:powdered_electrum",
   "result": {
     "id": "advtech:electrum_ingot"

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/unpack_zirconium_ingots"
+        "recipes": "advtech:crafting/storage/unpack_zirconium_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

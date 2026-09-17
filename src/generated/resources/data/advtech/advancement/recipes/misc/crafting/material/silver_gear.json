@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/material/silver_gear"
+        "recipes": "advtech:crafting/material/silver_gear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

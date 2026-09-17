@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "advtech:crafting/storage/unpack_charcoal"
+        "recipes": "advtech:crafting/storage/unpack_charcoal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
