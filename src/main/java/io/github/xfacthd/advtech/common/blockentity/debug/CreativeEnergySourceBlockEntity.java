@@ -30,6 +30,7 @@ public final class CreativeEnergySourceBlockEntity extends BaseBlockEntity {
             if (capability != null) {
                 try (Transaction tx = Transaction.openRoot()) {
                     capability.insert(Integer.MAX_VALUE, tx);
+                    tx.commit();
                 }
             }
         }
