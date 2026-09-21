@@ -8,7 +8,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import java.util.List;
 
 public class ItemResourceHandler extends BasicResourceHandler<ItemResource> {
-    private static final Codec<MutableStack<ItemResource>> CODEC = MutableStack.codec(ItemResource.CODEC);
+    private static final Codec<MutableStack<ItemResource>> CODEC = MutableStack.codec(ItemResource.OPTIONAL_CODEC);
     private static final Codec<List<MutableStack<ItemResource>>> LIST_CODEC = CODEC.listOf();
     private static final MutableStack<ItemResource> EMPTY_STACK = MutableStack.empty(ItemResource.EMPTY);
 

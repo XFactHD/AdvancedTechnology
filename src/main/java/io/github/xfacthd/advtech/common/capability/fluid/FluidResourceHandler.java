@@ -10,7 +10,7 @@ import java.util.List;
 
 public class FluidResourceHandler extends BasicResourceHandler<FluidResource> {
     public static final String NBT_KEY = "fluids";
-    private static final Codec<MutableStack<FluidResource>> CODEC = MutableStack.codec(FluidResource.CODEC);
+    private static final Codec<MutableStack<FluidResource>> CODEC = MutableStack.codec(FluidResource.OPTIONAL_CODEC);
     private static final Codec<List<MutableStack<FluidResource>>> LIST_CODEC = CODEC.listOf();
     private static final MutableStack<FluidResource> EMPTY_STACK = MutableStack.empty(FluidResource.EMPTY);
 
