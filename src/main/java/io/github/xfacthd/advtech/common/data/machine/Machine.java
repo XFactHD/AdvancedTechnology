@@ -1,22 +1,24 @@
 package io.github.xfacthd.advtech.common.data.machine;
 
+import io.github.xfacthd.advtech.common.block.machine.MachineBlock;
+import io.github.xfacthd.advtech.common.blockentity.machine.MachineBlockEntity;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeConfigs;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementConfigs;
-import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpec;
-import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfigSpecs;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpec;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpecs;
+import io.github.xfacthd.advtech.common.menu.machine.AbstractMachineMenu;
+import io.github.xfacthd.advtech.common.menu.machine.MachineMenuDefinition;
 import io.github.xfacthd.advtech.common.util.Utils;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -36,6 +38,12 @@ public enum Machine implements StringRepresentable {
 
     // region Storage
     // endregion
+
+    // region Transport
+    // endregion
+
+    // region Weapons
+    // endregion
     ;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
@@ -45,8 +53,9 @@ public enum Machine implements StringRepresentable {
     private final boolean leveled;
     private final boolean multiblock;
     private final BlockFactory blockFactory;
-    private final BlockEntityType.BlockEntitySupplier<BlockEntity> blockEntityFactory;
     private final BlockEntityType.BlockEntitySupplier<MachineBlockEntity> blockEntityFactory;
+    @Nullable
+    private final MachineMenuDefinition<?, ?> menuDefinition;
     private final Map<MachineAttribute, MachineAttribute.BaseValue> attributes;
     private final Set<Enhancement> supportedEnhancements;
     private final InterfaceSpec<? extends MachineBlockEntity> interfaceSpec;
@@ -59,6 +68,7 @@ public enum Machine implements StringRepresentable {
             boolean multiblock,
             MachineBlockFactory blockFactory,
             BlockEntityFactory<T> blockEntityFactory,
+            MachineMenuDefinition.@Nullable Builder<T, ?> menuDefinition,
             List<MachineAttribute.BaseValue> attributes,
             Set<Enhancement> supportedEnhancements,
             InterfaceSpec<T> interfaceSpec
@@ -69,8 +79,8 @@ public enum Machine implements StringRepresentable {
         this.leveled = leveled;
         this.multiblock = multiblock;
         this.blockFactory = blockFactory.bind(this);
-        this.blockEntityFactory = blockEntityFactory.bind(this, sideConfigSpec);
         this.blockEntityFactory = blockEntityFactory.bind(this);
+        this.menuDefinition = menuDefinition != null ? menuDefinition.build(this) : null;
         this.attributes = Utils.asEnumMap(attributes, MachineAttribute.BaseValue::attribute);
         this.supportedEnhancements = EnumSet.copyOf(supportedEnhancements);
         this.interfaceSpec = interfaceSpec;
@@ -111,16 +121,22 @@ public enum Machine implements StringRepresentable {
         return blockFactory;
     }
 
-    public BlockEntityType.BlockEntitySupplier<BlockEntity> getBlockEntityFactory() {
-        return blockEntityFactory;
     @SuppressWarnings("unchecked")
     public <B extends MachineBlockEntity> BlockEntityType.BlockEntitySupplier<B> getBlockEntityFactory() {
         return (BlockEntityType.BlockEntitySupplier<B>) blockEntityFactory;
     }
+
+    @SuppressWarnings("unchecked")
+    public <B extends MachineBlockEntity, M extends AbstractMachineMenu<B>> @Nullable MachineMenuDefinition<B, M> getMenuDefinition() {
+        return (MachineMenuDefinition<B, M>) menuDefinition;
     }
 
     public Map<MachineAttribute, MachineAttribute.BaseValue> getAttributes() {
         return attributes;
+    }
+
+    public Set<MachineAttribute> getAttributeKeys() {
+        return attributes.keySet();
     }
 
     public float getAttributeBaseValue(MachineAttribute attribute) {
@@ -143,7 +159,7 @@ public enum Machine implements StringRepresentable {
 
     @FunctionalInterface
     private interface MachineBlockFactory {
-        Block create(Machine machine, BlockBehaviour.Properties properties);
+        MachineBlock create(Machine machine, BlockBehaviour.Properties properties);
 
         default BlockFactory bind(Machine machine) {
             return props -> create(machine, props);

@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.common.data.machine.enhancement;
 
 import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
+import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeConfigs;
 import io.netty.buffer.ByteBuf;
@@ -10,6 +11,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -58,6 +60,10 @@ public enum Enhancement implements StringRepresentable {
 
     public boolean isCompatibleWith(Enhancement other) {
         return compatibleEnhancements.contains(other);
+    }
+
+    public ItemStack toStack(int count) {
+        return new ItemStack(ATContent.getEnhancementItem(this), count);
     }
 
     @Override

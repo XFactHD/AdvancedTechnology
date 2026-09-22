@@ -42,13 +42,16 @@ public final class TickGroupManager {
     }
 
     public static void onLevelTick(LevelTickEvent.Post event) {
-        ProfilerFiller profiler = Profiler.get();
-
         Level level = event.getLevel();
+        if (level.isClientSide()) {
+            return;
+        }
+
         ResourceKey<Level> dimension = level.dimension();
         long gameTime = level.getGameTime();
         TickGroup<?>[] tickGroups = GROUPS_BY_LEVEL.getOrDefault(dimension, NO_GROUPS);
 
+        ProfilerFiller profiler = Profiler.get();
         profiler.push(() -> "advtech:tick_groups (" + dimension.identifier() + ")");
         for (TickGroup<?> group : tickGroups) {
             profiler.push(group.getProfilerKey());

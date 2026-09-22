@@ -1,16 +1,22 @@
 package io.github.xfacthd.advtech.common.util;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.Containers;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -29,6 +35,10 @@ public final class Utils {
 
     public static Identifier id(String namespace, String path) {
         return Identifier.fromNamespaceAndPath(namespace, path);
+    }
+
+    public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadType(String path) {
+        return new CustomPacketPayload.Type<>(Utils.id(path));
     }
 
     public static <T> ResourceKey<T> getKeyOrThrow(Holder<T> holder) {
@@ -81,6 +91,16 @@ public final class Utils {
 
     public static boolean isY(Direction dir) {
         return dir.getAxis() == Direction.Axis.Y;
+    }
+
+    public static void dropItemResourceHandlerContents(Level level, BlockPos pos, ResourceHandler<ItemResource> itemHandler) {
+        for (int i = 0; i < itemHandler.size(); i++) {
+            int count = itemHandler.getAmountAsInt(i);
+            if (count > 0) {
+                ItemResource resource = itemHandler.getResource(i);
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), resource.toStack(count));
+            }
+        }
     }
 
     private Utils() { }

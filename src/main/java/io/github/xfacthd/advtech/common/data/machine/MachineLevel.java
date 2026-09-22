@@ -41,6 +41,10 @@ public enum MachineLevel implements StringRepresentable {
         return tintColor;
     }
 
+    public boolean isLowerThan(MachineLevel other) {
+        return ordinal() < other.ordinal();
+    }
+
     public MachineAttribute.@Nullable Modifier getAttributeModifier(MachineAttribute attribute) {
         return modifiers.get(attribute);
     }

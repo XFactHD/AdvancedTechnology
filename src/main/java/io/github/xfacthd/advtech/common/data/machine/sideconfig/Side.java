@@ -1,10 +1,15 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Direction;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 
 import java.util.Locale;
+import java.util.function.IntFunction;
 import java.util.function.UnaryOperator;
 
 public enum Side implements StringRepresentable {
@@ -16,6 +21,8 @@ public enum Side implements StringRepresentable {
     RIGHT   (false, Direction::getClockWise);
 
     public static final Codec<Side> CODEC = StringRepresentable.fromEnum(Side::values);
+    private static final IntFunction<Side> BY_ID = ByIdMap.continuous(Side::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
+    public static final StreamCodec<ByteBuf, Side> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, Side::ordinal);
     public static final int COUNT = values().length;
 
     private final String name = toString().toLowerCase(Locale.ROOT);

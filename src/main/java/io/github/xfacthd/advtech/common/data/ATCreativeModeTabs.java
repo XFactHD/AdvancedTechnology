@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.common.data;
 
 import io.github.xfacthd.advtech.common.ATContent;
+import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.util.Utils;
@@ -38,6 +39,9 @@ public final class ATCreativeModeTabs {
                 .withTabsBefore(Utils.getKeyOrThrow(ATContent.CREATIVE_TAB_MATERIALS))
                 .displayItems((_, output) -> {
                     output.accept(ATContent.BLOCK_MACHINE_CASING.value());
+                    for (Machine machine : Machine.values()) {
+                        output.accept(ATContent.getMachineBlock(machine));
+                    }
 
                     output.accept(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value());
                     output.accept(ATContent.BLOCK_CREATIVE_FLUID_SOURCE.value());

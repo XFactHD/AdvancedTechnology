@@ -1,12 +1,12 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
-import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementMap;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementStorage;
 
 interface SlotRangeFunction {
     SlotRangeFunction NONE = (_, _, _) -> SlotRange.NONE;
 
-    SlotRange get(SideAccess access, EnhancementMap enhancements, MachineAttributeMap attributes);
+    SlotRange get(SideAccess access, EnhancementStorage enhancements, MachineAttributeMap attributes);
 
     static SlotRangeFunction simple(int input, int output) {
         return simple(input, input + 1, output, output + 1);

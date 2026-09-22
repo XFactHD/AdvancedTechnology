@@ -3,7 +3,7 @@ package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 import com.mojang.serialization.Codec;
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
-import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementMap;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementStorage;
 import io.github.xfacthd.advtech.common.network.ATByteBufCodecs;
 import io.github.xfacthd.advtech.common.util.ATCodecs;
 import io.netty.buffer.ByteBuf;
@@ -37,6 +37,10 @@ public final class SideConfig<T extends MachineInstance> implements ValueIOSeria
         Arrays.fill(accessByDirection, SideAccess.NONE);
     }
 
+    public Direction getFacing() {
+        return facing;
+    }
+
     public SideAccess get(Side side) {
         return accessBySide[side.ordinal()];
     }
@@ -51,6 +55,30 @@ public final class SideConfig<T extends MachineInstance> implements ValueIOSeria
         }
         accessBySide[side.ordinal()] = access;
         accessByDirection[side.map(facing).ordinal()] = access;
+    }
+
+    public void reset(@Nullable Side side) {
+        if (side != null) {
+            reset0(side);
+        } else {
+            for (Side itSide : SIDES) {
+                reset0(itSide);
+            }
+        }
+    }
+
+    private void reset0(Side side) {
+        if (spec.isValid(machine, side, SideAccess.NONE)) {
+            set(side, SideAccess.NONE);
+        }
+    }
+
+    public void cycleForward(Side side) {
+        set(side, spec.next(machine, side, get(side)));
+    }
+
+    public void cycleBackward(Side side) {
+        set(side, spec.previous(machine, side, get(side)));
     }
 
     public void updateFacing(Direction facing) {
@@ -75,7 +103,7 @@ public final class SideConfig<T extends MachineInstance> implements ValueIOSeria
         return slotRanges[InterfaceSpec.slotRangeIndex(type, access)];
     }
 
-    public void updateSlotRanges(EnhancementMap enhancements, MachineAttributeMap attributes) {
+    public void updateSlotRanges(EnhancementStorage enhancements, MachineAttributeMap attributes) {
         spec.computeSlotRanges(slotRanges, enhancements, attributes);
     }
 

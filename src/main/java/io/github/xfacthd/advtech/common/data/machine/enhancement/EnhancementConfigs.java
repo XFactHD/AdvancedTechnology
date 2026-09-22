@@ -15,5 +15,11 @@ public final class EnhancementConfigs {
     // region Storage
     // endregion
 
+    // region Transport
+    // endregion
+
+    // region Weapons
+    // endregion
+
     private EnhancementConfigs() { }
 }

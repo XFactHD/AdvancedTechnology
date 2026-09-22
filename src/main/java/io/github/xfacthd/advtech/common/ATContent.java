@@ -6,20 +6,25 @@ import io.github.xfacthd.advtech.common.block.debug.CreativeEnergySourceBlock;
 import io.github.xfacthd.advtech.common.block.debug.CreativeResourceSourceBlock;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeEnergySourceBlockEntity;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeResourceSourceBlockEntity;
+import io.github.xfacthd.advtech.common.blockentity.machine.MachineBlockEntity;
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
 import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.MachineLevel;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementStorage;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideConfig;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import io.github.xfacthd.advtech.common.data.tool.Tool;
 import io.github.xfacthd.advtech.common.item.ToolItem;
+import io.github.xfacthd.advtech.common.menu.machine.AbstractMachineMenu;
+import io.github.xfacthd.advtech.common.menu.machine.MachineMenuDefinition;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import io.github.xfacthd.advtech.common.util.factory.BlockItemFactory;
 import io.github.xfacthd.advtech.common.util.holder.DeferredBlockEntity;
 import io.github.xfacthd.advtech.common.util.holder.DeferredDataComponentType;
+import io.github.xfacthd.advtech.common.util.holder.DeferredMenuType;
 import io.github.xfacthd.advtech.common.util.register.DeferredBlockEntityRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredDataComponentTypeRegister;
 import io.github.xfacthd.advtech.common.util.register.DeferredMenuTypeRegister;
@@ -30,11 +35,13 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -46,6 +53,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import java.util.Collection;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
@@ -61,7 +69,10 @@ public final class ATContent {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = register(Registries.CREATIVE_MODE_TAB);
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(AdvancedTechnology.MOD_ID);
 
+    private static final Map<Machine, Holder<Block>> MACHINE_BLOCKS_BY_TYPE = new EnumMap<>(Machine.class);
     private static final Map<Tool, Holder<Item>> TOOL_ITEMS_BY_TYPE = new EnumMap<>(Tool.class);
+    private static final Map<Machine, Holder<BlockEntityType<?>>> MACHINE_BLOCK_ENTITIES_BY_TYPE = new EnumMap<>(Machine.class);
+    private static final Map<Machine, Holder<MenuType<?>>> MACHINE_MENUS_BY_TYPE = new EnumMap<>(Machine.class);
 
     // region Blocks
     public static final MaterialCollection<Holder<Block>> BLOCKS_ORE = MaterialCollection.createBlocks(MaterialShape.ORE_BLOCK, BLOCKS, ITEMS);
@@ -83,8 +94,14 @@ public final class ATContent {
     public static final DeferredDataComponentType<Enhancement> DC_TYPE_ENHANCEMENT = DATA_COMPONENTS.registerSimpleComponentType(
             "enhancement", Enhancement.CODEC, Enhancement.STREAM_CODEC
     );
+    public static final DeferredDataComponentType<MachineLevel> DC_TYPE_MACHINE_LEVEL = DATA_COMPONENTS.registerSimpleComponentType(
+            "machine_level", MachineLevel.CODEC, MachineLevel.STREAM_CODEC
+    );
     public static final DeferredDataComponentType<SideConfig.Immutable> DC_TYPE_SIDE_CONFIG = DATA_COMPONENTS.registerSimpleComponentType(
             "side_config", SideConfig.Immutable.CODEC, SideConfig.Immutable.STREAM_CODEC
+    );
+    public static final DeferredDataComponentType<EnhancementStorage.Immutable> DC_TYPE_ENHANCEMENT_MAP = DATA_COMPONENTS.registerSimpleComponentType(
+            "enhancement_map", EnhancementStorage.Immutable.CODEC, EnhancementStorage.Immutable.STREAM_CODEC
     );
     public static final DeferredDataComponentType<ItemResource> DC_TYPE_ITEM_RESOURCE = DATA_COMPONENTS.registerSimpleComponentType(
             "item_resource", ItemResource.CODEC, ItemResource.STREAM_CODEC
@@ -162,7 +179,10 @@ public final class ATContent {
 
     private static Holder<Block> registerMachineBlock(Machine machine, BlockItemFactory itemFactory) {
         UnaryOperator<BlockBehaviour.Properties> properties = machineProperties(machine.hasLightEmissionWhileActive());
-        return registerBlock(machine.getSerializedName(), machine.getBlockFactory(), properties, itemFactory);
+        itemFactory = itemFactory.withPropertyModifier(ATContent::machineItemProperties);
+        Holder<Block> block = registerBlock(machine.getSerializedName(), machine.getBlockFactory(), properties, itemFactory);
+        MACHINE_BLOCKS_BY_TYPE.put(machine, block);
+        return block;
     }
 
     private static UnaryOperator<BlockBehaviour.Properties> machineProperties(boolean emitsLightWhileActive) {
@@ -177,6 +197,11 @@ public final class ATContent {
             }
             return props;
         };
+    }
+
+    private static Item.Properties machineItemProperties(Item.Properties props) {
+        return props.component(DC_TYPE_SIDE_CONFIG, SideConfig.Immutable.DEFAULT)
+                .component(DC_TYPE_ENHANCEMENT_MAP, EnhancementStorage.Immutable.EMPTY);
     }
 
     private static Holder<Item> registerToolItem(Tool tool, BiFunction<Tool, Item.Properties, ToolItem> itemFactory) {
@@ -204,8 +229,32 @@ public final class ATContent {
         return map;
     }
 
+    private static <T extends MachineBlockEntity> DeferredBlockEntity<T> registerMachineBlockEntity(Machine machine) {
+        DeferredBlockEntity<T> blockEntity = BE_TYPES.registerBlockEntity(
+                machine.getSerializedName(),
+                machine.getBlockEntityFactory(),
+                () -> Set.of(MACHINE_BLOCKS_BY_TYPE.get(machine).value())
+        );
+        MACHINE_BLOCK_ENTITIES_BY_TYPE.put(machine, blockEntity);
+        return blockEntity;
+    }
+
+    private static <B extends MachineBlockEntity, M extends AbstractMachineMenu<B>> DeferredMenuType<M> registerMachineMenu(Machine machine) {
+        MachineMenuDefinition<B, M> definition = machine.getMenuDefinition();
+        if (definition == null) {
+            throw new IllegalArgumentException("Machine " + machine + " does not have a menu definition");
+        }
+        DeferredMenuType<M> menuType = MENU_TYPES.registerAdvancedMenuType(machine.getSerializedName(), definition);
+        MACHINE_MENUS_BY_TYPE.put(machine, menuType);
+        return menuType;
+    }
+
     public static Collection<DeferredHolder<Block,? extends Block>> getRegisteredBlocks() {
         return BLOCKS.getEntries();
+    }
+
+    public static Block getMachineBlock(Machine machine) {
+        return MACHINE_BLOCKS_BY_TYPE.get(machine).value();
     }
 
     public static Item getToolItem(Tool tool) {
@@ -221,6 +270,15 @@ public final class ATContent {
 
     public static Item getEnhancementItem(Enhancement enhancement) {
         return ITEMS_ENHANCEMENT.get(enhancement).value();
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T extends MachineBlockEntity> BlockEntityType<T> getMachineBlockEntity(Machine machine) {
+        return (BlockEntityType<T>) MACHINE_BLOCK_ENTITIES_BY_TYPE.get(machine).value();
+    }
+
+    public static MenuType<?> getMachineMenu(Machine machine) {
+        return Objects.requireNonNull(MACHINE_MENUS_BY_TYPE.get(machine)).value();
     }
 
     public static void init(IEventBus modBus) {

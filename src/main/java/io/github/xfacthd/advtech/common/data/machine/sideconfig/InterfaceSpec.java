@@ -2,7 +2,7 @@ package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
-import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementMap;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementStorage;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
@@ -67,7 +67,10 @@ public final class InterfaceSpec<T extends MachineInstance> {
     }
 
     public boolean isValid(T machine, Side side, SideAccess access) {
-        return validSides.contains(side) && accessPredicate.test(machine, side, access);
+        if (validSides.contains(side)) {
+            return accessPredicate.test(machine, side, access);
+        }
+        return access == SideAccess.NONE;
     }
 
     public SideAccess next(T machine, Side side, SideAccess access) {
@@ -85,12 +88,12 @@ public final class InterfaceSpec<T extends MachineInstance> {
         }
         do {
             index += direction;
-            access = accessCycle[Mth.positiveCeilDiv(index, accessIndices.length)];
+            access = accessCycle[Mth.positiveModulo(index, accessCycle.length)];
         } while (!accessPredicate.test(machine, side, access));
         return access;
     }
 
-    void computeSlotRanges(SlotRange[] target, EnhancementMap enhancements, MachineAttributeMap attributes) {
+    void computeSlotRanges(SlotRange[] target, EnhancementStorage enhancements, MachineAttributeMap attributes) {
         for (InterfaceType type : TYPES) {
             SlotRangeFunction rangeFunction = slotSpecs[type.ordinal()].rangeFunction();
             for (SideAccess access : ACCESSES) {
@@ -188,7 +191,7 @@ public final class InterfaceSpec<T extends MachineInstance> {
         }
 
         public Builder<T> withSingleOutput() {
-            inputPredicate = SideAccessPredicate.MatchesAccess.singleOutput();
+            outputPredicate = SideAccessPredicate.MatchesAccess.singleOutput();
             output = true;
             return this;
         }

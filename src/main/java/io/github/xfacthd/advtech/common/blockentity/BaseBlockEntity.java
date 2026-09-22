@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.common.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,6 +28,10 @@ public abstract class BaseBlockEntity extends BlockEntity {
         if (owningChunk != null) {
             owningChunk.markUnsaved();
         }
+    }
+
+    protected final void syncToClient() {
+        level().sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
     @Override

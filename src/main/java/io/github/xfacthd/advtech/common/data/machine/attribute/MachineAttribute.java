@@ -28,7 +28,7 @@ public enum MachineAttribute implements StringRepresentable {
 
     public enum Operation implements StringRepresentable {
         SET_VALUE(true, (_, _, mod) -> Math.round(mod), (_, _, mod) -> mod),
-        SET_MULTIPLIED_BASE(true, (_, _, mod) -> Math.round(mod), (_, _, mod) -> mod),
+        SET_MULTIPLIED_BASE(true, (base, _, mod) -> Math.round(base * mod), (base, _, mod) -> base * mod),
         ADD_VALUE(false, (_, acc, mod) -> acc + Math.round(mod), (_, acc, mod) -> acc + mod),
         ADD_MULTIPIED_BASE(false, (base, acc, mod) -> acc + Math.round(base * mod), (base, acc, mod) -> acc + base * mod),
         ;
@@ -64,7 +64,11 @@ public enum MachineAttribute implements StringRepresentable {
         }
     }
 
-    public record BaseValue(MachineAttribute attribute, float value) { }
+    public record BaseValue(MachineAttribute attribute, float value) {
+        public BaseValue(MachineAttribute attribute) {
+            this(attribute, 0F);
+        }
+    }
 
     public record Modifier(MachineAttribute attribute, Operation operation, float value) {
         public int apply(int baseValue, int accValue) {

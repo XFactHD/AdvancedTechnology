@@ -23,10 +23,10 @@ sealed interface SideAccessPredicate<T extends MachineInstance> {
     }
 
     record MatchesAccess<T extends MachineInstance>(EnumSet<SideAccess> accesses) implements SideAccessPredicate<T> {
-        private static final MatchesAccess<?> SINGLE_INPUT = new MatchesAccess<>(EnumSet.of(SideAccess.INPUT_ALL));
-        private static final MatchesAccess<?> MULTI_INPUT = new MatchesAccess<>(EnumSet.of(SideAccess.INPUT_ALL, SideAccess.INPUT_MAIN, SideAccess.INPUT_SECOND));
-        private static final MatchesAccess<?> SINGLE_OUTPUT = new MatchesAccess<>(EnumSet.of(SideAccess.OUTPUT_ALL));
-        private static final MatchesAccess<?> MULTI_OUTPUT = new MatchesAccess<>(EnumSet.of(SideAccess.OUTPUT_ALL, SideAccess.OUTPUT_MAIN, SideAccess.OUTPUT_SECOND));
+        private static final MatchesAccess<?> SINGLE_INPUT = new MatchesAccess<>(EnumSet.of(SideAccess.NONE, SideAccess.INPUT_ALL));
+        private static final MatchesAccess<?> MULTI_INPUT = new MatchesAccess<>(EnumSet.of(SideAccess.NONE, SideAccess.INPUT_ALL, SideAccess.INPUT_MAIN, SideAccess.INPUT_SECOND));
+        private static final MatchesAccess<?> SINGLE_OUTPUT = new MatchesAccess<>(EnumSet.of(SideAccess.NONE, SideAccess.OUTPUT_ALL));
+        private static final MatchesAccess<?> MULTI_OUTPUT = new MatchesAccess<>(EnumSet.of(SideAccess.NONE, SideAccess.OUTPUT_ALL, SideAccess.OUTPUT_MAIN, SideAccess.OUTPUT_SECOND));
 
         @Override
         public boolean test(T machine, Side side, SideAccess access) {

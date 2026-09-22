@@ -18,6 +18,12 @@ public final class AttributeConfigs {
         // region Storage
         // endregion
 
+        // region Transport
+        // endregion
+
+        // region Weapons
+        // endregion
+
         private Machines() { }
     }
 
