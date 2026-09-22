@@ -111,7 +111,7 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
     }
 
     public final boolean canUpgradeTo(MachineLevel level) {
-        return machineLevel.isLowerThan(level);
+        return machineLevel == level.getPrevious();
     }
 
     public final void setMachineLevel(MachineLevel level) {

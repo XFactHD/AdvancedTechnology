@@ -41,8 +41,13 @@ public enum MachineLevel implements StringRepresentable {
         return tintColor;
     }
 
-    public boolean isLowerThan(MachineLevel other) {
-        return ordinal() < other.ordinal();
+    public @Nullable MachineLevel getPrevious() {
+        return switch (this) {
+            case BASIC -> null;
+            case ADVANCED -> BASIC;
+            case ELITE -> ADVANCED;
+            case ULTIMATE -> ELITE;
+        };
     }
 
     public MachineAttribute.@Nullable Modifier getAttributeModifier(MachineAttribute attribute) {
