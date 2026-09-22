@@ -1,7 +1,9 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import com.mojang.serialization.Codec;
+import io.github.xfacthd.advtech.common.util.Utils;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ARGB;
@@ -26,6 +28,7 @@ public enum SideAccess implements StringRepresentable {
     public static final int COUNT = values().length;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
+    private final Component displayName = Utils.translate("desc", "side_access." + name);
     private final int tintColor;
     private final boolean disabled;
     private final boolean input;
@@ -48,6 +51,27 @@ public enum SideAccess implements StringRepresentable {
 
     public boolean isOutput() {
         return output;
+    }
+
+    public boolean isHandledBy(SideAccess other) {
+        return switch (this) {
+            case NONE -> false;
+            case INPUT_ALL, OUTPUT_ALL -> other == this;
+            case INPUT_MAIN, INPUT_SECOND -> other == this || other == INPUT_ALL;
+            case OUTPUT_MAIN, OUTPUT_SECOND -> other == this || other == OUTPUT_ALL;
+        };
+    }
+
+    public boolean isMoreSpecificThan(SideAccess other) {
+        return switch (this) {
+            case NONE, INPUT_ALL, OUTPUT_ALL -> false;
+            case INPUT_MAIN, INPUT_SECOND -> other == INPUT_ALL;
+            case OUTPUT_MAIN, OUTPUT_SECOND -> other == OUTPUT_ALL;
+        };
+    }
+
+    public Component getDisplayName() {
+        return displayName;
     }
 
     public int getTintColor() {

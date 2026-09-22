@@ -9,6 +9,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Util;
 import net.minecraft.world.Containers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -28,9 +29,20 @@ import java.util.stream.Collectors;
 
 public final class Utils {
     private static final Identifier ID_TEMPLATE = Utils.id(AdvancedTechnology.MOD_ID, "");
+    private static final Component[] DIRECTION_TRANSLATIONS = Util.make(() -> {
+        Component[] arr = new Component[6];
+        for (Direction dir : Direction.values()) {
+            arr[dir.ordinal()] = Utils.translate("value", "dir." + dir.getSerializedName());
+        }
+        return arr;
+    });
 
     public static Identifier id(String path) {
         return ID_TEMPLATE.withPath(path);
+    }
+
+    public static Identifier defaultId(String path) {
+        return Identifier.withDefaultNamespace(path);
     }
 
     public static Identifier id(String namespace, String path) {
@@ -87,6 +99,10 @@ public final class Utils {
 
     public static String translateConfig(String type, String key) {
         return translationKey("config", type + "." + key);
+    }
+
+    public static Component translateDirection(Direction dir) {
+        return DIRECTION_TRANSLATIONS[dir.ordinal()];
     }
 
     public static boolean isY(Direction dir) {

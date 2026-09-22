@@ -38,6 +38,17 @@ public final class SideConfigSynchronizer {
         return ACCESSES[slotsBySide.get(side).get()];
     }
 
+    public @Nullable SideAccess findCompatibleConfig(SideAccess type) {
+        SideAccess result = null;
+        for (Side side : SIDES) {
+            SideAccess access = get(side);
+            if (type.isHandledBy(access) && (result == null || access.isMoreSpecificThan(result))) {
+                result = access;
+            }
+        }
+        return result;
+    }
+
     public SideConfig<?> unwrap() {
         return Objects.requireNonNull(sideConfig, "Cannot unwrap on the client");
     }

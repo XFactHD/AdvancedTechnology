@@ -1,10 +1,19 @@
 package io.github.xfacthd.advtech.datagen.providers;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.client.screen.widget.EnergyStorageWidget;
+import io.github.xfacthd.advtech.client.screen.widget.FluidTankWidget;
+import io.github.xfacthd.advtech.client.screen.widget.tab.EnhancementTabWidget;
+import io.github.xfacthd.advtech.client.screen.widget.tab.SideConfigTabWidget;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.Tooltips;
+import io.github.xfacthd.advtech.common.data.machine.Machine;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.Side;
+import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideAccess;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
+import io.github.xfacthd.advtech.common.util.Utils;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
@@ -32,7 +41,9 @@ public final class ATLanguageProvider extends LanguageProvider {
         addBlockTranslations();
         addItemTranslations();
         addCreativeTabTranslations();
+        addScreenTranslations();
         addTooltipTranslations();
+        addSpecialTranslations();
     }
 
     private void addBlockTranslations() {
@@ -69,9 +80,36 @@ public final class ATLanguageProvider extends LanguageProvider {
         add(ATContent.CREATIVE_TAB_TOOLS.value().getDisplayName(), "AdvancedTechnology - Tools");
     }
 
+    private void addScreenTranslations() {
+        add(EnhancementTabWidget.TITLE, "Enhancements");
+        add(EnhancementTabWidget.INSTALLED_COUNT, "Installed: %s/%s");
+        add(SideConfigTabWidget.TITLE, "Side Config");
+        add(SideConfigTabWidget.SIDE_TOOLTIP, "%s (%s): %s");
+        add(SideConfigTabWidget.SIDE_TOOLTIP_FRONT, "%s (%s)");
+
+        add(EnergyStorageWidget.TOOLTIP_AMOUNT, "%s/%s FE");
+        add(FluidTankWidget.TOOLTIP_AMOUNT, "%s/%s mB");
+    }
+
     private void addTooltipTranslations() {
         add(Tooltips.LABEL_ITEM_RESOURCE, "Item: %s");
         add(Tooltips.LABEL_FLUID_RESOURCE, "Fluid: %s");
+    }
+
+    private void addSpecialTranslations() {
+        for (Direction direction : Direction.values()) {
+            add(Utils.translateDirection(direction), StringUtils.capitalize(direction.getSerializedName()));
+        }
+        for (Side side : Side.values()) {
+            add(side.getDisplayName(), StringUtils.capitalize(side.getSerializedName()));
+        }
+        add(SideAccess.NONE.getDisplayName(), "Disabled");
+        add(SideAccess.INPUT_ALL.getDisplayName(), "Input");
+        add(SideAccess.INPUT_MAIN.getDisplayName(), "Main Input");
+        add(SideAccess.INPUT_SECOND.getDisplayName(), "Secondary Input");
+        add(SideAccess.OUTPUT_ALL.getDisplayName(), "Output");
+        add(SideAccess.OUTPUT_MAIN.getDisplayName(), "Main Output");
+        add(SideAccess.OUTPUT_SECOND.getDisplayName(), "Secondary Output");
     }
 
     private static  <T extends ItemLike> void addMaterialTranslation(MaterialCollection<Holder<T>> collection, BiConsumer<T, String> registrar, BiFunction<Material, String, String> nameBuilder) {
@@ -91,6 +129,10 @@ public final class ATLanguageProvider extends LanguageProvider {
         } else {
             add(key.getString(), value);
         }
+    }
+
+    private void addMachineMenu(Machine machine, String value) {
+        add(Objects.requireNonNull(machine.getMenuDefinition()).getDisplayName(), value);
     }
 
     private void addConfigCategory(String key, String catValue, String catButtonValue, String catTooltipValue) {

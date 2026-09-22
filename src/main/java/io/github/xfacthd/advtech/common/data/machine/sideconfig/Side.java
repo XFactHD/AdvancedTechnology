@@ -1,8 +1,10 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import com.mojang.serialization.Codec;
+import io.github.xfacthd.advtech.common.util.Utils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
@@ -26,12 +28,17 @@ public enum Side implements StringRepresentable {
     public static final int COUNT = values().length;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
+    private final Component displayName = Utils.translate("desc", "side." + name);
     private final boolean vertical;
     private final UnaryOperator<Direction> faceMapper;
 
     Side(boolean vertical, UnaryOperator<Direction> faceMapper) {
         this.vertical = vertical;
         this.faceMapper = faceMapper;
+    }
+
+    public Component getDisplayName() {
+        return displayName;
     }
 
     public Direction map(Direction facing) {

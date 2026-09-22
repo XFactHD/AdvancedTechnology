@@ -47,6 +47,7 @@ public enum Machine implements StringRepresentable {
     ;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
+    private final Identifier frontTexture;
     private final boolean activeState;
     private final boolean emitsLightWhileActive;
     private final boolean rotatable;
@@ -73,6 +74,7 @@ public enum Machine implements StringRepresentable {
             Set<Enhancement> supportedEnhancements,
             InterfaceSpec<T> interfaceSpec
     ) {
+        this.frontTexture = Utils.id("block/machine/" + name);
         this.activeState = activeState;
         this.emitsLightWhileActive = emitsLightWhileActive;
         this.rotatable = rotatable;
@@ -91,6 +93,10 @@ public enum Machine implements StringRepresentable {
         if (!supportedEnhancements.isEmpty() && !this.attributes.containsKey(MachineAttribute.ENHANCEMENT_SLOTS)) {
             throw new IllegalArgumentException("Machine " + this + " specifies supported enhancements but does not have any enhancement slots");
         }
+    }
+
+    public Identifier getFrontTexture() {
+        return frontTexture;
     }
 
     public boolean hasActiveState() {

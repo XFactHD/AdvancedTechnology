@@ -5,10 +5,13 @@ import com.mojang.serialization.Codec;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeConfigs;
+import io.github.xfacthd.advtech.common.util.Utils;
 import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +41,9 @@ public enum Enhancement implements StringRepresentable {
     public static final int MAX_SLOTS = 4;
 
     private final String name = toString().toLowerCase(Locale.ROOT);
+    private final Identifier itemSprite = Utils.id("item/tool/enhancement_" + name);
+    private final Component displayName = Utils.translate("desc", "enhancement." + name + ".name");
+    private final Component description = Utils.translate("desc", "enhancement." + name + ".description");
     private final int maxCount;
     private final Map<MachineAttribute, MachineAttribute.Modifier[]> modifiers = new EnumMap<>(MachineAttribute.class);
     private final Set<Enhancement> compatibleEnhancements = new ReferenceOpenHashSet<>();
@@ -47,6 +53,18 @@ public enum Enhancement implements StringRepresentable {
         for (ModifierSpec spec : attribSpecs) {
             spec.build(modifiers, maxCount);
         }
+    }
+
+    public Identifier getItemSprite() {
+        return itemSprite;
+    }
+
+    public Component getDisplayName() {
+        return displayName;
+    }
+
+    public Component getDescription() {
+        return description;
     }
 
     public int getMaxCount() {
