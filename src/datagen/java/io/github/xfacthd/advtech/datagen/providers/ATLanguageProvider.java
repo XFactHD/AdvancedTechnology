@@ -8,6 +8,7 @@ import io.github.xfacthd.advtech.client.screen.widget.tab.SideConfigTabWidget;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.Tooltips;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
+import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.Side;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SideAccess;
 import io.github.xfacthd.advtech.common.data.material.Material;
@@ -72,6 +73,14 @@ public final class ATLanguageProvider extends LanguageProvider {
         ATContent.ITEMS_MACHINE_UPGRADE.forEach((level, item) ->
                 add(item.value(), "Machine Upgrade (" + StringUtils.capitalize(level.getSerializedName()) + ")")
         );
+
+        addEnhancement(Enhancement.SPEED, "Processing Speed", "Increases the processing speed");
+        addEnhancement(Enhancement.ENERGY_STORAGE, "Energy Storage", "Increases the energy capacity");
+        addEnhancement(Enhancement.RANGE, "Range", "Increases the range");
+        addEnhancement(Enhancement.SECONDARY_CHANCE, "Secondary Chance", "Increases the chance of secondary results");
+        addEnhancement(Enhancement.SECONDARY_VOID, "Secondary Void", "Voids all secondary results");
+        addEnhancement(Enhancement.FLUID_CRAFTING, "Fluid Crafting", "Enables the Crafter to use fluids as replacement for fluid containers");
+        addEnhancement(Enhancement.FUEL_EFFICIENY, "Fuel Efficiency", "Improves fuel efficiency in generators");
     }
 
     private void addCreativeTabTranslations() {
@@ -129,6 +138,12 @@ public final class ATLanguageProvider extends LanguageProvider {
         } else {
             add(key.getString(), value);
         }
+    }
+
+    private void addEnhancement(Enhancement enhancement, String name, String description) {
+        add(ATContent.getEnhancementItem(enhancement), "Enhancement (" + name + ")");
+        add(enhancement.getDisplayName(), name);
+        add(enhancement.getDescription(), description);
     }
 
     private void addMachineMenu(Machine machine, String value) {

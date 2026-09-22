@@ -13,6 +13,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ByIdMap;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -43,7 +44,7 @@ public enum Enhancement implements StringRepresentable {
     private final String name = toString().toLowerCase(Locale.ROOT);
     private final Identifier itemSprite = Utils.id("item/tool/enhancement_" + name);
     private final Component displayName = Utils.translate("desc", "enhancement." + name + ".name");
-    private final Component description = Utils.translate("desc", "enhancement." + name + ".description");
+    private final Component description = Utils.translate("desc", "enhancement." + name + ".description").withColor(CommonColors.LIGHT_GRAY);
     private final int maxCount;
     private final Map<MachineAttribute, MachineAttribute.Modifier[]> modifiers = new EnumMap<>(MachineAttribute.class);
     private final Set<Enhancement> compatibleEnhancements = new ReferenceOpenHashSet<>();

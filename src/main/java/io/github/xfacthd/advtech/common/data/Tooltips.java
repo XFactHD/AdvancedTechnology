@@ -17,6 +17,12 @@ public final class Tooltips {
 
     public static void onRegisterTooltipAppenders(RegisterTooltipAppendersEvent event) {
         event.registerComponentAppenderBeforeAll(
+                ATContent.DC_TYPE_ENHANCEMENT,
+                appender(ATContent.DC_TYPE_ENHANCEMENT, (enhancement, builder) ->
+                        builder.accept(enhancement.getDescription())
+                )
+        );
+        event.registerComponentAppenderBeforeAll(
                 ATContent.DC_TYPE_ITEM_RESOURCE,
                 appender(ATContent.DC_TYPE_ITEM_RESOURCE, (resource, builder) ->
                         builder.accept(Component.translatable(LABEL_ITEM_RESOURCE, resource.getHoverName()))
@@ -30,13 +36,10 @@ public final class Tooltips {
         );
     }
 
-    private static <T> TooltipAppender appender(Supplier<DataComponentType<T>> type, BiConsumer<T, Consumer<Component>> provider) {
-        return (stack, _, display, _, _, builder) -> {
-            T value = stack.get(type);
-            if (value != null && display.shows(type.get())) {
-                provider.accept(value, builder);
-            }
-        };
+    private static <T> TooltipAppender appender(Supplier<DataComponentType<T>> type,  BiConsumer<T, Consumer<Component>> provider) {
+        return TooltipAppender.createComponentAppender(type.get(), value -> (_, builder, _, _) ->
+                provider.accept(value, builder)
+        );
     }
 
     private Tooltips() { }
