@@ -95,6 +95,7 @@ repositories {
         }
         filter {
             includeGroup('mezz.jei')
+            includeGroup('net.mezzdev.config')
         }
     }
     exclusiveContent {
