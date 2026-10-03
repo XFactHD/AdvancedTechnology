@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/lead_ore"
+      "model": "advtech:block/material/lead_ore"
     }
   }
 }

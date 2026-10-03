@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/electrum_block"
+    "model": "advtech:block/material/electrum_block"
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/bronze_block"
+      "model": "advtech:block/material/bronze_block"
     }
   }
 }

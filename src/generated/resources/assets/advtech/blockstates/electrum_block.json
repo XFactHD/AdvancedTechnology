@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/electrum_block"
+      "model": "advtech:block/material/electrum_block"
     }
   }
 }

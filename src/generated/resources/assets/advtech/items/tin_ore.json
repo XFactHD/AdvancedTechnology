@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/tin_ore"
+    "model": "advtech:block/material/tin_ore"
   }
 }

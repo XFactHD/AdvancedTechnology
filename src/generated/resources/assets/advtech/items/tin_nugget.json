@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/tin_nugget"
+    "model": "advtech:item/material/tin_nugget"
   }
 }

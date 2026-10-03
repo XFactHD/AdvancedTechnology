@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/gold_plate"
+    "model": "advtech:item/material/gold_plate"
   }
 }

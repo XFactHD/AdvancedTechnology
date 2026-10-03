@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/aluminum_ingot"
+    "model": "advtech:item/material/aluminum_ingot"
   }
 }

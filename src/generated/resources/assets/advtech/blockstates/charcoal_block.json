@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/charcoal_block"
+      "model": "advtech:block/material/charcoal_block"
     }
   }
 }

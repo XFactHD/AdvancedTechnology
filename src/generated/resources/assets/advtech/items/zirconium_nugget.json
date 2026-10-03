@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/zirconium_nugget"
+    "model": "advtech:item/material/zirconium_nugget"
   }
 }

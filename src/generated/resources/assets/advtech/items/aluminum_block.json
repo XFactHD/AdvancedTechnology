@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/aluminum_block"
+    "model": "advtech:block/material/aluminum_block"
   }
 }

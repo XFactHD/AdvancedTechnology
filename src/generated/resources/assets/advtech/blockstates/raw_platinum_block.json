@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/raw_platinum_block"
+      "model": "advtech:block/material/raw_platinum_block"
     }
   }
 }

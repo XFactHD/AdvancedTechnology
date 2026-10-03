@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/copper_plate"
+    "model": "advtech:item/material/copper_plate"
   }
 }

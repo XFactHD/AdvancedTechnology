@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/raw_platinum"
+    "model": "advtech:item/material/raw_platinum"
   }
 }

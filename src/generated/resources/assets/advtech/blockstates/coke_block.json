@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/coke_block"
+      "model": "advtech:block/material/coke_block"
     }
   }
 }

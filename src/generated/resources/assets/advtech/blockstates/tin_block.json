@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/tin_block"
+      "model": "advtech:block/material/tin_block"
     }
   }
 }

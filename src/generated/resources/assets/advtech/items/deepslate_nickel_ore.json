@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/deepslate_nickel_ore"
+    "model": "advtech:block/material/deepslate_nickel_ore"
   }
 }

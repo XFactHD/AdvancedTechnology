@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/deepslate_lead_ore"
+    "model": "advtech:block/material/deepslate_lead_ore"
   }
 }

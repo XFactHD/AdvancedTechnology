@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/steel_nugget"
+    "model": "advtech:item/material/steel_nugget"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/bronze_ingot"
+    "model": "advtech:item/material/bronze_ingot"
   }
 }

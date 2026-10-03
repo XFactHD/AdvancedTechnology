@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/deepslate_zirconium_ore"
+      "model": "advtech:block/material/deepslate_zirconium_ore"
     }
   }
 }

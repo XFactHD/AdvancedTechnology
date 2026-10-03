@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/constantan_block"
+    "model": "advtech:block/material/constantan_block"
   }
 }

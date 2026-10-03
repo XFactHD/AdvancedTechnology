@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/powdered_charcoal"
+    "model": "advtech:item/material/powdered_charcoal"
   }
 }

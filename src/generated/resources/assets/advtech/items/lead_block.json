@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/lead_block"
+    "model": "advtech:block/material/lead_block"
   }
 }

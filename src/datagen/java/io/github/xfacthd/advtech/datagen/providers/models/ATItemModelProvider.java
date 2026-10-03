@@ -17,12 +17,12 @@ public final class ATItemModelProvider extends ATModelProvider {
 
     @Override
     protected void registerModels() {
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, this::generateFlatItem);
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_POWDERED, this::generateFlatItem);
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_INGOT, this::generateFlatItem);
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, this::generateFlatItem);
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, this::generateFlatItem);
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, this::generateFlatItem);
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, item -> generateFlatItem(item, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_POWDERED, item -> generateFlatItem(item, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_INGOT, item -> generateFlatItem(item, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, item -> generateFlatItem(item, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, item -> generateFlatItem(item, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, item -> generateFlatItem(item, "material/"));
 
         generateFlatItem(ATContent.ITEM_WRENCH.value(), "tool/");
 

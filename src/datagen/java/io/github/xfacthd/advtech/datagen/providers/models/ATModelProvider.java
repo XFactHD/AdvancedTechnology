@@ -58,6 +58,10 @@ abstract class ATModelProvider extends ModelProvider {
         itemModels().itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
     }
 
+    protected final void createTrivialCube(Block block, String prefix) {
+        createTrivialBlock(block, prefix, TexturedModel.createDefault(b -> createCubeMapping(b, prefix), ModelTemplates.CUBE_ALL));
+    }
+
     protected final void createTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider) {
         createTrivialBlock(block, prefix, modelProvider, ItemModelUtils::plainModel);
     }

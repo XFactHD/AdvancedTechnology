@@ -40,34 +40,34 @@ public final class ATSpriteProvider implements DataProvider {
 
     private void registerSprites() {
         MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_ORE, material ->
-                entry(Utils.id("block/" + MaterialShape.ORE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("block/material/" + MaterialShape.ORE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("block/ore"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_RAW_ORE, material ->
-                entry(Utils.id("block/" + MaterialShape.RAW_ORE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("block/material/" + MaterialShape.RAW_ORE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("block/raw_ore"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_STORAGE, material ->
-                entry(Utils.id("block/" + MaterialShape.STORAGE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("block/material/" + MaterialShape.STORAGE_BLOCK.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id(material.isMetal() ? "block/metal" : "block/storage"), material.getTintColor()
                 )))
         );
 
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, material ->
-                entry(Utils.id("item/" + MaterialShape.RAW_ORE_CHUNK.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.RAW_ORE_CHUNK.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/raw_ore"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_POWDERED, material ->
-                entry(Utils.id("item/" + MaterialShape.POWDERED.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.POWDERED.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/powder"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_INGOT, material -> {
             if (material == Material.COKE) {
-                entry(Utils.id("item/" + MaterialShape.INGOT.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.INGOT.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/coke"), material.getTintColor()
                 )));
             }
@@ -75,22 +75,22 @@ public final class ATSpriteProvider implements DataProvider {
                 return;
             }
 
-            entry(Utils.id("item/" + MaterialShape.INGOT.buildName(material)), List.of(new SpriteModifier.Tinted(
+            entry(Utils.id("item/material/" + MaterialShape.INGOT.buildName(material)), List.of(new SpriteModifier.Tinted(
                     Utils.id("minecraft", "item/iron_ingot"), material.getTintColor()
             )));
         });
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_NUGGET, material ->
-                entry(Utils.id("item/" + MaterialShape.NUGGET.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.NUGGET.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/nugget"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_GEAR, material ->
-                entry(Utils.id("item/" + MaterialShape.GEAR.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.GEAR.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/gear"), material.getTintColor()
                 )))
         );
         MaterialCollection.forEachKeyFiltered(ATContent.ITEMS_PLATE, material ->
-                entry(Utils.id("item/" + MaterialShape.PLATE.buildName(material)), List.of(new SpriteModifier.Tinted(
+                entry(Utils.id("item/material/" + MaterialShape.PLATE.buildName(material)), List.of(new SpriteModifier.Tinted(
                         Utils.id("item/plate"), material.getTintColor()
                 )))
         );

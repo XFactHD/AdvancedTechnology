@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "advtech:block/zirconium_block"
+      "model": "advtech:block/material/zirconium_block"
     }
   }
 }

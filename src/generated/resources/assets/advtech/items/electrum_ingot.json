@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/electrum_ingot"
+    "model": "advtech:item/material/electrum_ingot"
   }
 }

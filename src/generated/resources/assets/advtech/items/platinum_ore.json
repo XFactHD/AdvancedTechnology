@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/platinum_ore"
+    "model": "advtech:block/material/platinum_ore"
   }
 }

@@ -34,10 +34,10 @@ public final class ATBlockModelProvider extends ATModelProvider {
 
     @Override
     protected void registerModels() {
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_ORE, blockModels()::createTrivialCube);
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, blockModels()::createTrivialCube);
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, blockModels()::createTrivialCube);
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, blockModels()::createTrivialCube);
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_ORE, block -> createTrivialCube(block, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, block -> createTrivialCube(block, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, block -> createTrivialCube(block, "material/"));
+        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, block -> createTrivialCube(block, "material/"));
 
         createTrivialBlock(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value(), "debug/", CUBE_DEBUG_HOLLOW, modelId -> {
             ItemModel.Unbaked renderer = ItemModelUtils.specialModel(modelId, CreativeItemSourceBlockItemRenderer.Unbaked.INSTANCE);

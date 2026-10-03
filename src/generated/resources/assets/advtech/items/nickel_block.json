@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/nickel_block"
+    "model": "advtech:block/material/nickel_block"
   }
 }

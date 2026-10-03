@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:item/tin_plate"
+    "model": "advtech:item/material/tin_plate"
   }
 }

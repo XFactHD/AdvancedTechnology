@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "advtech:block/raw_zirconium_block"
+    "model": "advtech:block/material/raw_zirconium_block"
   }
 }
