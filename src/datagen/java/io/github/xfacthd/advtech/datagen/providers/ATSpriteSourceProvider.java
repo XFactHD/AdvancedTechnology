@@ -24,7 +24,7 @@ public final class ATSpriteSourceProvider extends SpriteSourceProvider {
         SourceList blockAtlas = atlas(AtlasIds.BLOCKS);
         MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_ORE, material ->
                 blockAtlas.addSource(new OreTextureSource(
-                        Utils.id("block/" + material.getSerializedName() + "_ore"),
+                        Utils.id("block/material/" + material.getSerializedName() + "_ore"),
                         Optional.empty(),
                         Optional.of(ShadowMetadata.DEFAULT),
                         Optional.empty()
@@ -32,10 +32,10 @@ public final class ATSpriteSourceProvider extends SpriteSourceProvider {
         );
         MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_ORE, material ->
                 blockAtlas.addSource(new OreTextureSource(
-                        Utils.id("block/" + material.getSerializedName() + "_ore"),
+                        Utils.id("block/material/" + material.getSerializedName() + "_ore"),
                         Optional.of(Utils.id("minecraft", "block/deepslate")),
                         Optional.of(ShadowMetadata.DEFAULT),
-                        Optional.of(Utils.id("block/deepslate_" + material.getSerializedName() + "_ore"))
+                        Optional.of(Utils.id("block/material/deepslate_" + material.getSerializedName() + "_ore"))
                 ))
         );
     }

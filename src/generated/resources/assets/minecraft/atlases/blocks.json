@@ -2,87 +2,87 @@
   "sources": [
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/tin_ore",
+      "ore_overlay": "advtech:block/material/tin_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/silver_ore",
+      "ore_overlay": "advtech:block/material/silver_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/lead_ore",
+      "ore_overlay": "advtech:block/material/lead_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/aluminum_ore",
+      "ore_overlay": "advtech:block/material/aluminum_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/nickel_ore",
+      "ore_overlay": "advtech:block/material/nickel_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/platinum_ore",
+      "ore_overlay": "advtech:block/material/platinum_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
-      "ore_overlay": "advtech:block/zirconium_ore",
+      "ore_overlay": "advtech:block/material/zirconium_ore",
       "shadow": true
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/tin_ore",
+      "ore_overlay": "advtech:block/material/tin_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_tin_ore"
+      "sprite": "advtech:block/material/deepslate_tin_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/silver_ore",
+      "ore_overlay": "advtech:block/material/silver_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_silver_ore"
+      "sprite": "advtech:block/material/deepslate_silver_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/lead_ore",
+      "ore_overlay": "advtech:block/material/lead_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_lead_ore"
+      "sprite": "advtech:block/material/deepslate_lead_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/aluminum_ore",
+      "ore_overlay": "advtech:block/material/aluminum_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_aluminum_ore"
+      "sprite": "advtech:block/material/deepslate_aluminum_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/nickel_ore",
+      "ore_overlay": "advtech:block/material/nickel_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_nickel_ore"
+      "sprite": "advtech:block/material/deepslate_nickel_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/platinum_ore",
+      "ore_overlay": "advtech:block/material/platinum_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_platinum_ore"
+      "sprite": "advtech:block/material/deepslate_platinum_ore"
     },
     {
       "type": "sprite_source_lib:ore",
       "background": "minecraft:block/deepslate",
-      "ore_overlay": "advtech:block/zirconium_ore",
+      "ore_overlay": "advtech:block/material/zirconium_ore",
       "shadow": true,
-      "sprite": "advtech:block/deepslate_zirconium_ore"
+      "sprite": "advtech:block/material/deepslate_zirconium_ore"
     }
   ]
 }
