@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 abstract class ATModelProvider extends ModelProvider {
@@ -67,10 +69,22 @@ abstract class ATModelProvider extends ModelProvider {
     }
 
     protected final void createTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider, Function<Identifier, ItemModel.Unbaked> itemModel) {
-        TexturedModel model = modelProvider.get(block);
-        Identifier modelId = model.getTemplate().create(getLocation(block, prefix), model.getMapping(), blockModels().modelOutput);
+        Identifier modelId = generateTrivialBlock(block, prefix, modelProvider);
         blockModels().blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
         itemModels().itemModelOutput.accept(block.asItem(), itemModel.apply(modelId));
+    }
+
+    protected final Identifier generateTrivialBlock(Block block, String prefix, TexturedModel.Provider modelProvider) {
+        return generateTrivialBlock(block, prefix, null, modelProvider);
+    }
+
+    protected final Identifier generateTrivialBlock(Block block, String prefix, @Nullable String suffix, TexturedModel.Provider modelProvider) {
+        TexturedModel model = modelProvider.get(block);
+        Identifier location = getLocation(block, prefix);
+        if (suffix != null) {
+            location = location.withSuffix(suffix);
+        }
+        return model.getTemplate().create(location, model.getMapping(), blockModels().modelOutput);
     }
 
     protected static Identifier getLocation(Block block, String prefix) {
@@ -89,6 +103,14 @@ abstract class ATModelProvider extends ModelProvider {
 
     protected static TextureMapping createFlatMapping(Item item, String prefix) {
         return TextureMapping.layer0(new Material(getLocation(item, prefix)));
+    }
+
+    protected static Consumer<TextureMapping> setTexture(TextureSlot slot, Identifier texture) {
+        return setTexture(slot, new Material(texture));
+    }
+
+    protected static Consumer<TextureMapping> setTexture(TextureSlot slot, Material texture) {
+        return mapping -> mapping.put(slot, texture);
     }
 
     @Override

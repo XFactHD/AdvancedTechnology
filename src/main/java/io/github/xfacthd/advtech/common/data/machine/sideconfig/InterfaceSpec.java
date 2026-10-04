@@ -66,6 +66,14 @@ public final class InterfaceSpec<T extends MachineInstance> {
         return energyOutput;
     }
 
+    public boolean hasAnyPort() {
+        return !validSides.isEmpty();
+    }
+
+    public boolean hasPort(Side side) {
+        return validSides.contains(side);
+    }
+
     public boolean isValid(T machine, Side side, SideAccess access) {
         if (validSides.contains(side)) {
             return accessPredicate.test(machine, side, access);

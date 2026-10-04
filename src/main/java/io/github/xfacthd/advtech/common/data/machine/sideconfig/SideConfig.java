@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
 import com.mojang.serialization.Codec;
+import io.github.xfacthd.advtech.common.blockentity.NetworkValueInput;
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.EnhancementStorage;
@@ -135,6 +136,16 @@ public final class SideConfig<T extends MachineInstance> implements ValueIOSeria
         input.read(NBT_KEY, CODEC).ifPresent(arr -> {
             System.arraycopy(arr, 0, accessBySide, 0, arr.length);
             updateFacing(facing, true);
+        });
+    }
+
+    public void deserializeFromNetwork(NetworkValueInput input) {
+        input.read(NBT_KEY, CODEC).ifPresent(arr -> {
+            if (!Arrays.equals(arr, accessBySide)) {
+                System.arraycopy(arr, 0, accessBySide, 0, arr.length);
+                updateFacing(facing, true);
+                input.requestRenderUpdate();
+            }
         });
     }
 

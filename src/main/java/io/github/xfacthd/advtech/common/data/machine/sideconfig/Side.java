@@ -53,4 +53,25 @@ public enum Side implements StringRepresentable {
     public String getSerializedName() {
         return name;
     }
+
+    public static Side getSideForDefaultOrientation(Direction face) {
+        return switch (face) {
+            case DOWN -> BOTTOM;
+            case UP -> TOP;
+            case NORTH -> FRONT;
+            case SOUTH -> BACK;
+            case WEST -> LEFT;
+            case EAST -> RIGHT;
+        };
+    }
+
+    static {
+        for (Direction face : Direction.values()) {
+            Side side = getSideForDefaultOrientation(face);
+            Direction mapped = side.map(Direction.NORTH);
+            if (mapped != face) {
+                throw new AssertionError("Default orientation mismatch for side %s: %s -> %s".formatted(side, face, mapped));
+            }
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.client;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
+import io.github.xfacthd.advtech.client.model.tint.BlockAndItemTintSources;
 import io.github.xfacthd.advtech.client.render.block.debug.CreativeFluidSourceBlockEntityRenderer;
 import io.github.xfacthd.advtech.client.render.block.debug.CreativeItemSourceBlockEntityRenderer;
 import io.github.xfacthd.advtech.client.render.item.debug.CreativeFluidSourceBlockItemRenderer;
@@ -20,6 +21,8 @@ public final class ATClient {
         modBus.addListener(ATClient::onRegisterEntityRenderers);
         modBus.addListener(ATClient::onRegisterSpecialModelRenderers);
         modBus.addListener(ATRenderPipelines::onRegisterRenderPipelines);
+        modBus.addListener(BlockAndItemTintSources::onRegisterBlockTintSources);
+        modBus.addListener(BlockAndItemTintSources::onRegisterItemTintSources);
     }
 
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
