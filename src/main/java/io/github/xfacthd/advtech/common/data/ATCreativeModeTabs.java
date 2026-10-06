@@ -4,7 +4,6 @@ import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
-import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -36,7 +35,7 @@ public final class ATCreativeModeTabs {
         return CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.advtech.machines"))
                 .icon(() -> new ItemStack(ATContent.BLOCK_MACHINE_CASING.value()))
-                .withTabsBefore(Utils.getKeyOrThrow(ATContent.CREATIVE_TAB_MATERIALS))
+                .withTabsBefore(ATContent.CREATIVE_TAB_MATERIALS.key())
                 .displayItems((_, output) -> {
                     output.accept(ATContent.BLOCK_MACHINE_CASING.value());
                     for (Machine machine : Machine.values()) {
@@ -54,6 +53,7 @@ public final class ATCreativeModeTabs {
         return CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.advtech.tools"))
                 .icon(() -> new ItemStack(ATContent.ITEM_WRENCH.value()))
+                .withTabsBefore(ATContent.CREATIVE_TAB_MACHINES.key())
                 .displayItems((_, output) -> {
                     output.accept(ATContent.ITEM_WRENCH.value());
 

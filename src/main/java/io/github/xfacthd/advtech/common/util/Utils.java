@@ -3,12 +3,10 @@ package io.github.xfacthd.advtech.common.util;
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.Containers;
 import net.minecraft.world.level.Level;
@@ -51,12 +49,6 @@ public final class Utils {
 
     public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadType(String path) {
         return new CustomPacketPayload.Type<>(Utils.id(path));
-    }
-
-    public static <T> ResourceKey<T> getKeyOrThrow(Holder<T> holder) {
-        return holder.unwrapKey().orElseThrow(
-                () -> new IllegalArgumentException("Direct holders and unbound reference holders are not supported")
-        );
     }
 
     public static <K extends Enum<K>, V> Map<K, V> asEnumMap(Collection<V> values, Function<V, K> keyExtractor) {

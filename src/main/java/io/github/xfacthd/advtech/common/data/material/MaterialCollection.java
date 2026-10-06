@@ -1,7 +1,6 @@
 package io.github.xfacthd.advtech.common.data.material;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
-import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -19,7 +18,7 @@ import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public final class MaterialCollection<V> implements Iterable<V> {
-    public static final Predicate<Holder<?>> NAMESPACE_FILTER = holder -> Utils.getKeyOrThrow(holder).identifier().getNamespace().equals(AdvancedTechnology.MOD_ID);
+    public static final Predicate<Holder<?>> NAMESPACE_FILTER = holder -> holder.key().identifier().getNamespace().equals(AdvancedTechnology.MOD_ID);
     private static final Material[] MATERIALS = Material.values();
 
     private final MaterialShape shape;

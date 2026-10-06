@@ -1,6 +1,5 @@
 package io.github.xfacthd.advtech.datagen.builders.recipe;
 
-import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeBuilder;
@@ -21,7 +20,7 @@ public interface AutoUnlockNameBuilder<T extends RecipeBuilder> extends RecipeBu
     /// @return this builder
     @SuppressWarnings("unchecked")
     default T unlockedBy(Holder<? extends ItemLike> triggerItem) {
-        String name = buildCriterionName(Utils.getKeyOrThrow(triggerItem).identifier());
+        String name = buildCriterionName(triggerItem.key().identifier());
         return (T) unlockedBy(name, provider().has(triggerItem.value()));
     }
 
