@@ -6,14 +6,20 @@ import io.github.xfacthd.advtech.common.data.material.Material;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
 import java.util.Set;
 
-final class ATBlockLoot extends BlockLootSubProvider {
-    ATBlockLoot(LootTableSubProvider.Context context) {
+public final class ATBlockLoot extends BlockLootSubProvider {
+    public static LootTableProvider.SubProviderEntry create() {
+        return new LootTableProvider.SubProviderEntry(ATBlockLoot::new, LootContextParamSets.BLOCK);
+    }
+
+    private ATBlockLoot(LootTableSubProvider.Context context) {
         super(Set.of(), FeatureFlags.VANILLA_SET, context);
     }
 
