@@ -1,7 +1,6 @@
 package io.github.xfacthd.advtech.datagen.providers.models;
 
 import io.github.xfacthd.advtech.common.ATContent;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.BlockItem;
@@ -17,12 +16,12 @@ public final class ATItemModelProvider extends ATModelProvider {
 
     @Override
     protected void registerModels() {
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, item -> generateFlatItem(item, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_POWDERED, item -> generateFlatItem(item, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_INGOT, item -> generateFlatItem(item, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, item -> generateFlatItem(item, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, item -> generateFlatItem(item, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, item -> generateFlatItem(item, "material/"));
+        ATContent.ITEMS_RAW_ORE_CHUNK.forEachCustomValue(this::generateFlatMaterialItem);
+        ATContent.ITEMS_POWDERED.forEachCustomValue(this::generateFlatMaterialItem);
+        ATContent.ITEMS_INGOT.forEachCustomValue(this::generateFlatMaterialItem);
+        ATContent.ITEMS_NUGGET.forEachCustomValue(this::generateFlatMaterialItem);
+        ATContent.ITEMS_GEAR.forEachCustomValue(this::generateFlatMaterialItem);
+        ATContent.ITEMS_PLATE.forEachCustomValue(this::generateFlatMaterialItem);
 
         generateFlatItem(ATContent.ITEM_WRENCH.value(), "tool/");
 
@@ -32,6 +31,10 @@ public final class ATItemModelProvider extends ATModelProvider {
         for (Item item : ATContent.ITEMS_ENHANCEMENT.values()) {
             generateFlatItem(item, "tool/");
         }
+    }
+
+    private void generateFlatMaterialItem(Holder<Item> item) {
+        generateFlatItem(item.value(), "material/");
     }
 
     @Override

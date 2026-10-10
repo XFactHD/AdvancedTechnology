@@ -7,7 +7,6 @@ import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.Side;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -59,10 +58,10 @@ public final class ATBlockModelProvider extends ATModelProvider {
 
     @Override
     protected void registerModels() {
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_ORE, block -> createTrivialCube(block, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, block -> createTrivialCube(block, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, block -> createTrivialCube(block, "material/"));
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, block -> createTrivialCube(block, "material/"));
+        ATContent.BLOCKS_ORE.forEachCustomValue(this::createTrivialMaterialCube);
+        ATContent.BLOCKS_DEEPSLATE_ORE.forEachCustomValue(this::createTrivialMaterialCube);
+        ATContent.BLOCKS_RAW_ORE.forEachCustomValue(this::createTrivialMaterialCube);
+        ATContent.BLOCKS_STORAGE.forEachCustomValue(this::createTrivialMaterialCube);
 
         createTrivialBlock(ATContent.BLOCK_CREATIVE_ITEM_SOURCE.value(), "debug/", CUBE_DEBUG_HOLLOW, modelId -> {
             ItemModel.Unbaked renderer = ItemModelUtils.specialModel(modelId, CreativeItemSourceBlockItemRenderer.Unbaked.INSTANCE);
@@ -86,6 +85,10 @@ public final class ATBlockModelProvider extends ATModelProvider {
                     .put(TextureSlot.SIDE, TEX_MACHINE_SIDE);
             return new TexturedModel(mapping, ModelTemplates.CUBE_BOTTOM_TOP);
         });
+    }
+
+    private void createTrivialMaterialCube(Holder<Block> block) {
+        createTrivialCube(block.value(), "material/");
     }
 
     private void createFrontMachineBaseModel(boolean levelable, boolean ports) {

@@ -3,7 +3,6 @@ package io.github.xfacthd.advtech.datagen.providers.loot;
 import com.google.common.collect.Iterables;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.material.Material;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
@@ -25,10 +24,10 @@ public final class ATBlockLoot extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_ORE, this::addOreDrop);
-        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, this::addOreDrop);
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, this::dropSelf);
-        MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, this::dropSelf);
+        ATContent.BLOCKS_ORE.forEachCustom(Holder::value, this::addOreDrop);
+        ATContent.BLOCKS_DEEPSLATE_ORE.forEachCustom(Holder::value, this::addOreDrop);
+        ATContent.BLOCKS_RAW_ORE.forEachCustomValue(Holder::value, this::dropSelf);
+        ATContent.BLOCKS_STORAGE.forEachCustomValue(Holder::value, this::dropSelf);
 
         dropSelf(ATContent.BLOCK_MACHINE_CASING.value());
     }

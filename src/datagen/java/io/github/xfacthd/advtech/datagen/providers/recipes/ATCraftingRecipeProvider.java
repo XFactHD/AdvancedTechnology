@@ -4,7 +4,6 @@ import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.ATTags;
 import io.github.xfacthd.advtech.common.data.material.Material;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import io.github.xfacthd.advtech.datagen.builders.recipe.ExtShapedRecipeBuilder;
 import io.github.xfacthd.advtech.datagen.builders.recipe.ExtShapelessRecipeBuilder;
@@ -29,13 +28,13 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
 
     @Override
     protected void buildRecipes() {
-        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_RAW_ORE, (material, block) -> {
+        ATContent.BLOCKS_RAW_ORE.forEachCustom((material, block) -> {
             Item rawOre = ATContent.ITEMS_RAW_ORE_CHUNK.get(material).value();
             String packingId = "crafting/storage/pack_raw_" + material.getSerializedName();
             String unpackingId = "crafting/storage/unpack_raw_" + material.getSerializedName();
-            nineBlockStorageRecipes(RecipeCategory.MISC, rawOre, RecipeCategory.BUILDING_BLOCKS, block, id(packingId), null, id(unpackingId), null);
+            nineBlockStorageRecipes(RecipeCategory.MISC, rawOre, RecipeCategory.BUILDING_BLOCKS, block.value(), id(packingId), null, id(unpackingId), null);
         });
-        MaterialCollection.forEachEntryFiltered(ATContent.ITEMS_INGOT, (material, item) -> {
+        ATContent.ITEMS_INGOT.forEachCustom((material, item) -> {
             if (!material.isMetal()) {
                 return;
             }
@@ -43,14 +42,14 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
             Block block = ATContent.BLOCKS_STORAGE.get(material).value();
             String storagePackingId = "crafting/storage/pack_" + material.getSerializedName() + "_ingots";
             String storageUnpackingId = "crafting/storage/unpack_" + material.getSerializedName() + "_ingots";
-            nineBlockStorageRecipes(RecipeCategory.MISC, item, RecipeCategory.BUILDING_BLOCKS, block, id(storagePackingId), null, id(storageUnpackingId), null);
+            nineBlockStorageRecipes(RecipeCategory.MISC, item.value(), RecipeCategory.BUILDING_BLOCKS, block, id(storagePackingId), null, id(storageUnpackingId), null);
 
             Item nugget = ATContent.ITEMS_NUGGET.get(material).value();
             String ingotPackingId = "crafting/storage/pack_" + material.getSerializedName() + "_nuggets";
             String ingotUnpackingId = "crafting/storage/unpack_" + material.getSerializedName() + "_nuggets";
-            nineBlockStorageRecipes(RecipeCategory.MISC, nugget, RecipeCategory.MISC, item, id(ingotPackingId), null, id(ingotUnpackingId), null);
+            nineBlockStorageRecipes(RecipeCategory.MISC, nugget, RecipeCategory.MISC, item.value(), id(ingotPackingId), null, id(ingotUnpackingId), null);
         });
-        MaterialCollection.forEachEntryFiltered(ATContent.BLOCKS_STORAGE, (material, block) -> {
+        ATContent.BLOCKS_STORAGE.forEachCustom((material, block) -> {
             if (material.isMetal()) {
                 return;
             }
@@ -58,26 +57,26 @@ public final class ATCraftingRecipeProvider extends RecipeProvider {
             Item item = ATContent.ITEMS_INGOT.get(material).value();
             String packingId = "crafting/storage/pack_" + material.getSerializedName();
             String unpackingId = "crafting/storage/unpack_" + material.getSerializedName();
-            nineBlockStorageRecipes(RecipeCategory.MISC, item, RecipeCategory.BUILDING_BLOCKS, block, id(packingId), null, id(unpackingId), null);
+            nineBlockStorageRecipes(RecipeCategory.MISC, item, RecipeCategory.BUILDING_BLOCKS, block.value(), id(packingId), null, id(unpackingId), null);
         });
-        MaterialCollection.forEachEntryFiltered(ATContent.ITEMS_GEAR, (material, item) -> {
+        ATContent.ITEMS_GEAR.forEachCustom((material, item) -> {
             Holder<Item> ingot = ATContent.ITEMS_INGOT.get(material);
-            shaped(RecipeCategory.MISC, item)
+            shaped(RecipeCategory.MISC, item.value())
                     .pattern(" M ")
                     .pattern("MIM")
                     .pattern(" M ")
                     .define('M', materialTag(MaterialShape.INGOT, material))
                     .define('I', Tags.Items.NUGGETS_IRON)
                     .unlockedBy(ingot)
-                    .save(output, id("crafting/material/" + getSimpleRecipeName(item)));
+                    .save(output, id("crafting/material/" + getSimpleRecipeName(item.value())));
         });
-        MaterialCollection.forEachEntryFiltered(ATContent.ITEMS_PLATE, (material, item) ->
-                shaped(RecipeCategory.MISC, item)
+        ATContent.ITEMS_PLATE.forEachCustom((material, item) ->
+                shaped(RecipeCategory.MISC, item.value())
                         .pattern("MM")
                         .pattern("MM")
                         .define('M', materialTag(MaterialShape.INGOT, material))
                         .unlockedBy(ATContent.ITEMS_INGOT.get(material))
-                        .save(output, id("crafting/material/" + getSimpleRecipeName(item)))
+                        .save(output, id("crafting/material/" + getSimpleRecipeName(item.value())))
         );
 
         alloyPowder(Material.ELECTRUM, Material.SILVER, 1, Material.GOLD, 1);

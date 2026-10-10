@@ -2,7 +2,7 @@ package io.github.xfacthd.advtech.common.data;
 
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.material.Material;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -15,17 +15,17 @@ public final class ATCreativeModeTabs {
                 .icon(() -> new ItemStack(ATContent.BLOCKS_ORE.get(Material.ZIRCONIUM).value()))
                 .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
                 .displayItems((_, output) -> {
-                    MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_ORE, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_DEEPSLATE_ORE, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_RAW_ORE, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.BLOCKS_STORAGE, output::accept);
+                    ATContent.BLOCKS_ORE.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.BLOCKS_DEEPSLATE_ORE.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.BLOCKS_RAW_ORE.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.BLOCKS_STORAGE.forEachCustomValue(Holder::value, output::accept);
 
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_RAW_ORE_CHUNK, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_POWDERED, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_INGOT, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_NUGGET, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_GEAR, output::accept);
-                    MaterialCollection.forEachValueFiltered(ATContent.ITEMS_PLATE, output::accept);
+                    ATContent.ITEMS_RAW_ORE_CHUNK.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.ITEMS_POWDERED.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.ITEMS_INGOT.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.ITEMS_NUGGET.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.ITEMS_GEAR.forEachCustomValue(Holder::value, output::accept);
+                    ATContent.ITEMS_PLATE.forEachCustomValue(Holder::value, output::accept);
                 })
                 .build();
     }

@@ -2,7 +2,6 @@ package io.github.xfacthd.advtech.datagen.providers;
 
 import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
-import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.util.Utils;
 import io.github.xfacthd.spritesourcelib.shadow.ShadowMetadata;
 import io.github.xfacthd.spritesourcelib.source.impl.OreTextureSource;
@@ -22,7 +21,7 @@ public final class ATSpriteSourceProvider extends SpriteSourceProvider {
     @Override
     protected void gather() {
         SourceList blockAtlas = atlas(AtlasIds.BLOCKS);
-        MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_ORE, material ->
+        ATContent.BLOCKS_ORE.forEachCustomKey(material ->
                 blockAtlas.addSource(new OreTextureSource(
                         Utils.id("block/material/" + material.getSerializedName() + "_ore"),
                         Optional.empty(),
@@ -30,7 +29,7 @@ public final class ATSpriteSourceProvider extends SpriteSourceProvider {
                         Optional.empty()
                 ))
         );
-        MaterialCollection.forEachKeyFiltered(ATContent.BLOCKS_ORE, material ->
+        ATContent.BLOCKS_ORE.forEachCustomKey(material ->
                 blockAtlas.addSource(new OreTextureSource(
                         Utils.id("block/material/" + material.getSerializedName() + "_ore"),
                         Optional.of(Utils.id("minecraft", "block/deepslate")),

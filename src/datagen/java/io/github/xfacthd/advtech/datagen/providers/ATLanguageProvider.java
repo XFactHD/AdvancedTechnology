@@ -118,7 +118,7 @@ public final class ATLanguageProvider extends LanguageProvider {
     }
 
     private static  <T extends ItemLike> void addMaterialTranslation(MaterialCollection<Holder<T>> collection, BiConsumer<T, String> registrar, BiFunction<Material, String, String> nameBuilder) {
-        MaterialCollection.forEachEntryFiltered(collection, (material, object) -> {
+        collection.forEachCustom(Holder::value, (material, object) -> {
             String materialName = Arrays.stream(material.getSerializedName().split("_"))
                     .map(StringUtils::capitalize)
                     .collect(Collectors.joining(" "));
