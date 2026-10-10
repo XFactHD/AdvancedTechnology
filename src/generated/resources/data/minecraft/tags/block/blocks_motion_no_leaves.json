@@ -1,0 +1,29 @@
+{
+  "values": [
+    "advtech:raw_tin_block",
+    "advtech:raw_silver_block",
+    "advtech:raw_lead_block",
+    "advtech:raw_aluminum_block",
+    "advtech:raw_nickel_block",
+    "advtech:raw_platinum_block",
+    "advtech:raw_zirconium_block",
+    "advtech:tin_block",
+    "advtech:silver_block",
+    "advtech:lead_block",
+    "advtech:aluminum_block",
+    "advtech:nickel_block",
+    "advtech:platinum_block",
+    "advtech:zirconium_block",
+    "advtech:steel_block",
+    "advtech:electrum_block",
+    "advtech:bronze_block",
+    "advtech:constantan_block",
+    "advtech:charcoal_block",
+    "advtech:coke_block",
+    "advtech:creative_item_source",
+    "advtech:creative_fluid_source",
+    "advtech:creative_energy_source",
+    "advtech:machine_casing",
+    "advtech:electric_furnace"
+  ]
+}

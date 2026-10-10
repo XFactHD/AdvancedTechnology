@@ -23,12 +23,16 @@ abstract class ATTagsProvider<T> extends TagsProvider<T> {
     }
 
     protected final <V> void addMaterial(MaterialCollection<V> collection, KeyExtractor<V, T> converter) {
+        addMaterial(collection, converter, true);
+    }
+
+    protected final <V> void addMaterial(MaterialCollection<V> collection, KeyExtractor<V, T> converter, boolean addToGroup) {
         MaterialShape shape = collection.getShape();
         TagKey<T> groupKey = shape.buildGroupTagKey(registryKey);
         TagAppender<T> groupAppender = tag(groupKey);
         collection.forEachCustom((material, value) -> {
             TagKey<T> materialKey = shape.buildMaterialTagKey(registryKey, material);
-            if (materialKey.location().getPath().startsWith(groupKey.location().getPath())) {
+            if (addToGroup && materialKey.location().getPath().startsWith(groupKey.location().getPath())) {
                 groupAppender.addTag(materialKey);
             }
             tag(materialKey).add(converter.apply(value));
