@@ -26,11 +26,11 @@ public final class ATItemModelProvider extends ATModelProvider {
 
         generateFlatItem(ATContent.ITEM_WRENCH.value(), "tool/");
 
-        for (Holder<Item> item : ATContent.ITEMS_MACHINE_UPGRADE.values()) {
-            generateFlatItem(item.value(), "tool/");
+        for (Item item : ATContent.ITEMS_MACHINE_UPGRADE.values()) {
+            generateFlatItem(item, "tool/");
         }
-        for (Holder<Item> item : ATContent.ITEMS_ENHANCEMENT.values()) {
-            generateFlatItem(item.value(), "tool/");
+        for (Item item : ATContent.ITEMS_ENHANCEMENT.values()) {
+            generateFlatItem(item, "tool/");
         }
     }
 

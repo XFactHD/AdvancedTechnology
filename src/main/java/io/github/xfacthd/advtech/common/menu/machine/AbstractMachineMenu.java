@@ -61,8 +61,8 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
     private boolean removingEnhancement = false;
 
     protected AbstractMachineMenu(Machine machine, int containerId, Inventory inventory, @Nullable B blockEntity, @Nullable RegistryFriendlyByteBuf buffer) {
-        super(ATContent.getMachineMenu(machine), containerId);
-        this.block = ATContent.getMachineBlock(machine);
+        super(ATContent.MENU_TYPES_MACHINE.getValue(machine), containerId);
+        this.block = ATContent.BLOCKS_MACHINE.getValue(machine);
         this.definition = Objects.requireNonNull(machine.getMenuDefinition());
         this.itemSlotSpec = machine.getInterfaceSpec().getSlotSpec(InterfaceType.ITEM);
         this.levelAccess = blockEntity != null ? ContainerLevelAccess.create(inventory.player.level(), blockEntity.getBlockPos()) : ContainerLevelAccess.NULL;

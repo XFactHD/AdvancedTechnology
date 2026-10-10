@@ -24,12 +24,12 @@ public final class BlockAndItemTintSources {
     private static final ItemTintSource WHITE_ITEM = ItemModelUtils.constantTint(0xFFFFFFFF);
 
     public static void onRegisterBlockTintSources(RegisterColorHandlersEvent.BlockTintSources event) {
-        for (Machine machine : Machine.values()) {
+        ATContent.BLOCKS_MACHINE.forEachValue((machine, block) -> {
             List<BlockTintSource> sources = buildMachineSources(machine, WHITE_BLOCK, MachineLevelBlockTintSource.INSTANCE, MachinePortBlockTintSource::get);
             if (!sources.isEmpty()) {
-                event.register(sources, ATContent.getMachineBlock(machine));
+                event.register(sources, block);
             }
-        }
+        });
     }
 
     public static void onRegisterItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {

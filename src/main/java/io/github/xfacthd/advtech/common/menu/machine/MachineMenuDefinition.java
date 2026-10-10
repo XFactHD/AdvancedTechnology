@@ -39,7 +39,7 @@ public final class MachineMenuDefinition<B extends MachineBlockEntity, M extends
     ) {
         this.machine = machine;
         this.title = Utils.translate("title", "menu." + machine.getSerializedName());
-        this.blockEntityType = Lazy.of(() -> ATContent.getMachineBlockEntity(machine));
+        this.blockEntityType = Lazy.of(() -> ATContent.BE_TYPES_MACHINE.getTyped(machine));
         this.constructor = constructor;
         this.width = width;
         this.height = height;

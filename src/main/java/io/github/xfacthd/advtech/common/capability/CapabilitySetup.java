@@ -21,7 +21,7 @@ public final class CapabilitySetup {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ATContent.BE_TYPE_CREATIVE_ENERGY_SOURCE.value(), singleton(CreativeEnergyHandler.INSTANCE));
 
         for (Machine machine : Machine.values()) {
-            BlockEntityType<MachineBlockEntity> blockEntity = ATContent.getMachineBlockEntity(machine);
+            BlockEntityType<MachineBlockEntity> blockEntity = ATContent.BE_TYPES_MACHINE.getTyped(machine);
             InterfaceSpec<?> interfaceSpec = machine.getInterfaceSpec();
             if (interfaceSpec.getSlotSpec(InterfaceType.ITEM).isPresent()) {
                 event.registerBlockEntity(Capabilities.Item.BLOCK, blockEntity, MachineBlockEntity::getItemHandler);

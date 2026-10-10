@@ -51,9 +51,6 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import java.util.Collection;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
@@ -69,11 +66,6 @@ public final class ATContent {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = register(Registries.CREATIVE_MODE_TAB);
     private static final DeferredParticleTypeRegister PARTICLE_TYPES = DeferredParticleTypeRegister.create(AdvancedTechnology.MOD_ID);
 
-    private static final Map<Machine, Holder<Block>> MACHINE_BLOCKS_BY_TYPE = new EnumMap<>(Machine.class);
-    private static final Map<Tool, Holder<Item>> TOOL_ITEMS_BY_TYPE = new EnumMap<>(Tool.class);
-    private static final Map<Machine, Holder<BlockEntityType<?>>> MACHINE_BLOCK_ENTITIES_BY_TYPE = new EnumMap<>(Machine.class);
-    private static final Map<Machine, Holder<MenuType<?>>> MACHINE_MENUS_BY_TYPE = new EnumMap<>(Machine.class);
-
     // region Blocks
     public static final MaterialCollection<Holder<Block>> BLOCKS_ORE = MaterialCollection.createBlocks(MaterialShape.ORE_BLOCK, BLOCKS, ITEMS);
     public static final MaterialCollection<Holder<Block>> BLOCKS_DEEPSLATE_ORE = MaterialCollection.createBlocks(MaterialShape.DEEPSLATE_ORE_BLOCK, BLOCKS, ITEMS);
@@ -85,6 +77,8 @@ public final class ATContent {
     public static final Holder<Block> BLOCK_CREATIVE_ENERGY_SOURCE = registerBlock("creative_energy_source", CreativeEnergySourceBlock::new);
 
     public static final Holder<Block> BLOCK_MACHINE_CASING = registerBlock("machine_casing", WrenchableBlock::new, machineProperties(false));
+
+    public static final ObjectCollection<Machine, Block> BLOCKS_MACHINE = new ObjectCollection<>(Machine.class);
     // endregion
 
     // region DataComponents
@@ -119,10 +113,11 @@ public final class ATContent {
     public static final MaterialCollection<Holder<Item>> ITEMS_GEAR = MaterialCollection.createItems(MaterialShape.GEAR, ITEMS);
     public static final MaterialCollection<Holder<Item>> ITEMS_PLATE = MaterialCollection.createItems(MaterialShape.PLATE, ITEMS);
 
+    public static final ObjectCollection<Tool, Item> ITEMS_TOOL = new ObjectCollection<>(Tool.class);
     public static final Holder<Item> ITEM_WRENCH = registerToolItem(Tool.WRENCH, ToolItem::new);
 
-    public static final Map<MachineLevel, Holder<Item>> ITEMS_MACHINE_UPGRADE = registerMachineUpgradeItems();
-    public static final Map<Enhancement, Holder<Item>> ITEMS_ENHANCEMENT = registerEnhancementItems();
+    public static final ObjectCollection<MachineLevel, Item> ITEMS_MACHINE_UPGRADE = registerMachineUpgradeItems();
+    public static final ObjectCollection<Enhancement, Item> ITEMS_ENHANCEMENT = registerEnhancementItems();
     // endregion
 
     // region BlockEntityTypes
@@ -135,9 +130,12 @@ public final class ATContent {
     public static final DeferredBlockEntity<CreativeEnergySourceBlockEntity> BE_TYPE_CREATIVE_ENERGY_SOURCE = BE_TYPES.registerBlockEntity(
             "creative_energy_source", CreativeEnergySourceBlockEntity::new, () -> Set.of(BLOCK_CREATIVE_ENERGY_SOURCE.value())
     );
+
+    public static final ObjectCollection<Machine, BlockEntityType<?>> BE_TYPES_MACHINE = new ObjectCollection<>(Machine.class);
     // endregion
 
     // region MenuTypes
+    public static final ObjectCollection<Machine, MenuType<?>> MENU_TYPES_MACHINE = new ObjectCollection<>(Machine.class);
     // endregion
 
     // region RecipeTypes
@@ -181,7 +179,7 @@ public final class ATContent {
         UnaryOperator<BlockBehaviour.Properties> properties = machineProperties(machine.hasLightEmissionWhileActive());
         itemFactory = itemFactory.withPropertyModifier(ATContent::machineItemProperties);
         Holder<Block> block = registerBlock(machine.getSerializedName(), machine.getBlockFactory(), properties, itemFactory);
-        MACHINE_BLOCKS_BY_TYPE.put(machine, block);
+        BLOCKS_MACHINE.put(machine, block);
         return block;
     }
 
@@ -206,36 +204,36 @@ public final class ATContent {
 
     private static Holder<Item> registerToolItem(Tool tool, BiFunction<Tool, Item.Properties, ToolItem> itemFactory) {
         Holder<Item> item = ITEMS.registerItem(tool.getSerializedName(), props -> itemFactory.apply(tool, props));
-        TOOL_ITEMS_BY_TYPE.put(tool, item);
+        ITEMS_TOOL.put(tool, item);
         return item;
     }
 
-    private static Map<MachineLevel, Holder<Item>> registerMachineUpgradeItems() {
-        Map<MachineLevel, Holder<Item>> map = new EnumMap<>(MachineLevel.class);
+    private static ObjectCollection<MachineLevel, Item> registerMachineUpgradeItems() {
+        ObjectCollection<MachineLevel, Item> collection = new ObjectCollection<>(MachineLevel.class);
         for (MachineLevel level : MachineLevel.values()) {
             if (level == MachineLevel.BASIC) {
                 continue;
             }
-            map.put(level, ITEMS.registerSimpleItem("machine_upgrade_" + level.getSerializedName(), props -> props.component(DC_TYPE_UPGRADE_LEVEL, level)));
+            collection.put(level, ITEMS.registerSimpleItem("machine_upgrade_" + level.getSerializedName(), props -> props.component(DC_TYPE_UPGRADE_LEVEL, level)));
         }
-        return map;
+        return collection;
     }
 
-    private static Map<Enhancement, Holder<Item>> registerEnhancementItems() {
-        Map<Enhancement, Holder<Item>> map = new EnumMap<>(Enhancement.class);
+    private static ObjectCollection<Enhancement, Item> registerEnhancementItems() {
+        ObjectCollection<Enhancement, Item> collection = new ObjectCollection<>(Enhancement.class);
         for (Enhancement enhancement : Enhancement.values()) {
-            map.put(enhancement, ITEMS.registerSimpleItem("enhancement_" + enhancement.getSerializedName(), props -> props.component(DC_TYPE_ENHANCEMENT, enhancement)));
+            collection.put(enhancement, ITEMS.registerSimpleItem("enhancement_" + enhancement.getSerializedName(), props -> props.component(DC_TYPE_ENHANCEMENT, enhancement)));
         }
-        return map;
+        return collection;
     }
 
     private static <T extends MachineBlockEntity> DeferredBlockEntity<T> registerMachineBlockEntity(Machine machine) {
         DeferredBlockEntity<T> blockEntity = BE_TYPES.registerBlockEntity(
                 machine.getSerializedName(),
                 machine.getBlockEntityFactory(),
-                () -> Set.of(MACHINE_BLOCKS_BY_TYPE.get(machine).value())
+                () -> Set.of(BLOCKS_MACHINE.getValue(machine))
         );
-        MACHINE_BLOCK_ENTITIES_BY_TYPE.put(machine, blockEntity);
+        BE_TYPES_MACHINE.put(machine, blockEntity);
         return blockEntity;
     }
 
@@ -245,40 +243,12 @@ public final class ATContent {
             throw new IllegalArgumentException("Machine " + machine + " does not have a menu definition");
         }
         DeferredMenuType<M> menuType = MENU_TYPES.registerAdvancedMenuType(machine.getSerializedName(), definition);
-        MACHINE_MENUS_BY_TYPE.put(machine, menuType);
+        MENU_TYPES_MACHINE.put(machine, menuType);
         return menuType;
     }
 
     public static Collection<DeferredHolder<Block,? extends Block>> getRegisteredBlocks() {
         return BLOCKS.getEntries();
-    }
-
-    public static Block getMachineBlock(Machine machine) {
-        return MACHINE_BLOCKS_BY_TYPE.get(machine).value();
-    }
-
-    public static Item getToolItem(Tool tool) {
-        return TOOL_ITEMS_BY_TYPE.get(tool).value();
-    }
-
-    public static Item getMachineUpgradeItem(MachineLevel level) {
-        if (level == MachineLevel.BASIC) {
-            throw new IllegalArgumentException("Cannot get upgrade for MachineLevel.BASIC");
-        }
-        return ITEMS_MACHINE_UPGRADE.get(level).value();
-    }
-
-    public static Item getEnhancementItem(Enhancement enhancement) {
-        return ITEMS_ENHANCEMENT.get(enhancement).value();
-    }
-
-    @SuppressWarnings("unchecked")
-    public static <T extends MachineBlockEntity> BlockEntityType<T> getMachineBlockEntity(Machine machine) {
-        return (BlockEntityType<T>) MACHINE_BLOCK_ENTITIES_BY_TYPE.get(machine).value();
-    }
-
-    public static MenuType<?> getMachineMenu(Machine machine) {
-        return Objects.requireNonNull(MACHINE_MENUS_BY_TYPE.get(machine)).value();
     }
 
     public static void init(IEventBus modBus) {

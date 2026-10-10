@@ -95,8 +95,8 @@ public final class ATSpriteProvider implements DataProvider {
                 )))
         );
 
-        ATContent.ITEMS_MACHINE_UPGRADE.forEach((level, item) ->
-                entry(Utils.id("item/tool/" + item.key().identifier().getPath()), List.of(
+        ATContent.ITEMS_MACHINE_UPGRADE.forEachId((level, id) ->
+                entry(Utils.id("item/tool/" + id.identifier().getPath()), List.of(
                         new SpriteModifier.Tinted(Utils.id("item/machine_upgrade"), level.getTintColor())
                 ))
         );

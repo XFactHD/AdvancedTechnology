@@ -129,7 +129,7 @@ public final class ATBlockModelProvider extends ATModelProvider {
     }
 
     private void createFrontMachineBlock(Machine machine) {
-        Block block = ATContent.getMachineBlock(machine);
+        Block block = ATContent.BLOCKS_MACHINE.getValue(machine);
         Identifier frontTexture = machine.getFrontTexture();
 
         boolean levelable = machine.hasLevels();

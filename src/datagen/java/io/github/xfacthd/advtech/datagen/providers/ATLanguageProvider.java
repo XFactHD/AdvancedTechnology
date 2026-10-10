@@ -66,8 +66,8 @@ public final class ATLanguageProvider extends LanguageProvider {
 
         add(ATContent.ITEM_WRENCH.value(), "Wrench");
 
-        ATContent.ITEMS_MACHINE_UPGRADE.forEach((level, item) ->
-                add(item.value(), "Machine Upgrade (" + StringUtils.capitalize(level.getSerializedName()) + ")")
+        ATContent.ITEMS_MACHINE_UPGRADE.forEachValue((level, item) ->
+                add(item, "Machine Upgrade (" + StringUtils.capitalize(level.getSerializedName()) + ")")
         );
 
         addEnhancement(Enhancement.SPEED, "Processing Speed", "Increases the processing speed");
@@ -132,7 +132,7 @@ public final class ATLanguageProvider extends LanguageProvider {
     }
 
     private void addEnhancement(Enhancement enhancement, String name, String description) {
-        add(ATContent.getEnhancementItem(enhancement), "Enhancement (" + name + ")");
+        add(ATContent.ITEMS_ENHANCEMENT.getValue(enhancement), "Enhancement (" + name + ")");
         add(enhancement.getDisplayName(), name);
         add(enhancement.getDescription(), description);
     }

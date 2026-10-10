@@ -31,7 +31,7 @@ public final class ATItemTagsProvider extends ATTagsProvider<Item> {
         addMaterial(ATContent.ITEMS_PLATE);
 
         for (Tool tool : Tool.values()) {
-            Utils.ifPresent(tool.getItemTag(), tag -> tag(tag).add(ATContent.getToolItem(tool)));
+            Utils.ifPresent(tool.getItemTag(), tag -> tag(tag).add(ATContent.ITEMS_TOOL.getValue(tool)));
         }
     }
 }

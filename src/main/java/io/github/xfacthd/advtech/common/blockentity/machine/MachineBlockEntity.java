@@ -59,7 +59,7 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
     private boolean active = false;
 
     protected MachineBlockEntity(Machine machine, BlockPos pos, BlockState state) {
-        super(ATContent.getMachineBlockEntity(machine), pos, state);
+        super(ATContent.BE_TYPES_MACHINE.getValue(machine), pos, state);
         this.machine = machine;
         this.attributes = new MachineAttributeMap(machine);
         this.enhancements = new EnhancementStorage(this);

@@ -82,7 +82,7 @@ public enum Enhancement implements StringRepresentable {
     }
 
     public ItemStack toStack(int count) {
-        return new ItemStack(ATContent.getEnhancementItem(this), count);
+        return new ItemStack(ATContent.ITEMS_ENHANCEMENT.getValue(this), count);
     }
 
     @Override
