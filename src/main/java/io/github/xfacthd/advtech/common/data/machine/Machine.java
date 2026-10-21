@@ -53,6 +53,7 @@ public enum Machine implements StringRepresentable {
     private final boolean rotatable;
     private final boolean leveled;
     private final boolean multiblock;
+    private final boolean progress;
     private final BlockFactory blockFactory;
     private final BlockEntityType.BlockEntitySupplier<MachineBlockEntity> blockEntityFactory;
     @Nullable
@@ -67,6 +68,7 @@ public enum Machine implements StringRepresentable {
             boolean rotatable,
             boolean leveled,
             boolean multiblock,
+            boolean progress,
             MachineBlockFactory blockFactory,
             BlockEntityFactory<T> blockEntityFactory,
             MachineMenuDefinition.@Nullable Builder<T, ?> menuDefinition,
@@ -80,6 +82,7 @@ public enum Machine implements StringRepresentable {
         this.rotatable = rotatable;
         this.leveled = leveled;
         this.multiblock = multiblock;
+        this.progress = progress;
         this.blockFactory = blockFactory.bind(this);
         this.blockEntityFactory = blockEntityFactory.bind(this);
         this.menuDefinition = menuDefinition != null ? menuDefinition.build(this) : null;
@@ -117,6 +120,10 @@ public enum Machine implements StringRepresentable {
 
     public boolean isMultiblock() {
         return multiblock;
+    }
+
+    public boolean hasProgress() {
+        return progress;
     }
 
     public boolean isUpgradeable() {

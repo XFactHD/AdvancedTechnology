@@ -14,7 +14,7 @@ import io.github.xfacthd.advtech.common.menu.sync.EnhancementSynchronizer;
 import io.github.xfacthd.advtech.common.menu.sync.FluidStorageSynchronizer;
 import io.github.xfacthd.advtech.common.menu.MenuUtils;
 import io.github.xfacthd.advtech.common.menu.slot.MachineSlot;
-import io.github.xfacthd.advtech.common.menu.sync.ReadOnlyDataSlot;
+import io.github.xfacthd.advtech.common.menu.sync.ProgressSynchronizer;
 import io.github.xfacthd.advtech.common.menu.sync.SideConfigSynchronizer;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import net.minecraft.Optionull;
@@ -56,8 +56,8 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
     private final EnergyStorageSynchronizer energyStorage;
     @Nullable
     private final SideConfigSynchronizer sideConfig;
-    private final DataSlot totalProgressSlot;
-    private final DataSlot elapsedProgressSlot;
+    @Nullable
+    private final ProgressSynchronizer progress;
     private boolean removingEnhancement = false;
 
     protected AbstractMachineMenu(Machine machine, int containerId, Inventory inventory, @Nullable B blockEntity, @Nullable RegistryFriendlyByteBuf buffer) {
@@ -77,8 +77,7 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
         this.fluidStorage = FluidStorageSynchronizer.create(this, machine, blockEntity, inventory.player);
         this.energyStorage = EnergyStorageSynchronizer.create(machine, blockEntity, this::addDataSlot);
         this.sideConfig = SideConfigSynchronizer.create(this, blockEntity, this::addDataSlot);
-        this.totalProgressSlot = addDataSlot(blockEntity != null ? new ReadOnlyDataSlot(blockEntity::getTotalProgress) : DataSlot.standalone());
-        this.elapsedProgressSlot = addDataSlot(blockEntity != null ? new ReadOnlyDataSlot(blockEntity::getElapsedProgress) : DataSlot.standalone());
+        this.progress = ProgressSynchronizer.create(machine, blockEntity, this::addDataSlot);
     }
 
     private void addMachineSlots(@Nullable B blockEntity, Machine machine, @Nullable EnhancementAccess enhancements) {
@@ -269,9 +268,8 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
         return sideConfig;
     }
 
-    public final float getProgress() {
-        int total = totalProgressSlot.get();
-        return total > 0 ? (elapsedProgressSlot.get() / (float) total) : 0F;
+    public @Nullable ProgressSynchronizer getProgress() {
+        return progress;
     }
 
     public final void removeEnhancement(Enhancement enhancement) {

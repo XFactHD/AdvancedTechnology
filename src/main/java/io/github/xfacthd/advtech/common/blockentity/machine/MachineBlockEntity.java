@@ -77,10 +77,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
 
     protected abstract boolean canWork();
 
-    public abstract int getTotalProgress();
-
-    public abstract int getElapsedProgress();
-
     protected abstract boolean isValidInput(int slot, ItemResource resource);
 
     protected abstract boolean isValidInput(int slot, FluidResource resource);
