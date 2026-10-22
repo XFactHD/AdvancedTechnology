@@ -220,6 +220,11 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         return autoTransferHandler;
     }
 
+    public final void initializeConfiguration() {
+        onAttributesChanged(machine.getAttributeKeys());
+        sideConfig.updateSlotRanges(enhancements, attributes);
+    }
+
     @Override
     @SuppressWarnings("deprecation")
     public void setBlockState(BlockState state) {
@@ -310,8 +315,7 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         if (energyHandler != null) {
             energyHandler.deserialize(input);
         }
-        onAttributesChanged(machine.getAttributeKeys());
-        sideConfig.updateSlotRanges(enhancements, attributes);
+        initializeConfiguration();
     }
 
     @Override

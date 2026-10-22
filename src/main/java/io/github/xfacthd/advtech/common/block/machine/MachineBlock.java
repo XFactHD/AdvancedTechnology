@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -57,6 +58,13 @@ public class MachineBlock extends WrenchableBlock implements EntityBlock {
             blockState = blockState.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
         }
         return blockState;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack itemStack) {
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MachineBlockEntity be) {
+            be.initializeConfiguration();
+        }
     }
 
     @Override
