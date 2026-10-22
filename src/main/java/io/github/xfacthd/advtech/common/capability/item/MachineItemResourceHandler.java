@@ -4,6 +4,7 @@ import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceType;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SlotSpec;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.resource.ResourceStack;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import java.util.Objects;
@@ -57,7 +58,7 @@ public final class MachineItemResourceHandler extends ItemResourceHandler {
     }
 
     @Override
-    protected void onContentsChanged(int index, MutableStack<ItemResource> previous) {
+    protected void onContentsChanged(int index, ResourceStack<ItemResource> previous) {
         changeListener.accept(index);
     }
 

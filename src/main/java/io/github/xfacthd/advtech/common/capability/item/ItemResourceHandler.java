@@ -4,16 +4,15 @@ import com.mojang.serialization.Codec;
 import io.github.xfacthd.advtech.common.capability.resource.BasicResourceHandler;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.resource.ResourceStack;
 
 import java.util.List;
 
 public class ItemResourceHandler extends BasicResourceHandler<ItemResource> {
-    private static final Codec<MutableStack<ItemResource>> CODEC = MutableStack.codec(ItemResource.OPTIONAL_CODEC);
-    private static final Codec<List<MutableStack<ItemResource>>> LIST_CODEC = CODEC.listOf();
-    private static final MutableStack<ItemResource> EMPTY_STACK = MutableStack.empty(ItemResource.EMPTY);
+    protected static final Codec<List<ResourceStack<ItemResource>>> LIST_CODEC = stackCodec(ItemResource.OPTIONAL_CODEC).listOf();
 
     public ItemResourceHandler(int size) {
-        super(LIST_CODEC, EMPTY_STACK, size);
+        super(LIST_CODEC, ItemResource.EMPTY, size);
     }
 
     @Override

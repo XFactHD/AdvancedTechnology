@@ -5,19 +5,18 @@ import io.github.xfacthd.advtech.common.capability.resource.BasicResourceHandler
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.resource.ResourceStack;
 
 import java.util.List;
 
 public class FluidResourceHandler extends BasicResourceHandler<FluidResource> {
     public static final String NBT_KEY = "fluids";
-    private static final Codec<MutableStack<FluidResource>> CODEC = MutableStack.codec(FluidResource.OPTIONAL_CODEC);
-    private static final Codec<List<MutableStack<FluidResource>>> LIST_CODEC = CODEC.listOf();
-    private static final MutableStack<FluidResource> EMPTY_STACK = MutableStack.empty(FluidResource.EMPTY);
+    protected static final Codec<List<ResourceStack<FluidResource>>> LIST_CODEC = stackCodec(FluidResource.OPTIONAL_CODEC).listOf();
 
     private int capacity;
 
     public FluidResourceHandler(int size, int capacity) {
-        super(LIST_CODEC, EMPTY_STACK, size);
+        super(LIST_CODEC, FluidResource.EMPTY, size);
         this.capacity = capacity;
     }
 

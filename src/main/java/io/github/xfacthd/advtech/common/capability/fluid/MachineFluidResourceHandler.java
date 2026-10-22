@@ -5,6 +5,7 @@ import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceType;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.SlotSpec;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.resource.ResourceStack;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import java.util.Objects;
@@ -54,7 +55,7 @@ public final class MachineFluidResourceHandler extends FluidResourceHandler {
     }
 
     @Override
-    protected void onContentsChanged(int index, MutableStack<FluidResource> previous) {
+    protected void onContentsChanged(int index, ResourceStack<FluidResource> previous) {
         changeListener.accept(index);
     }
 

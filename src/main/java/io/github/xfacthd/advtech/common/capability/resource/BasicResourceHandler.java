@@ -2,6 +2,9 @@ package io.github.xfacthd.advtech.common.capability.resource;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -10,6 +13,7 @@ import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.resource.Resource;
+import net.neoforged.neoforge.transfer.resource.ResourceStack;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -20,14 +24,17 @@ import java.util.Objects;
 public abstract class BasicResourceHandler<T extends Resource> implements ResourceHandler<T>, ValueIOSerializable {
     public static final String NBT_KEY = "stacks";
 
-    private final Codec<List<MutableStack<T>>> listCodec;
-    private final MutableStack<T> emptyStack;
-    private final List<MutableStack<T>> stacks;
+    private final Codec<List<ResourceStack<T>>> listCodec;
+    private final ResourceStack<T> emptyStack;
+    protected final List<ResourceStack<T>> stacks;
     private final List<StackJournal> journals;
 
-    protected BasicResourceHandler(Codec<List<MutableStack<T>>> listCodec, MutableStack<T> emptyStack, int size) {
+    protected BasicResourceHandler(Codec<List<ResourceStack<T>>> listCodec, T emptyResource, int size) {
+        if (!emptyResource.isEmpty()) {
+            throw new IllegalArgumentException("Non-empty resource: " + emptyResource);
+        }
         this.listCodec = listCodec;
-        this.emptyStack = emptyStack;
+        this.emptyStack = new ResourceStack<>(emptyResource, 0);
         this.stacks = new ArrayList<>(size);
         this.journals = new ArrayList<>(size);
         for (int i = 0; i < size; i++) {
@@ -44,13 +51,13 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
     @Override
     public T getResource(int index) {
         Objects.checkIndex(index, size());
-        return stacks.get(index).resource;
+        return stacks.get(index).resource();
     }
 
     @Override
     public long getAmountAsLong(int index) {
         Objects.checkIndex(index, size());
-        return stacks.get(index).count;
+        return stacks.get(index).amount();
     }
 
     @Override
@@ -72,20 +79,16 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
         Objects.checkIndex(index, size());
         TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
 
-        MutableStack<T> currentStack = stacks.get(index);
-        int currentAmount = currentStack.count;
-        if ((currentAmount != 0 && !currentStack.resource.equals(resource)) || !isValid(index, resource)) {
+        ResourceStack<T> currentStack = stacks.get(index);
+        int currentAmount = currentStack.amount();
+        if ((currentAmount != 0 && !currentStack.resource().equals(resource)) || !isValid(index, resource)) {
             return 0;
         }
 
         int inserted = Math.min(amount, getCapacity(index, resource) - currentAmount);
         if (inserted > 0) {
             journals.get(index).updateSnapshots(transaction);
-            if (currentAmount == 0) {
-                stacks.set(index, new MutableStack<>(resource, amount));
-            } else {
-                currentStack.grow(inserted);
-            }
+            stacks.set(index, new ResourceStack<>(resource, currentAmount + inserted));
         }
         return inserted;
     }
@@ -95,19 +98,19 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
         Objects.checkIndex(index, size());
         TransferPreconditions.checkNonEmptyNonNegative(resource, amount);
 
-        MutableStack<T> currentStack = stacks.get(index);
-        if (!currentStack.resource.equals(resource)) {
+        ResourceStack<T> currentStack = stacks.get(index);
+        if (!currentStack.resource().equals(resource)) {
             return 0;
         }
 
-        int currentAmount = currentStack.count;
+        int currentAmount = currentStack.amount();
         int extracted = Math.min(amount, currentAmount);
         if (extracted > 0) {
             journals.get(index).updateSnapshots(transaction);
             if (extracted == currentAmount) {
                 stacks.set(index, emptyStack);
             } else {
-                currentStack.shrink(extracted);
+                stacks.set(index, new ResourceStack<>(resource, currentAmount - extracted));
             }
         }
         return extracted;
@@ -120,24 +123,17 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
             throw new IllegalArgumentException("Resource is empty but the amount is positive: " + amount);
         }
 
-        MutableStack<T> oldContents;
-        MutableStack<T> stack = stacks.get(index);
-        if (stack.resource.equals(resource) && amount > 0) {
-            oldContents = stack.copy();
-            stack.setCount(amount);
+        ResourceStack<T> newStack;
+        if (amount > 0) {
+            newStack = new ResourceStack<>(resource, amount);
         } else {
-            MutableStack<T> newStack;
-            if (amount > 0) {
-                newStack = new MutableStack<>(resource, amount);
-            } else {
-                newStack = emptyStack;
-            }
-            oldContents = stacks.set(index, newStack);
+            newStack = emptyStack;
         }
+        ResourceStack<T> oldContents = stacks.set(index, newStack);
         onContentsChanged(index, oldContents);
     }
 
-    protected void onContentsChanged(int index, MutableStack<T> previous) { }
+    protected void onContentsChanged(int index, ResourceStack<T> previous) { }
 
     public ResourceHandler<T> range(int startInclusive, int endExclusive) {
         return RangedResourceHandler.of(this, startInclusive, endExclusive);
@@ -157,54 +153,24 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
         });
     }
 
-    protected static final class MutableStack<T extends Resource> {
-        private final T resource;
-        private int count;
-
-        private MutableStack(T resource, int count) {
-            this.resource = resource;
-            this.count = count;
-        }
-
-        public boolean isEmpty() {
-            return resource.isEmpty();
-        }
-
-        public void grow(int amount) {
-            setCount(count + amount);
-        }
-
-        public void shrink(int amount) {
-            setCount(count - amount);
-        }
-
-        public void setCount(int count) {
-            if (isEmpty()) {
-                throw new IllegalStateException("Cannot change size of empty stack");
-            }
-            this.count = count;
-        }
-
-        public MutableStack<T> copy() {
-            return isEmpty() ? this : new MutableStack<>(resource, count);
-        }
-
-        public static <T extends Resource> Codec<MutableStack<T>> codec(Codec<T> resourceCodec) {
-            return RecordCodecBuilder.create(inst -> inst.group(
-                    resourceCodec.fieldOf("resource").forGetter(stack -> stack.resource),
-                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("count").forGetter(stack -> stack.count)
-            ).apply(inst, MutableStack::new));
-        }
-
-        public static <T extends Resource> MutableStack<T> empty(T emptyResource) {
-            if (!emptyResource.isEmpty()) {
-                throw new IllegalArgumentException("Non-empty resource: " + emptyResource);
-            }
-            return new MutableStack<>(emptyResource, 0);
-        }
+    protected static <T extends Resource> Codec<ResourceStack<T>> stackCodec(Codec<T> resourceCodec) {
+        return RecordCodecBuilder.create(inst -> inst.group(
+                resourceCodec.fieldOf("resource").forGetter(ResourceStack::resource),
+                ExtraCodecs.NON_NEGATIVE_INT.fieldOf("count").forGetter(ResourceStack::amount)
+        ).apply(inst, ResourceStack::new));
     }
 
-    private final class StackJournal extends SnapshotJournal<MutableStack<T>> {
+    protected static <T extends Resource> StreamCodec<RegistryFriendlyByteBuf, ResourceStack<T>> stackStreamCodec(StreamCodec<RegistryFriendlyByteBuf, T> resourceStreamCodec) {
+        return StreamCodec.composite(
+                resourceStreamCodec,
+                ResourceStack::resource,
+                ByteBufCodecs.VAR_INT,
+                ResourceStack::amount,
+                ResourceStack::new
+        );
+    }
+
+    private final class StackJournal extends SnapshotJournal<ResourceStack<T>> {
         private final int index;
 
         private StackJournal(int index) {
@@ -212,17 +178,17 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
         }
 
         @Override
-        protected MutableStack<T> createSnapshot() {
-            return stacks.get(index).copy();
+        protected ResourceStack<T> createSnapshot() {
+            return stacks.get(index);
         }
 
         @Override
-        protected void revertToSnapshot(MutableStack<T> snapshot) {
+        protected void revertToSnapshot(ResourceStack<T> snapshot) {
             stacks.set(index, snapshot);
         }
 
         @Override
-        protected void onRootCommit(MutableStack<T> originalState) {
+        protected void onRootCommit(ResourceStack<T> originalState) {
             onContentsChanged(index, originalState);
         }
     }
