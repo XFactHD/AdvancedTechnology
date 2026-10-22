@@ -57,4 +57,8 @@ public abstract class EnhancementAccess {
     public final int size() {
         return enhancements.size();
     }
+
+    public final boolean isEmpty() {
+        return enhancements.isEmpty();
+    }
 }

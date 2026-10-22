@@ -7,6 +7,8 @@ import io.github.xfacthd.advtech.common.block.debug.CreativeResourceSourceBlock;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeEnergySourceBlockEntity;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeResourceSourceBlockEntity;
 import io.github.xfacthd.advtech.common.blockentity.machine.MachineBlockEntity;
+import io.github.xfacthd.advtech.common.capability.energy.MachineEnergyHandler;
+import io.github.xfacthd.advtech.common.capability.fluid.MachineFluidResourceHandler;
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
 import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
@@ -103,6 +105,12 @@ public final class ATContent {
     public static final DeferredDataComponentType<FluidResource> DC_TYPE_FLUID_RESOURCE = DATA_COMPONENTS.registerSimpleComponentType(
             "fluid_resource", FluidResource.CODEC, FluidResource.STREAM_CODEC
     );
+    public static final DeferredDataComponentType<MachineFluidResourceHandler.Immutable> DC_TYPE_IMMUTABLE_FLUID_STORAGE = DATA_COMPONENTS.registerSimpleComponentType(
+            "immutable_fluid_storage", MachineFluidResourceHandler.Immutable.CODEC, MachineFluidResourceHandler.Immutable.STREAM_CODEC
+    );
+    public static final DeferredDataComponentType<MachineEnergyHandler.Immutable> DC_TYPE_IMMUTABLE_ENERGY_STORAGE = DATA_COMPONENTS.registerSimpleComponentType(
+            "immutable_energy_storage", MachineEnergyHandler.Immutable.CODEC, MachineEnergyHandler.Immutable.STREAM_CODEC
+    );
     // endregion
 
     // region Items
@@ -177,7 +185,12 @@ public final class ATContent {
 
     private static Holder<Block> registerMachineBlock(Machine machine, BlockItemFactory itemFactory) {
         UnaryOperator<BlockBehaviour.Properties> properties = machineProperties(machine.hasLightEmissionWhileActive());
-        itemFactory = itemFactory.withPropertyModifier(ATContent::machineItemProperties);
+        itemFactory = itemFactory.withPropertyModifier(props -> {
+            if (machine.isUpgradeable()) {
+                props.component(DC_TYPE_MACHINE_LEVEL, MachineLevel.BASIC);
+            }
+            return props.component(DC_TYPE_ENHANCEMENT_MAP, EnhancementStorage.Immutable.EMPTY);
+        });
         Holder<Block> block = registerBlock(machine.getSerializedName(), machine.getBlockFactory(), properties, itemFactory);
         BLOCKS_MACHINE.put(machine, block);
         return block;
@@ -195,11 +208,6 @@ public final class ATContent {
             }
             return props;
         };
-    }
-
-    private static Item.Properties machineItemProperties(Item.Properties props) {
-        return props.component(DC_TYPE_SIDE_CONFIG, SideConfig.Immutable.DEFAULT)
-                .component(DC_TYPE_ENHANCEMENT_MAP, EnhancementStorage.Immutable.EMPTY);
     }
 
     private static Holder<Item> registerToolItem(Tool tool, BiFunction<Tool, Item.Properties, ToolItem> itemFactory) {

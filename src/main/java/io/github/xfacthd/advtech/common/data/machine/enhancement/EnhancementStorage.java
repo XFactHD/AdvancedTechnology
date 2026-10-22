@@ -71,6 +71,9 @@ public final class EnhancementStorage extends EnhancementAccess implements Value
     }
 
     public Immutable immutable() {
+        if (isEmpty()) {
+            return Immutable.EMPTY;
+        }
         return Immutable.copyOf(enhancements);
     }
 

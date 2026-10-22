@@ -1,8 +1,13 @@
 package io.github.xfacthd.advtech.common.capability.energy;
 
+import com.mojang.serialization.Codec;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.InterfaceSpec;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
@@ -42,6 +47,10 @@ public final class MachineEnergyHandler extends SimpleEnergyHandler {
         return super.extract(amount, transaction);
     }
 
+    public boolean isEmpty() {
+        return energy == 0;
+    }
+
     @Override
     protected void onEnergyChanged(int previousAmount) {
         changeListener.run();
@@ -66,5 +75,21 @@ public final class MachineEnergyHandler extends SimpleEnergyHandler {
             capacity = childInput.getIntOr("capacity", capacity);
             energy = childInput.getIntOr("stored", 0);
         });
+    }
+
+    public Immutable immutable() {
+        return new Immutable(energy);
+    }
+
+    public void apply(Immutable immutable) {
+        set(immutable.stored);
+    }
+
+    public record Immutable(int stored) {
+        public static final Codec<Immutable> CODEC = ExtraCodecs.NON_NEGATIVE_INT.fieldOf("stored")
+                .xmap(Immutable::new, Immutable::stored)
+                .codec();
+        public static final StreamCodec<ByteBuf, Immutable> STREAM_CODEC = ByteBufCodecs.VAR_INT
+                .map(Immutable::new, Immutable::stored);
     }
 }

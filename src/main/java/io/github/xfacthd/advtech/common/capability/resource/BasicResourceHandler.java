@@ -139,6 +139,15 @@ public abstract class BasicResourceHandler<T extends Resource> implements Resour
         return RangedResourceHandler.of(this, startInclusive, endExclusive);
     }
 
+    public final boolean isEmpty() {
+        for (ResourceStack<T> stack : stacks) {
+            if (!stack.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @Override
     public void serialize(ValueOutput output) {
         output.store(NBT_KEY, listCodec, stacks);

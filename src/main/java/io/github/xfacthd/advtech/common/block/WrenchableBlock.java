@@ -60,7 +60,7 @@ public class WrenchableBlock extends Block {
             ItemStack stack = new ItemStack(state.getBlock());
             if (level.getBlockEntity(pos) instanceof ConfigurableBlockEntity be) {
                 DataComponentMap.Builder builder = DataComponentMap.builder();
-                be.collectFullData(builder);
+                be.collectDataComponents(builder, ConfigurableBlockEntity.Collector.WRENCH);
                 stack.applyComponents(builder.build());
             }
             if (!player.hasInfiniteMaterials() || !player.getInventory().contains(stack)) {

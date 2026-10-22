@@ -267,36 +267,47 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
     }
 
     @Override
-    public void collectConfigData(DataComponentMap.Builder builder) {
-        builder.set(ATContent.DC_TYPE_MACHINE_LEVEL, machineLevel);
-        builder.set(ATContent.DC_TYPE_ENHANCEMENT_MAP, enhancements.immutable());
-        builder.set(ATContent.DC_TYPE_SIDE_CONFIG, sideConfig.immutable());
-    }
-
-    @Override
-    public final void collectFullData(DataComponentMap.Builder builder) {
-        collectImplicitComponents(builder, true);
-    }
-
-    @Override
     protected final void collectImplicitComponents(DataComponentMap.Builder builder) {
-        collectImplicitComponents(builder, false);
+        collectDataComponents(builder, Collector.VANILLA);
     }
 
-    protected void collectImplicitComponents(DataComponentMap.Builder builder, boolean wrench) {
-        builder.set(ATContent.DC_TYPE_MACHINE_LEVEL, machineLevel);
+    @Override
+    public void collectDataComponents(DataComponentMap.Builder builder, Collector collector) {
+        if (machine.isUpgradeable()) {
+            builder.set(ATContent.DC_TYPE_MACHINE_LEVEL, machineLevel);
+        }
         builder.set(ATContent.DC_TYPE_ENHANCEMENT_MAP, enhancements.immutable());
-        builder.set(ATContent.DC_TYPE_SIDE_CONFIG, sideConfig.immutable());
-        if (wrench) {
-            // TODO: retain energy and fluid storage
+        if (!sideConfig.isDefault()) {
+            builder.set(ATContent.DC_TYPE_SIDE_CONFIG, sideConfig.immutable());
+        }
+        if (collector != Collector.REDPRINT) {
+            if (fluidHandler != null && !fluidHandler.isEmpty()) {
+                builder.set(ATContent.DC_TYPE_IMMUTABLE_FLUID_STORAGE, fluidHandler.immutable());
+            }
+            if (energyHandler != null && !energyHandler.isEmpty()) {
+                builder.set(ATContent.DC_TYPE_IMMUTABLE_ENERGY_STORAGE, energyHandler.immutable());
+            }
         }
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter components) {
+        applyDataComponents(components, Applicator.VANILLA);
+    }
+
+    @Override
+    public void applyDataComponents(DataComponentGetter components, Applicator applicator) {
         Utils.ifPresent(components.get(ATContent.DC_TYPE_MACHINE_LEVEL), this::setMachineLevel);
         Utils.ifPresent(components.get(ATContent.DC_TYPE_ENHANCEMENT_MAP), enhancements::apply);
         Utils.ifPresent(components.get(ATContent.DC_TYPE_SIDE_CONFIG), sideConfig::apply);
+        if (applicator != Applicator.REDPRINT) {
+            if (fluidHandler != null) {
+                Utils.ifPresent(components.get(ATContent.DC_TYPE_IMMUTABLE_FLUID_STORAGE), fluidHandler::apply);
+            }
+            if (energyHandler != null) {
+                Utils.ifPresent(components.get(ATContent.DC_TYPE_IMMUTABLE_ENERGY_STORAGE), energyHandler::apply);
+            }
+        }
     }
 
     @Override

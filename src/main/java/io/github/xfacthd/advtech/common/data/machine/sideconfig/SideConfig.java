@@ -126,6 +126,15 @@ public final class SideConfig<T extends MachineInstance> implements ValueIOSeria
         }
     }
 
+    public boolean isDefault() {
+        for (SideAccess access : accessBySide) {
+            if (access != SideAccess.NONE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @Override
     public void serialize(ValueOutput output) {
         output.store(NBT_KEY, CODEC, accessBySide);
