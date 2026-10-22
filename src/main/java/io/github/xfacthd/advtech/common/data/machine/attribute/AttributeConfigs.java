@@ -43,14 +43,14 @@ public final class AttributeConfigs {
                 new MachineAttribute.Modifier(MachineAttribute.ENHANCEMENT_SLOTS, MachineAttribute.Operation.SET_VALUE, 1)
         );
         public static final List<MachineAttribute.Modifier> ELITE = List.of(
-                new MachineAttribute.Modifier(MachineAttribute.SPEED, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 2F),
+                new MachineAttribute.Modifier(MachineAttribute.SPEED, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 3F),
                 new MachineAttribute.Modifier(MachineAttribute.ENERGY_STORAGE, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 4F),
                 new MachineAttribute.Modifier(MachineAttribute.ITEM_AUTO_TRANSFER_SIZE, MachineAttribute.Operation.SET_VALUE, 32),
                 new MachineAttribute.Modifier(MachineAttribute.FLUID_AUTO_TRANSFER_SIZE, MachineAttribute.Operation.SET_VALUE, 5000),
                 new MachineAttribute.Modifier(MachineAttribute.ENHANCEMENT_SLOTS, MachineAttribute.Operation.SET_VALUE, 2)
         );
         public static final List<MachineAttribute.Modifier> ULTIMATE = List.of(
-                new MachineAttribute.Modifier(MachineAttribute.SPEED, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 3F),
+                new MachineAttribute.Modifier(MachineAttribute.SPEED, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 6F),
                 new MachineAttribute.Modifier(MachineAttribute.ENERGY_STORAGE, MachineAttribute.Operation.SET_MULTIPLIED_BASE, 8F),
                 new MachineAttribute.Modifier(MachineAttribute.ITEM_AUTO_TRANSFER_SIZE, MachineAttribute.Operation.SET_VALUE, 64),
                 new MachineAttribute.Modifier(MachineAttribute.FLUID_AUTO_TRANSFER_SIZE, MachineAttribute.Operation.SET_VALUE, 10000),
