@@ -12,6 +12,7 @@ import io.github.xfacthd.advtech.common.capability.resource.BasicResourceHandler
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 import io.github.xfacthd.advtech.common.data.machine.MachineLevel;
+import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeListener;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttributeMap;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
@@ -37,6 +38,8 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implements MachineInstance, ConfigurableBlockEntity {
@@ -44,6 +47,7 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
 
     private final Machine machine;
     private final MachineAttributeMap attributes;
+    private final List<AttributeListener> attributeListeners = new ArrayList<>();
     private final EnhancementStorage enhancements;
     private final SideConfig<MachineBlockEntity> sideConfig;
     @Nullable
@@ -97,6 +101,10 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
     @Override
     public final float getAttribute(MachineAttribute attribute) {
         return attributes.getValue(attribute);
+    }
+
+    public final void addAttributeListener(AttributeListener listener) {
+        attributeListeners.add(listener);
     }
 
     @Override
@@ -162,6 +170,9 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         if (energyHandler != null && changed.contains(MachineAttribute.ENERGY_STORAGE)) {
             energyHandler.setCapacity((int) getAttribute(MachineAttribute.ENERGY_STORAGE));
         }
+        for (AttributeListener listener : attributeListeners) {
+            listener.onAttributesChanged(changed);
+        }
     }
 
     @Override
@@ -196,7 +207,7 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         return handler;
     }
 
-    public final @Nullable EnergyHandler getEnergyHandler() {
+    public final @Nullable MachineEnergyHandler getEnergyHandler() {
         return energyHandler;
     }
 
