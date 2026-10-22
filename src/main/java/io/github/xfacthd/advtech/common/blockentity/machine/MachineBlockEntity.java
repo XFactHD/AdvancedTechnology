@@ -9,7 +9,6 @@ import io.github.xfacthd.advtech.common.capability.energy.MachineEnergyHandler;
 import io.github.xfacthd.advtech.common.capability.fluid.MachineFluidResourceHandler;
 import io.github.xfacthd.advtech.common.capability.item.MachineItemResourceHandler;
 import io.github.xfacthd.advtech.common.capability.resource.BasicResourceHandler;
-import io.github.xfacthd.advtech.common.data.PropertyHolder;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 import io.github.xfacthd.advtech.common.data.machine.MachineLevel;
@@ -56,7 +55,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
     private final AutoTransferHandler autoTransferHandler;
     private MachineLevel machineLevel = MachineLevel.BASIC;
     private int enhancementSlotCount = 0;
-    private boolean active = false;
 
     protected MachineBlockEntity(Machine machine, BlockPos pos, BlockState state) {
         super(ATContent.BE_TYPES_MACHINE.getValue(machine), pos, state);
@@ -75,8 +73,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         this.sideConfig.updateSlotRanges(enhancements, attributes);
     }
 
-    protected abstract boolean canWork();
-
     protected abstract boolean isValidInput(int slot, ItemResource resource);
 
     protected abstract boolean isValidInput(int slot, FluidResource resource);
@@ -91,13 +87,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
 
     protected void onEnergyChanged() {
         setChangedWithoutSignalUpdate();
-    }
-
-    protected final void setActive(boolean active) {
-        if (this.active != active) {
-            this.active = active;
-            level().setBlockAndUpdate(worldPosition, getBlockState().setValue(PropertyHolder.ACTIVE, active));
-        }
     }
 
     @Override
@@ -323,7 +312,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         }
         onAttributesChanged(machine.getAttributeKeys());
         sideConfig.updateSlotRanges(enhancements, attributes);
-        active = input.getBooleanOr("active", false);
     }
 
     @Override
@@ -341,9 +329,6 @@ public abstract class MachineBlockEntity extends BaseNetworkedBlockEntity implem
         }
         if (energyHandler != null) {
             energyHandler.serialize(output);
-        }
-        if (active) {
-            output.putBoolean("active", true);
         }
     }
 

@@ -13,6 +13,10 @@ public abstract class ParkableTickingMachineBlockEntity extends TickingMachineBl
         super(machine, pos, state);
     }
 
+    protected abstract boolean canWork();
+
+    void onParked() {}
+
     @Override
     public final boolean isParked() {
         return parked;
@@ -24,6 +28,7 @@ public abstract class ParkableTickingMachineBlockEntity extends TickingMachineBl
             lastSuccessfulTick = gameTime;
         } else if (gameTime - lastSuccessfulTick > TickGroup.PARKABLE_MAX_IDLE_TICKS) {
             parked = true;
+            onParked();
         }
     }
 
