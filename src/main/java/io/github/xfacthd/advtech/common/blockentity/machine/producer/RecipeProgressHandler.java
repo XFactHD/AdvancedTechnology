@@ -21,8 +21,6 @@ public final class RecipeProgressHandler<R extends Recipe<?>> implements Attribu
 
     private final RecipeProgressHandler.Owner<R> owner;
     private final MachineEnergyHandler energyHandler;
-    @Nullable
-    private R lastRecipe = null;
     private int speed = 0;
     private int consumption = 0;
     private int totalProgress = -1;
@@ -34,17 +32,10 @@ public final class RecipeProgressHandler<R extends Recipe<?>> implements Attribu
         machine.addAttributeListener(this);
     }
 
-    public boolean process(@Nullable R recipe, boolean hadRecipe) {
-        if (recipe == null || recipe != lastRecipe) {
-            lastRecipe = recipe;
-            totalProgress = -1;
-            elapsedProgress = -1;
-            if (recipe == null) {
-                if (hadRecipe) {
-                    owner.setActive(false);
-                }
-                return false;
-            }
+    public boolean process(@Nullable R recipe) {
+        if (recipe == null) {
+            reset();
+            return false;
         }
         if (totalProgress == -1) {
             totalProgress = owner.getProcessingTime(recipe);
@@ -76,6 +67,18 @@ public final class RecipeProgressHandler<R extends Recipe<?>> implements Attribu
 
     public int getElapsedProgress() {
         return elapsedProgress;
+    }
+
+    public int getConsumption() {
+        return consumption;
+    }
+
+    public void reset() {
+        if (totalProgress != -1) {
+            owner.setActive(false);
+        }
+        totalProgress = -1;
+        elapsedProgress = -1;
     }
 
     @Override

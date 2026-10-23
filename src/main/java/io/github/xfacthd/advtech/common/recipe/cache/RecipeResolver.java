@@ -33,11 +33,25 @@ public abstract sealed class RecipeResolver<I extends RecipeInput, R extends Rec
     }
 
     public @Nullable R getRecipeFor(Level level, I input) {
+        return getRecipeFor(level, input, false);
+    }
+
+    public boolean checkActiveRecipe(Level level, I input) {
+        if (lastRecipeKey == null) {
+            return false;
+        }
+        ResourceKey<Recipe<?>> prevRecipeKey = lastRecipeKey;
+        getRecipeFor(level, input, true);
+        return prevRecipeKey != lastRecipeKey;
+    }
+
+    private @Nullable R getRecipeFor(Level level, I input, boolean verify) {
         int refreshToken = RecipeCacheManager.getServerRefreshToken();
         if (lastRefreshToken != refreshToken) {
             lastRecipe = null;
             lastRefreshToken = refreshToken;
             recipes = RecipeCacheManager.getRecipeMap(type);
+            verify = true;
         }
 
         ResourceKey<Recipe<?>> prevLastRecipeKey = lastRecipeKey;
@@ -47,8 +61,9 @@ public abstract sealed class RecipeResolver<I extends RecipeInput, R extends Rec
             if (lastRecipe == null) {
                 lastRecipeKey = null;
             }
+            verify = true;
         }
-        if (lastRecipe != null && lastRecipe.matches(input, level)) {
+        if (lastRecipe != null && (!verify || lastRecipe.matches(input, level))) {
             return lastRecipe;
         }
 
@@ -64,8 +79,9 @@ public abstract sealed class RecipeResolver<I extends RecipeInput, R extends Rec
 
     abstract @Nullable RecipeHolder<R> findRecipe(Collection<RecipeHolder<R>> recipes, Level level, I input);
 
-    public boolean hasRecipe() {
-        return lastRecipe != null;
+    public void reset() {
+        lastRecipeKey = null;
+        lastRecipe = null;
     }
 
     @Override
