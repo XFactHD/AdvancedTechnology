@@ -7,6 +7,7 @@ import io.github.xfacthd.advtech.common.block.debug.CreativeResourceSourceBlock;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeEnergySourceBlockEntity;
 import io.github.xfacthd.advtech.common.blockentity.debug.CreativeResourceSourceBlockEntity;
 import io.github.xfacthd.advtech.common.blockentity.machine.MachineBlockEntity;
+import io.github.xfacthd.advtech.common.blockentity.machine.producer.ElectricFurnaceBlockEntity;
 import io.github.xfacthd.advtech.common.capability.energy.MachineEnergyHandler;
 import io.github.xfacthd.advtech.common.capability.fluid.MachineFluidResourceHandler;
 import io.github.xfacthd.advtech.common.data.ATCreativeModeTabs;
@@ -22,6 +23,7 @@ import io.github.xfacthd.advtech.common.data.tool.Tool;
 import io.github.xfacthd.advtech.common.item.ToolItem;
 import io.github.xfacthd.advtech.common.menu.machine.AbstractMachineMenu;
 import io.github.xfacthd.advtech.common.menu.machine.MachineMenuDefinition;
+import io.github.xfacthd.advtech.common.menu.machine.producer.ElectricFurnaceMenu;
 import io.github.xfacthd.advtech.common.util.factory.BlockFactory;
 import io.github.xfacthd.advtech.common.util.factory.BlockItemFactory;
 import io.github.xfacthd.advtech.common.util.holder.DeferredBlockEntity;
@@ -81,6 +83,7 @@ public final class ATContent {
     public static final Holder<Block> BLOCK_MACHINE_CASING = registerBlock("machine_casing", WrenchableBlock::new, machineProperties(false));
 
     public static final ObjectCollection<Machine, Block> BLOCKS_MACHINE = new ObjectCollection<>(Machine.class);
+    public static final Holder<Block> BLOCK_ELECTRIC_FURNACE = registerMachineBlock(Machine.ELECTRIC_FURNACE);
     // endregion
 
     // region DataComponents
@@ -140,10 +143,12 @@ public final class ATContent {
     );
 
     public static final ObjectCollection<Machine, BlockEntityType<?>> BE_TYPES_MACHINE = new ObjectCollection<>(Machine.class);
+    public static final DeferredBlockEntity<ElectricFurnaceBlockEntity> BE_TYPE_ELECTRIC_FURNACE = registerMachineBlockEntity(Machine.ELECTRIC_FURNACE);
     // endregion
 
     // region MenuTypes
     public static final ObjectCollection<Machine, MenuType<?>> MENU_TYPES_MACHINE = new ObjectCollection<>(Machine.class);
+    public static final DeferredMenuType<ElectricFurnaceMenu> MENU_TYPE_ELECTRIC_FURNACE = registerMachineMenu(Machine.ELECTRIC_FURNACE);
     // endregion
 
     // region RecipeTypes

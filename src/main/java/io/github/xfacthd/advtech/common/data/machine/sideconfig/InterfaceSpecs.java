@@ -1,11 +1,20 @@
 package io.github.xfacthd.advtech.common.data.machine.sideconfig;
 
+import io.github.xfacthd.advtech.common.blockentity.machine.producer.ElectricFurnaceBlockEntity;
 import io.github.xfacthd.advtech.common.data.machine.MachineInstance;
 
 import java.util.function.UnaryOperator;
 
 public final class InterfaceSpecs {
     // region Producers
+    public static final InterfaceSpec<ElectricFurnaceBlockEntity> ELECTRIC_FURNACE = spec(
+            builder -> builder
+                    .withAllSidesExceptFront()
+                    .withSingleInput()
+                    .withSingleOutput()
+                    .withSlots(InterfaceType.ITEM, 1, 1, SlotRangeFunction.simple(0, 1))
+                    .withEnergyInput()
+    );
     // endregion
 
     // region Generators

@@ -85,6 +85,7 @@ public final class ATBlockModelProvider extends ATModelProvider {
                     .put(TextureSlot.SIDE, TEX_MACHINE_SIDE);
             return new TexturedModel(mapping, ModelTemplates.CUBE_BOTTOM_TOP);
         });
+        createFrontMachineBlock(Machine.ELECTRIC_FURNACE);
     }
 
     private void createTrivialMaterialCube(Holder<Block> block) {

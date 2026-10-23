@@ -1,0 +1,39 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "advtech:block/machine/electric_furnace",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      },
+      {
+        "type": "advtech:machine_port",
+        "side": "bottom"
+      },
+      {
+        "type": "advtech:machine_port",
+        "side": "top"
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      },
+      {
+        "type": "advtech:machine_port",
+        "side": "back"
+      },
+      {
+        "type": "advtech:machine_port",
+        "side": "left"
+      },
+      {
+        "type": "advtech:machine_port",
+        "side": "right"
+      },
+      {
+        "type": "advtech:machine_level"
+      }
+    ]
+  }
+}

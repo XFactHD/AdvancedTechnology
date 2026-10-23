@@ -54,6 +54,7 @@ public final class ATLanguageProvider extends LanguageProvider {
         add(ATContent.BLOCK_CREATIVE_ENERGY_SOURCE.value(), "Creative Energy Source");
 
         add(ATContent.BLOCK_MACHINE_CASING.value(), "Machine Casing");
+        add(ATContent.BLOCK_ELECTRIC_FURNACE.value(), "Electric Furnace");
     }
 
     private void addItemTranslations() {
@@ -86,6 +87,8 @@ public final class ATLanguageProvider extends LanguageProvider {
     }
 
     private void addScreenTranslations() {
+        addMachineMenu(Machine.ELECTRIC_FURNACE, "Electric Furnace");
+
         add(EnhancementTabWidget.TITLE, "Enhancements");
         add(EnhancementTabWidget.INSTALLED_COUNT, "Installed: %s/%s");
         add(SideConfigTabWidget.TITLE, "Side Config");

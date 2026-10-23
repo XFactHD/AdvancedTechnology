@@ -7,6 +7,13 @@ import java.util.List;
 public final class AttributeConfigs {
     public static final class Machines {
         // region Producers
+        public static final List<MachineAttribute.BaseValue> ELECTRIC_FURNACE = List.of(
+                new MachineAttribute.BaseValue(MachineAttribute.SPEED, 20F),
+                new MachineAttribute.BaseValue(MachineAttribute.ENERGY_FACTOR, 1F),
+                new MachineAttribute.BaseValue(MachineAttribute.ENERGY_STORAGE, 1000F),
+                new MachineAttribute.BaseValue(MachineAttribute.ENHANCEMENT_SLOTS),
+                new MachineAttribute.BaseValue(MachineAttribute.ITEM_AUTO_TRANSFER_SIZE)
+        );
         // endregion
 
         // region Generators

@@ -1,0 +1,6 @@
+{
+  "parent": "advtech:block/machine_front_levelable_ports",
+  "textures": {
+    "front": "advtech:block/machine/electric_furnace_on"
+  }
+}

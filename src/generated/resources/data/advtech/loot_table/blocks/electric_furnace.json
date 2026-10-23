@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "include": [
+                "advtech:machine_level",
+                "advtech:enhancement_map",
+                "advtech:side_config",
+                "advtech:immutable_fluid_storage",
+                "advtech:immutable_energy_storage"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "advtech:electric_furnace"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "advtech:blocks/electric_furnace"
+}

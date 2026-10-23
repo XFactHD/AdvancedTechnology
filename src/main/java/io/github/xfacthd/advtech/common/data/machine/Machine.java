@@ -2,6 +2,7 @@ package io.github.xfacthd.advtech.common.data.machine;
 
 import io.github.xfacthd.advtech.common.block.machine.MachineBlock;
 import io.github.xfacthd.advtech.common.blockentity.machine.MachineBlockEntity;
+import io.github.xfacthd.advtech.common.blockentity.machine.producer.ElectricFurnaceBlockEntity;
 import io.github.xfacthd.advtech.common.data.machine.attribute.MachineAttribute;
 import io.github.xfacthd.advtech.common.data.machine.attribute.AttributeConfigs;
 import io.github.xfacthd.advtech.common.data.machine.enhancement.Enhancement;
@@ -28,6 +29,7 @@ import java.util.Set;
 
 public enum Machine implements StringRepresentable {
     // region Producers
+    ELECTRIC_FURNACE    ( true,  true,  true,  true, false,  true, MachineBlock::new, ElectricFurnaceBlockEntity::new, MachineMenus.ELECTRIC_FURNACE, AttributeConfigs.Machines.ELECTRIC_FURNACE, EnhancementConfigs.ELECTRIC_FURNACE, InterfaceSpecs.ELECTRIC_FURNACE),
     // endregion
 
     // region Generators

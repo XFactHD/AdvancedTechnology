@@ -47,6 +47,7 @@ public final class ATBlockLoot extends BlockLootSubProvider {
         ATContent.BLOCKS_STORAGE.forEachCustomValue(Holder::value, this::dropSelf);
 
         dropSelf(ATContent.BLOCK_MACHINE_CASING.value());
+        dropMachine(ATContent.BLOCK_ELECTRIC_FURNACE.value());
     }
 
     private void addOreDrop(Material material, Block block) {
