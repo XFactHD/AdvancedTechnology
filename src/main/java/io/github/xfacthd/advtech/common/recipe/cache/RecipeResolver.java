@@ -93,7 +93,7 @@ public abstract sealed class RecipeResolver<I extends RecipeInput, R extends Rec
 
     @Override
     public void deserialize(ValueInput input) {
-        input.getString("last_recipe").ifPresent(id -> ResourceKey.create(Registries.RECIPE, Identifier.parse(id)));
+        input.getString("last_recipe").ifPresent(id -> lastRecipeKey = ResourceKey.create(Registries.RECIPE, Identifier.parse(id)));
     }
 
     public static final class Vanilla<I extends RecipeInput, R extends Recipe<I>> extends RecipeResolver<I, R> {
