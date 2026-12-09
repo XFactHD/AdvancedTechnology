@@ -3,12 +3,14 @@ package io.github.xfacthd.advtech.common.data.material;
 import com.google.common.collect.Sets;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -64,10 +66,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.TIN,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_GRAY, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_LIGHT_GRAY, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_LIGHT_GRAY, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -77,10 +79,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.SILVER,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.METAL, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.METAL, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -90,10 +92,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.LEAD,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_GRAY, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 6F, 9F, MapColor.COLOR_GRAY, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_GRAY, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 6F, 9F, MapColor.COLOR_GRAY, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -103,10 +105,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.ALUMINUM,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -116,10 +118,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.NICKEL,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -129,10 +131,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.PLATINUM,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_BLUE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_BLUE, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_BLUE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_LIGHT_BLUE, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -142,10 +144,10 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.ZIRCONIUM,
-                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, SoundType.DEEPSLATE),
-                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, SoundType.STONE),
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 6F, 7F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.ORE_BLOCK, 3F, 3F, MapColor.STONE, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.DEEPSLATE_ORE_BLOCK, 4.5F, 3F, MapColor.DEEPSLATE, BlockSoundSets.DEEPSLATE),
+                    CustomMaterial.block(MaterialShape.RAW_ORE_BLOCK, 5F, 6F, MapColor.RAW_IRON, BlockSoundSets.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 6F, 7F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.RAW_ORE_CHUNK),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
@@ -155,7 +157,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.STEEL,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 10F, 12F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 10F, 12F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
                     CustomMaterial.item(MaterialShape.NUGGET),
@@ -164,7 +166,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.ELECTRUM,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_YELLOW, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_YELLOW, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
                     CustomMaterial.item(MaterialShape.NUGGET),
@@ -173,7 +175,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.BRONZE,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_ORANGE, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 3F, 6F, MapColor.COLOR_ORANGE, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
                     CustomMaterial.item(MaterialShape.NUGGET),
@@ -182,7 +184,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.CONSTANTAN,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 4F, 6F, MapColor.METAL, SoundType.METAL),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 4F, 6F, MapColor.METAL, BlockSoundSets.METAL),
                     CustomMaterial.item(MaterialShape.POWDERED),
                     CustomMaterial.item(MaterialShape.INGOT),
                     CustomMaterial.item(MaterialShape.NUGGET),
@@ -199,7 +201,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.CHARCOAL,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_BLACK, SoundType.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_BLACK, BlockSoundSets.STONE),
                     VanillaMaterial.item(MaterialShape.INGOT, Items.CHARCOAL),
                     CustomMaterial.item(MaterialShape.POWDERED)
             ),
@@ -210,7 +212,7 @@ final class MaterialSpecs {
             ),
             materialSpec(
                     Material.COKE,
-                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_BLACK, SoundType.STONE),
+                    CustomMaterial.block(MaterialShape.STORAGE_BLOCK, 5F, 6F, MapColor.COLOR_BLACK, BlockSoundSets.STONE),
                     CustomMaterial.item(MaterialShape.INGOT),
                     CustomMaterial.item(MaterialShape.POWDERED)
             ),
@@ -226,7 +228,6 @@ final class MaterialSpecs {
             )
     );
 
-    @SuppressWarnings("NullableProblems")
     private static Map.Entry<Material, Map<MaterialShape, ResolvableSpec>> materialSpec(Material material, ResolvableSpec... entries) {
         Set<MaterialShape> shapes = Arrays.stream(entries).map(ResolvableSpec::shape).collect(Collectors.toSet());
         Set<MaterialShape> missing = Sets.difference(material.getShapes(), shapes);
@@ -282,7 +283,7 @@ final class MaterialSpecs {
             @Nullable Function<BlockBehaviour.Properties, Block> blockFactory,
             Function<Item.Properties, Item> itemFactory
     ) implements ResolvableSpec {
-        static CustomMaterial block(MaterialShape shape, float destroyTime, float explosionResistance, MapColor mapColor, SoundType soundType) {
+        static CustomMaterial block(MaterialShape shape, float destroyTime, float explosionResistance, MapColor mapColor, ResourceKey<BlockSoundSet> blockSoundSet) {
             shape.assertType(MaterialShape.Type.BLOCK);
             var blockFactory = new Function<BlockBehaviour.Properties, Block>() {
                 @Nullable
@@ -290,7 +291,7 @@ final class MaterialSpecs {
 
                 @Override
                 public Block apply(BlockBehaviour.Properties properties) {
-                    return block = new Block(properties.strength(destroyTime, explosionResistance).mapColor(mapColor).sound(soundType).requiresCorrectToolForDrops());
+                    return block = new Block(properties.strength(destroyTime, explosionResistance).mapColor(mapColor).sound(blockSoundSet).requiresCorrectToolForDrops());
                 }
             };
             return new CustomMaterial(shape, blockFactory, props -> new BlockItem(Objects.requireNonNull(blockFactory.block), props.useBlockDescriptionPrefix()));

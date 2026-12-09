@@ -34,7 +34,7 @@ final class DummyDeferredRegister<T> {
 
     Holder<T> register(Identifier id, String compatMod) {
         if (ModList.get().isLoaded(compatMod)) {
-            return DeferredHolder.create(register.getRegistryName(), id);
+            return DeferredHolder.create(register.getRegistryKey(), id);
         } else {
             return registrar.apply(id.getPath());
         }

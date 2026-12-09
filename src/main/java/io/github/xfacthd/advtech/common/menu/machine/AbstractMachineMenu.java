@@ -87,23 +87,24 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
         } else {
             inventory = new MachineItemResourceHandler(machine);
         }
-        addMachineSlots(enhancements, (slot, x, y, mayPlace, active) ->
-                addSlot(new MachineSlot(inventory, slot, x, y, mayPlace, active))
+        addMachineSlots(enhancements, (slot, x, y, section, mayPlace, active) ->
+                addSlot(new MachineSlot(inventory, slot, x, y, section, mayPlace, active))
         );
     }
 
     protected abstract void addMachineSlots(@Nullable EnhancementAccess enhancements, SlotAppender appender);
 
+    // TODO: add dedicated section for enhancement slots
     private IntIntPair addEnhancementSlots() {
         int firstSlot = slots.size();
         Container enhancementContainer = new SimpleContainer(2);
-        addSlot(new SimpleToggleableSlot(enhancementContainer, 0, 0, 0) {
+        addSlot(new SimpleToggleableSlot(enhancementContainer, 0, 0, 0, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.has(ATContent.DC_TYPE_ENHANCEMENT);
             }
         });
-        addSlot(new SimpleToggleableSlot(enhancementContainer, 1, 0, 0) {
+        addSlot(new SimpleToggleableSlot(enhancementContainer, 1, 0, 0, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return removingEnhancement;
@@ -300,10 +301,10 @@ public abstract class AbstractMachineMenu<B extends MachineBlockEntity> extends 
 
     @FunctionalInterface
     protected interface SlotAppender {
-        void addSlot(int slot, int x, int y, Predicate<ItemStack> mayPlace, BooleanSupplier active);
+        void addSlot(int slot, int x, int y, Slot.Section section, Predicate<ItemStack> mayPlace, BooleanSupplier active);
 
-        default void addSlot(int slot, int x, int y, Predicate<ItemStack> mayPlace) {
-            addSlot(slot, x, y, mayPlace, () -> true);
+        default void addSlot(int slot, int x, int y, Slot.Section section, Predicate<ItemStack> mayPlace) {
+            addSlot(slot, x, y, section, mayPlace, () -> true);
         }
     }
 }

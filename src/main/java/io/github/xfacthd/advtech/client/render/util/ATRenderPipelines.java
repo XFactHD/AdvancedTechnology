@@ -1,28 +1,48 @@
 package io.github.xfacthd.advtech.client.render.util;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import io.github.xfacthd.advtech.common.util.Utils;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 public final class ATRenderPipelines {
-    public static final RenderPipeline ENTITY_SOLID_NO_SHADE = RenderPipelines.ENTITY_SOLID.toBuilder()
-            .withLocation(Utils.id("pipeline/entity_solid_no_shade"))
-            .withShaderDefine("NO_CARDINAL_LIGHTING")
-            .build();
-    public static final RenderPipeline ENTITY_CUTOUT_CULL_NO_SHADE = RenderPipelines.ENTITY_CUTOUT_CULL.toBuilder()
-            .withLocation(Utils.id("pipeline/entity_cutout_cull_no_shade"))
-            .withShaderDefine("NO_CARDINAL_LIGHTING")
-            .build();
-    public static final RenderPipeline ENTITY_TRANSLUCENT_CULL_NO_SHADE = RenderPipelines.ENTITY_TRANSLUCENT_CULL.toBuilder()
-            .withLocation(Utils.id("pipeline/entity_translucent_cull_no_shade"))
-            .withShaderDefine("NO_CARDINAL_LIGHTING")
-            .build();
+    public static final RenderPipeline ENTITY_SOLID_NO_SHADE = RenderPipelines.entity(new RenderPipelines.EntityParameters(new EntityRenderPipelineVariant(
+            "advtech_solid_no_shade",
+            ColorTargetState.DEFAULT,
+            DepthStencilState.DEFAULT,
+            EntityRenderPipelineVariant.Lighting.NONE,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+    ), null));
+    public static final RenderPipeline ENTITY_CUTOUT_CULL_NO_SHADE = RenderPipelines.entity(new RenderPipelines.EntityParameters(new EntityRenderPipelineVariant(
+            "advtech_cutout_no_shade",
+            ColorTargetState.DEFAULT,
+            DepthStencilState.DEFAULT,
+            EntityRenderPipelineVariant.Lighting.NONE,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+    ), null));
 
     public static void onRegisterRenderPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ENTITY_SOLID_NO_SHADE);
-        event.registerPipeline(ENTITY_CUTOUT_CULL_NO_SHADE);
-        event.registerPipeline(ENTITY_TRANSLUCENT_CULL_NO_SHADE);
+        event.registerStaticPipeline(ENTITY_SOLID_NO_SHADE, RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(ENTITY_CUTOUT_CULL_NO_SHADE, RenderPassLayouts.COLOR_DEPTH);
     }
 
     private ATRenderPipelines() { }

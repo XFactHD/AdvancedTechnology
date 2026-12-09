@@ -4,7 +4,7 @@ import io.github.xfacthd.advtech.common.menu.sync.FluidStorageSynchronizer;
 import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -38,12 +38,12 @@ public final class FluidTankWidget extends NonInteractiveWidget {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         FluidStorageSynchronizer.SlotContent content = fluidStorage.getSlot(slot);
         int capacity = content.capacity();
         int stored = content.amount();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, getX(), getY(), WIDTH, HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, getX(), getY(), WIDTH, HEIGHT);
 
         if (stored > 0) {
             float factor = stored / (float) capacity;
@@ -57,18 +57,18 @@ public final class FluidTankWidget extends NonInteractiveWidget {
             }
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, OVERLAY, getX(), getY(), WIDTH, HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, OVERLAY, getX(), getY(), WIDTH, HEIGHT);
 
-        if (isMouseOver(mouseX, mouseY)) {
+        if (isMouseOver(graphics.mouseX(), graphics.mouseY())) {
             Component lineOne = content.resource().getHoverName();
             Component lineTwo = Component.translatable(TOOLTIP_AMOUNT, stored, capacity);
-            graphics.setTooltipForNextFrame(List.of(lineOne.getVisualOrderText(), lineTwo.getVisualOrderText()), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(List.of(lineOne.getVisualOrderText(), lineTwo.getVisualOrderText()), graphics.mouseX(), graphics.mouseY());
         }
     }
 
     private static void blitFluidTile(GuiGraphicsExtractor graphics, FluidSprite sprite, int x, int y, int height) {
         float v = sprite.sprite.getV((SPRITE_SIZE - height) / (float) SPRITE_SIZE);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, sprite.sprite.atlasLocation(), x, y, sprite.sprite.getU0(), v, SPRITE_SIZE, height, SPRITE_SIZE, height, sprite.tintColor);
+        graphics.blit(GuiPipeline.TEXTURED, sprite.sprite.atlasLocation(), x, y, sprite.sprite.getU0(), v, SPRITE_SIZE, height, SPRITE_SIZE, height, sprite.tintColor);
     }
 
     private static FluidSprite getContentSprite(FluidResource resource) {

@@ -12,8 +12,8 @@ public final class MachineSlot extends ResourceHandlerSlot {
     private final Predicate<ItemStack> mayPlace;
     private final BooleanSupplier active;
 
-    public MachineSlot(MachineItemResourceHandler handler, int slot, int x, int y, Predicate<ItemStack> mayPlace, BooleanSupplier active) {
-        super(handler, handler::set, slot, x, y);
+    public MachineSlot(MachineItemResourceHandler handler, int slot, int x, int y, Section section, Predicate<ItemStack> mayPlace, BooleanSupplier active) {
+        super(handler, handler::set, slot, x, y, section);
         this.mayPlace = mayPlace;
         this.active = active;
     }

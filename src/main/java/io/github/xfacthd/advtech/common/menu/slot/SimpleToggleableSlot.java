@@ -6,8 +6,8 @@ import net.minecraft.world.inventory.Slot;
 public class SimpleToggleableSlot extends Slot implements ToggleableSlot {
     private boolean active = true;
 
-    public SimpleToggleableSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public SimpleToggleableSlot(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Override

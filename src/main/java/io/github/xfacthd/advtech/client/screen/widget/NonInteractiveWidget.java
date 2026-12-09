@@ -24,7 +24,7 @@ public abstract class NonInteractiveWidget implements Renderable, LayoutElement 
     }
 
     @Override
-    public abstract void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
+    public abstract void extractRenderState(GuiGraphicsExtractor graphics);
 
     @Override
     public final int getX() {
@@ -77,7 +77,7 @@ public abstract class NonInteractiveWidget implements Renderable, LayoutElement 
     }
 
     protected static void playButtonClickSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1F));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     protected static boolean isMouseOver(int x, int y, int width, int height, double mouseX, double mouseY) {

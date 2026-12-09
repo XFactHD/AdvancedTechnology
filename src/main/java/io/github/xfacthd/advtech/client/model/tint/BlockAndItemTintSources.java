@@ -7,7 +7,6 @@ import io.github.xfacthd.advtech.client.model.tint.item.MachinePortItemTintSourc
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.data.machine.Machine;
 import io.github.xfacthd.advtech.common.data.machine.sideconfig.Side;
-import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.color.item.ItemTintSource;
@@ -30,11 +29,6 @@ public final class BlockAndItemTintSources {
                 event.register(sources, block);
             }
         });
-    }
-
-    public static void onRegisterItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {
-        event.register(Utils.id("machine_level"), MachineLevelItemTintSource.CODEC);
-        event.register(Utils.id("machine_port"), MachinePortItemTintSource.CODEC);
     }
 
     public static List<ItemTintSource> buildMachineItemSources(Machine machine) {

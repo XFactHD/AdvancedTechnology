@@ -53,7 +53,7 @@ public final class CreativeFluidSourceBlockItemRenderer implements SpecialModelR
             } else {
                 fluidTint = 0xFFFFFFFF;
             }
-            int fluidLight = fluidStack.getFluidType().getLightLevel(fluidStack);
+            int fluidLight = fluidStack.getFluid().getLightEmission();
             return new RenderState(fluidModel, fluidTint, fluidLight);
         }
         return null;

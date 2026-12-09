@@ -1,6 +1,7 @@
 package io.github.xfacthd.advtech.client.screen.widget.tab;
 
 import io.github.xfacthd.advtech.client.screen.machine.AbstractMachineMenuScreen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -12,24 +13,21 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-public final class TabGroup implements Iterable<AbstractTabWidget> {
-    private final AbstractMachineMenuScreen<?, ?> owner;
-    private final Consumer<Renderable> renderableRegistrar;
+public final class TabGroup implements Iterable<AbstractTabWidget>, Renderable {
+    final AbstractMachineMenuScreen<?, ?> owner;
     private final Consumer<AbstractWidget> widgetRegistrar;
     final TabSide side;
     private final List<AbstractTabWidget> tabs = new ArrayList<>();
     private boolean handlingStateChange = false;
 
-    public TabGroup(AbstractMachineMenuScreen<?, ?> owner, Consumer<Renderable> renderableRegistrar, Consumer<AbstractWidget> widgetRegistrar, TabSide side) {
+    public TabGroup(AbstractMachineMenuScreen<?, ?> owner, Consumer<AbstractWidget> widgetRegistrar, TabSide side) {
         this.owner = owner;
-        this.renderableRegistrar = renderableRegistrar;
         this.widgetRegistrar = widgetRegistrar;
         this.side = side;
     }
 
     public void addTab(Function<TabGroup, AbstractTabWidget> factory) {
         AbstractTabWidget tab = factory.apply(this);
-        renderableRegistrar.accept(tab);
         tabs.add(tab);
         tab.registerElementsInternal(widgetRegistrar);
     }
@@ -42,6 +40,13 @@ public final class TabGroup implements Iterable<AbstractTabWidget> {
             int x = side.posFunc.get(screenX, screenWidth, tab.getWidth());
             tab.setPosition(x, y);
             y += tab.getHeight();
+        }
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        for (AbstractTabWidget tab : tabs) {
+            tab.extractRenderState(graphics);
         }
     }
 

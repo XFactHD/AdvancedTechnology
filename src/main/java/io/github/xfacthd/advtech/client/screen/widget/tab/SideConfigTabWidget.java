@@ -9,8 +9,8 @@ import io.github.xfacthd.advtech.common.network.payload.serverbound.ServerboundM
 import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -71,16 +71,16 @@ public final class SideConfigTabWidget extends AbstractTabWidget {
     }
 
     @Override
-    protected void extractContentRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, GRID_TEXTURE, getX() + GRID_X, getY() + GRID_Y, GRID_SIZE, GRID_SIZE);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, frontSprite, getX() + frontCoords.innerX(), getY() + frontCoords.innerY(), PORT_INNER_SIZE, PORT_INNER_SIZE);
+    protected void extractContentRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, GRID_TEXTURE, getX() + GRID_X, getY() + GRID_Y, GRID_SIZE, GRID_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, frontSprite, getX() + frontCoords.innerX(), getY() + frontCoords.innerY(), PORT_INNER_SIZE, PORT_INNER_SIZE);
 
         Direction facing = sideConfig.getFacing();
         for (Side side : SIDES) {
             PortCoord coords = PORT_COORDS.get(side);
             int x = getX() + coords.innerX();
             int y = getY() + coords.innerY();
-            if (isMouseOver(x, y, PORT_INNER_SIZE, PORT_INNER_SIZE, mouseX, mouseY)) {
+            if (isMouseOver(x, y, PORT_INNER_SIZE, PORT_INNER_SIZE, graphics.mouseX(), graphics.mouseY())) {
                 Component text;
                 Component dirText = Utils.translateDirection(side.map(facing));
                 if (side == frontSide) {
@@ -88,11 +88,11 @@ public final class SideConfigTabWidget extends AbstractTabWidget {
                 } else {
                     text = Component.translatable(SIDE_TOOLTIP, side.getDisplayName(), dirText, sideConfig.get(side).getDisplayName());
                 }
-                graphics.setTooltipForNextFrame(text, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(text, graphics.mouseX(), graphics.mouseY());
             }
             if (side != frontSide) {
                 int color = sideConfig.get(side).getTintColor();
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, portSprite, x, y, PORT_INNER_SIZE, PORT_INNER_SIZE, color);
+                graphics.blitSprite(GuiPipeline.TEXTURED, portSprite, x, y, PORT_INNER_SIZE, PORT_INNER_SIZE, color);
             }
         }
     }

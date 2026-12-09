@@ -5,7 +5,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
@@ -65,7 +64,7 @@ public enum MaterialShape {
     public enum Type {
         BLOCK(Registries.BLOCK, Registries.ITEM),
         ITEM(Registries.ITEM),
-        FLUID(Registries.FLUID, NeoForgeRegistries.Keys.FLUID_TYPES, Registries.BLOCK, Registries.ITEM),
+        FLUID(Registries.FLUID, Registries.BLOCK, Registries.ITEM),
         ;
 
         private final Set<ResourceKey<? extends Registry<?>>> validTagRegistries;

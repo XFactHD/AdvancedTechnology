@@ -7,10 +7,10 @@ import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
@@ -66,8 +66,8 @@ public abstract class AbstractTabWidget extends NonInteractiveWidget {
     }
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, getX(), getY(), getWidth(), getHeight());
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, getX(), getY(), getWidth(), getHeight());
 
         int iconX = switch (owner.side) {
             case LEFT -> getRight() - PADDING - ICON_SIZE;
@@ -82,13 +82,13 @@ public abstract class AbstractTabWidget extends NonInteractiveWidget {
             };
             graphics.text(font, title, titleX, getY() + TITLE_Y_OFFSET, 0xFF404040, false);
 
-            extractContentRenderState(graphics, mouseX, mouseY, partialTick);
-        } else if (isMouseOver(mouseX, mouseY)) {
-            graphics.setTooltipForNextFrame(title, mouseX, mouseY);
+            extractContentRenderState(graphics);
+        } else if (isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+            graphics.setTooltipForNextFrame(title, graphics.mouseX(), graphics.mouseY());
         }
     }
 
-    protected abstract void extractContentRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
+    protected abstract void extractContentRenderState(GuiGraphicsExtractor graphics);
 
     public final boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (!isMouseOver(event.x(), event.y())) {
@@ -142,7 +142,7 @@ public abstract class AbstractTabWidget extends NonInteractiveWidget {
 
     final void registerElementsInternal(Consumer<AbstractWidget> widgetRegistrar) {
         registerElements(widgetRegistrar.andThen(widget ->
-                addStateListener(open -> widget.visible = open)
+                addStateListener(widget::setVisible)
         ));
         updateState();
     }
@@ -193,7 +193,7 @@ public abstract class AbstractTabWidget extends NonInteractiveWidget {
         record Sprite(Identifier sprite) implements TabIcon {
             @Override
             public void extract(GuiGraphicsExtractor graphics, int x, int y) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, ICON_SIZE, ICON_SIZE);
+                graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, ICON_SIZE, ICON_SIZE);
             }
         }
 

@@ -10,8 +10,8 @@ import io.github.xfacthd.advtech.common.util.Utils;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.data.AtlasIds;
@@ -95,6 +95,7 @@ public final class EnhancementTabWidget extends AbstractTabWidget {
                 hoveredEntry = null;
                 selectedEntry = null;
             }
+            owner.owner.updateSlotWidgets();
         });
     }
 
@@ -111,17 +112,17 @@ public final class EnhancementTabWidget extends AbstractTabWidget {
     }
 
     @Override
-    protected void extractContentRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND, installSlotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND, removeSlotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
+    protected void extractContentRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BACKGROUND, installSlotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BACKGROUND, removeSlotX, slotY, AbstractContainerMenu.SLOT_SIZE, AbstractContainerMenu.SLOT_SIZE);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIST_BACKGROUND, getX() + PADDING, getY() + HEADER_SIZE, LIST_WIDTH, LIST_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, LIST_BACKGROUND, getX() + PADDING, getY() + HEADER_SIZE, LIST_WIDTH, LIST_HEIGHT);
         int entryX = getX() + PADDING + LIST_BORDER;
         int entryY = getY() + HEADER_SIZE + LIST_BORDER;
         hoveredEntry = null;
         for (Enhancement enhancement : enhancements.keySet()) {
             Identifier entryTexture;
-            boolean hovered = mouseX >= entryX && mouseX < entryX + ENTRY_WIDTH && mouseY >= entryY && mouseY < entryY + ENTRY_HEIGHT;
+            boolean hovered = graphics.mouseX() >= entryX && graphics.mouseX() < entryX + ENTRY_WIDTH && graphics.mouseY() >= entryY && graphics.mouseY() < entryY + ENTRY_HEIGHT;
             if (enhancement == selectedEntry) {
                 entryTexture = ENTRY_SELECTED;
             } else if (hovered) {
@@ -132,10 +133,10 @@ public final class EnhancementTabWidget extends AbstractTabWidget {
             if (hovered) {
                 hoveredEntry = enhancement;
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, entryTexture, entryX, entryY, ENTRY_WIDTH, ENTRY_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, entryTexture, entryX, entryY, ENTRY_WIDTH, ENTRY_HEIGHT);
 
             TextureAtlasSprite sprite = itemAtlas.getSprite(enhancement.getItemSprite());
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, entryX + ENTRY_ICON_PADDING, entryY + ENTRY_ICON_PADDING, ENTRY_ICON_SIZE, ENTRY_ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, entryX + ENTRY_ICON_PADDING, entryY + ENTRY_ICON_PADDING, ENTRY_ICON_SIZE, ENTRY_ICON_SIZE);
 
             graphics.pose().pushMatrix();
             {
@@ -151,29 +152,29 @@ public final class EnhancementTabWidget extends AbstractTabWidget {
         }
         if (hoveredEntry != null) {
             List<FormattedCharSequence> lines = List.of(hoveredEntry.getDisplayName().getVisualOrderText(), hoveredEntry.getDescription().getVisualOrderText());
-            graphics.setTooltipForNextFrame(lines, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(lines, graphics.mouseX(), graphics.mouseY());
         }
         if (selectedEntry != null && !enhancements.keySet().contains(selectedEntry)) {
             selectedEntry = null;
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW_INSTALL, getX() + INSTALL_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ARROW_INSTALL, getX() + INSTALL_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT);
         int progress = progressSlot.get();
         if (progress > 0) {
             float mult = progress / (float) AbstractMachineMenu.ENHANCEMENT_INSTALL_TICKS;
             int width = Math.round(ARROW_WIDTH * mult);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARROW_INSTALL_PROGRESS, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, getX() + INSTALL_ARROW_X, getY() + ARROW_Y, width, ARROW_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ARROW_INSTALL_PROGRESS, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, getX() + INSTALL_ARROW_X, getY() + ARROW_Y, width, ARROW_HEIGHT);
         } else if (progress == EnhancementSynchronizer.INSTALL_PROGRESS_ERROR) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CROSS, getX() + CROSS_X, getY() + CROSS_Y, CROSS_SIZE, CROSS_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, CROSS, getX() + CROSS_X, getY() + CROSS_Y, CROSS_SIZE, CROSS_SIZE);
         }
 
         Identifier removeArrow;
-        if (selectedEntry != null && isMouseOver(getX() + REMOVE_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT, mouseX, mouseY)) {
+        if (selectedEntry != null && isMouseOver(getX() + REMOVE_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT, graphics.mouseX(), graphics.mouseY())) {
             removeArrow = ARROW_REMOVE_HIGHLIGHTED;
         } else {
             removeArrow = ARROW_REMOVE;
         }
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, removeArrow, getX() + REMOVE_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, removeArrow, getX() + REMOVE_ARROW_X, getY() + ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT);
     }
 
     @Override

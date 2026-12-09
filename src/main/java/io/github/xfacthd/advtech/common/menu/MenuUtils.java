@@ -22,13 +22,13 @@ public final class MenuUtils {
         for (int row = 0; row < INVENTORY_ROWS; ++row) {
             for (int col = 0; col < SLOTS_PER_ROW; ++col) {
                 int index = SLOTS_PER_ROW + row * SLOTS_PER_ROW + col;
-                slotConsumer.accept(factory.create(playerInv, index, x + col * SLOT_INTERVAL, y));
+                slotConsumer.accept(factory.create(playerInv, index, x + col * SLOT_INTERVAL, y, Slot.Section.INVENTORY));
             }
             y += SLOT_INTERVAL;
         }
 
         for (int col = 0; col < 9; ++col) {
-            slotConsumer.accept(factory.create(playerInv, col, x + col * SLOT_INTERVAL, y + HOTBAR_SEPARATOR_HEIGHT));
+            slotConsumer.accept(factory.create(playerInv, col, x + col * SLOT_INTERVAL, y + HOTBAR_SEPARATOR_HEIGHT, Slot.Section.HOTBAR));
         }
     }
 

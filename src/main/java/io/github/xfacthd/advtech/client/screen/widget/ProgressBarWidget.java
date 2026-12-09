@@ -4,7 +4,7 @@ import io.github.xfacthd.advtech.common.menu.machine.AbstractMachineMenu;
 import io.github.xfacthd.advtech.common.menu.sync.ProgressSynchronizer;
 import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -24,15 +24,15 @@ public final class ProgressBarWidget extends NonInteractiveWidget {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         float progress = progressSync.getProgress();
         if (progress > 0F) {
             int width = Math.round(WIDTH * progress);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, WIDTH, HEIGHT, 0, 0, getX(), getY(), width, getHeight());
+            graphics.blitSprite(GuiPipeline.TEXTURED, TEXTURE, WIDTH, HEIGHT, 0, 0, getX(), getY(), width, getHeight());
         }
-        if (isMouseOver(mouseX, mouseY)) {
+        if (isMouseOver(graphics.mouseX(), graphics.mouseY())) {
             String text = String.format(Locale.ROOT, "%d%%", Math.round(progress * 100F));
-            graphics.setTooltipForNextFrame(Component.literal(text), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(Component.literal(text), graphics.mouseX(), graphics.mouseY());
         }
     }
 }

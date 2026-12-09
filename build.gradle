@@ -118,10 +118,10 @@ dependencies {
 
     compileOnly("mezz.jei:jei-${jei_mc_version}-common-api:${jei_version}")
     compileOnly("mezz.jei:jei-${jei_mc_version}-neoforge-api:${jei_version}")
-    localRuntime("mezz.jei:jei-${jei_mc_version}-neoforge:${jei_version}")
+    //localRuntime("mezz.jei:jei-${jei_mc_version}-neoforge:${jei_version}")
 
     compileOnly("curse.maven:jade-324717:${jade_coord}-sources-${jade_sources_coord}")
-    localRuntime("curse.maven:jade-324717:${jade_coord}")
+    //localRuntime("curse.maven:jade-324717:${jade_coord}")
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

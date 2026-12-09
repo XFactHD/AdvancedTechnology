@@ -12,10 +12,11 @@ import io.github.xfacthd.advtech.common.menu.machine.MachineMenuDefinition;
 import io.github.xfacthd.advtech.common.menu.sync.SideConfigSynchronizer;
 import io.github.xfacthd.advtech.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,8 +33,8 @@ public abstract class AbstractMachineMenuScreen<B extends MachineBlockEntity, M 
 
     private final MachineMenuDefinition<B, ?> definition;
     private final Identifier background;
-    protected final TabGroup tabsLeft = new TabGroup(this, this::addRenderableOnly, this::addRenderableWidget, TabGroup.TabSide.LEFT);
-    protected final TabGroup tabsRight = new TabGroup(this, this::addRenderableOnly, this::addRenderableWidget, TabGroup.TabSide.RIGHT);
+    protected final TabGroup tabsLeft = new TabGroup(this, this::addRenderableWidget, TabGroup.TabSide.LEFT);
+    protected final TabGroup tabsRight = new TabGroup(this, this::addRenderableWidget, TabGroup.TabSide.RIGHT);
     private final Map<SideAccess, Slot> slotsByType = new EnumMap<>(SideAccess.class);
 
     protected AbstractMachineMenuScreen(M menu, Inventory inventory, Identifier background, Component title) {
@@ -68,6 +69,10 @@ public abstract class AbstractMachineMenuScreen<B extends MachineBlockEntity, M 
         }
     }
 
+    protected final void addRenderableOnly(Renderable renderable) {
+        renderables.add(renderable);
+    }
+
     @Override
     protected void repositionElements() {
         leftPos = (width - imageWidth) / 2;
@@ -78,10 +83,15 @@ public abstract class AbstractMachineMenuScreen<B extends MachineBlockEntity, M 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void updateSlotWidgets() {
+        super.updateSlotWidgets();
+    }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, background, leftPos, topPos, 0, 0, getImageWidth(), getImageHeight(), BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT);
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+
+        graphics.blit(GuiPipeline.TEXTURED, background, leftPos, topPos, 0, 0, getImageWidth(), getImageHeight(), BACKGROUND_TEXTURE_WIDTH, BACKGROUND_TEXTURE_HEIGHT);
 
         SideConfigSynchronizer sideConfig = menu.getSideConfig();
         if (sideConfig != null) {
@@ -94,10 +104,17 @@ public abstract class AbstractMachineMenuScreen<B extends MachineBlockEntity, M 
                 if (configType != null) {
                     int slotX = getLeftPos() + slot.x - SLOT_IO_OFFSET;
                     int slotY = getTopPos() + slot.y - SLOT_IO_OFFSET;
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_IO, slotX, slotY, SLOT_IO_SIZE, SLOT_IO_SIZE, configType.getTintColor());
+                    graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_IO, slotX, slotY, SLOT_IO_SIZE, SLOT_IO_SIZE, configType.getTintColor());
                 }
             }
         }
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        tabsLeft.extractRenderState(graphics);
+        tabsRight.extractRenderState(graphics);
+        super.extractRenderState(graphics);
     }
 
     @Override
@@ -109,8 +126,8 @@ public abstract class AbstractMachineMenuScreen<B extends MachineBlockEntity, M 
     }
 
     @Override
-    protected boolean hasClickedOutside(double mx, double my, int xo, int yo) {
-        if (!super.hasClickedOutside(mx, my, xo, yo)) {
+    protected boolean hasClickedOutside(double mx, double my) {
+        if (!super.hasClickedOutside(mx, my)) {
             return false;
         }
         for (AbstractTabWidget tab : Iterables.concat(tabsLeft, tabsRight)) {

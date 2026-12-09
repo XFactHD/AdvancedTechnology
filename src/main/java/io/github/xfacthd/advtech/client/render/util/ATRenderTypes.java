@@ -13,7 +13,7 @@ public final class ATRenderTypes {
 
     public static final RenderType BLOCK_ENTITY_SOLID_NO_SHADE = RenderType.create(
             "entity_solid_no_shade",
-            RenderSetup.builder(ATRenderPipelines.ENTITY_SOLID_NO_SHADE)
+            RenderSetup.nonOitBuilder(ATRenderPipelines.ENTITY_SOLID_NO_SHADE)
                     .withTexture("Sampler0", ClientUtils.BLOCK_ATLAS)
                     .useLightmap()
                     .useOverlay()
@@ -23,7 +23,7 @@ public final class ATRenderTypes {
     );
     public static final RenderType BLOCK_ENTITY_CUTOUT_CULL_NO_SHADE = RenderType.create(
             "entity_cutout_cull_no_shade",
-            RenderSetup.builder(ATRenderPipelines.ENTITY_CUTOUT_CULL_NO_SHADE)
+            RenderSetup.nonOitBuilder(ATRenderPipelines.ENTITY_CUTOUT_CULL_NO_SHADE)
                     .withTexture("Sampler0", ClientUtils.BLOCK_ATLAS)
                     .useLightmap()
                     .useOverlay()
@@ -31,17 +31,7 @@ public final class ATRenderTypes {
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup()
     );
-    public static final RenderType BLOCK_ENTITY_TRANSLUCENT_CULL_ITEM_TARGET_NO_SHADE = RenderType.create(
-            "entity_translucent_cull_item_target_no_shade",
-            RenderSetup.builder(ATRenderPipelines.ENTITY_TRANSLUCENT_CULL_NO_SHADE)
-                    .withTexture("Sampler0", ClientUtils.BLOCK_ATLAS)
-                    .useLightmap()
-                    .useOverlay()
-                    .affectsCrumbling()
-                    .sortOnUpload()
-                    .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
-                    .createRenderSetup()
-    );
+    public static final RenderType BLOCK_ENTITY_TRANSLUCENT_CULL_ITEM_TARGET_NO_SHADE = NeoForgeRenderTypes.getEntityUnlitTranslucent(ClientUtils.BLOCK_ATLAS);
 
     public static RenderType forLayer(ChunkSectionLayer layer, boolean noShade) {
         if (noShade && !IRIS_LOADED) {

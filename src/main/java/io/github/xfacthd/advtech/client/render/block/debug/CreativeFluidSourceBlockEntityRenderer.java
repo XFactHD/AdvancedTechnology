@@ -81,7 +81,7 @@ public final class CreativeFluidSourceBlockEntityRenderer implements BlockEntity
         if (tintSource != null) {
             renderState.fluidTint = tintSource.colorAsStack(fluidStack);
         }
-        renderState.fluidLight = fluidStack.getFluidType().getLightLevel(fluidStack);
+        renderState.fluidLight = fluidStack.getFluid().getLightEmission();
     }
 
     @Override
