@@ -12,12 +12,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 
-public final class MachineMenuDefinition<B extends MachineBlockEntity, M extends AbstractMachineMenu<B>> implements MachineMenuProvider, IContainerFactory<M> {
+public final class MachineMenuDefinition<B extends MachineBlockEntity, M extends AbstractMachineMenu<B>> implements MachineMenuProvider, ExtendedMenuSupplier<M> {
     private final Machine machine;
     private final Component title;
     private final Supplier<BlockEntityType<B>> blockEntityType;

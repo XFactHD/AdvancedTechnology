@@ -1,6 +1,5 @@
 package io.github.xfacthd.advtech.datagen.providers.tags;
 
-import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.data.material.MaterialCollection;
 import io.github.xfacthd.advtech.common.data.material.MaterialShape;
 import net.minecraft.core.HolderLookup;
@@ -15,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 abstract class ATTagsProvider<T> extends TagsProvider<T> {
     protected ATTagsProvider(PackOutput output, ResourceKey<? extends Registry<T>> registry, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registry, registries, AdvancedTechnology.MOD_ID);
+        super(output, registry, registries);
     }
 
     protected final void addMaterial(MaterialCollection<ResourceKey<T>> collection) {

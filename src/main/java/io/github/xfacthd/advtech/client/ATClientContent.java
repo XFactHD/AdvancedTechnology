@@ -15,12 +15,12 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ATClientContent {
-    private static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = new DeferredClientRegister.BlockEntityRenderers(AdvancedTechnology.MOD_ID);
-    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(AdvancedTechnology.MOD_ID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERERS = DependentDeferredRegister.createBlockEntityRenderers(AdvancedTechnology.MOD_ID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(AdvancedTechnology.MOD_ID);
     private static final DeferredMapCodecRegister<ItemTintSource> ITEM_TINT_SOURCES = mapCodecRegister(ClientRegistries.ITEM_TINT_SOURCE_TYPE);
     private static final DeferredMapCodecRegister<SpecialModelRenderer.Unbaked<?>> SPECIAL_MODEL_RENDERERS = mapCodecRegister(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE);
 

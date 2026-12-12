@@ -35,13 +35,13 @@ public final class GeneratorHandler {
     }
 
     private static void onGatherData(GatherDataEvent.Client event) {
-        event.createProvider(ATSpriteSourceProvider::new);
-        event.createProvider(ATBlockModelProvider::new);
-        event.createProvider(ATItemModelProvider::new);
-        event.createProvider(ATLanguageProvider::new);
-        event.createProvider(output -> new ATSpriteProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)));
+        event.addProvider(ATSpriteSourceProvider::new);
+        event.addProvider(ATBlockModelProvider::new);
+        event.addProvider(ATItemModelProvider::new);
+        event.addProvider(ATLanguageProvider::new);
+        event.addProvider(output -> new ATSpriteProvider(output, event.getResourceManager(PackType.CLIENT_RESOURCES)));
 
-        event.createProvider(ATBlockTagsProvider::new);
-        event.createProvider(ATItemTagsProvider::new);
+        event.addProvider(ATBlockTagsProvider::new);
+        event.addProvider(ATItemTagsProvider::new);
     }
 }

@@ -1,6 +1,5 @@
 package io.github.xfacthd.advtech.datagen.providers;
 
-import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.common.ATContent;
 import io.github.xfacthd.advtech.common.util.Utils;
 import io.github.xfacthd.spritesourcelib.shadow.ShadowMetadata;
@@ -15,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class ATSpriteSourceProvider extends SpriteSourceProvider {
     public ATSpriteSourceProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, AdvancedTechnology.MOD_ID);
+        super(output, registries);
     }
 
     @Override

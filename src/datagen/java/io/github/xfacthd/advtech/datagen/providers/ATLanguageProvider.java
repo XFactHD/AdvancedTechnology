@@ -1,6 +1,5 @@
 package io.github.xfacthd.advtech.datagen.providers;
 
-import io.github.xfacthd.advtech.AdvancedTechnology;
 import io.github.xfacthd.advtech.client.screen.widget.EnergyStorageWidget;
 import io.github.xfacthd.advtech.client.screen.widget.FluidTankWidget;
 import io.github.xfacthd.advtech.client.screen.widget.tab.EnhancementTabWidget;
@@ -30,7 +29,7 @@ import java.util.stream.Collectors;
 
 public final class ATLanguageProvider extends LanguageProvider {
     public ATLanguageProvider(PackOutput output) {
-        super(output, AdvancedTechnology.MOD_ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

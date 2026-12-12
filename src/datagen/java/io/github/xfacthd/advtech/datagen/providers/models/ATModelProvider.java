@@ -1,6 +1,5 @@
 package io.github.xfacthd.advtech.datagen.providers.models;
 
-import io.github.xfacthd.advtech.AdvancedTechnology;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -30,7 +29,7 @@ abstract class ATModelProvider extends ModelProvider {
     private ItemModelGenerators itemModels;
 
     protected ATModelProvider(PackOutput output, String type) {
-        super(output, AdvancedTechnology.MOD_ID);
+        super(output);
         this.type = type;
     }
 
